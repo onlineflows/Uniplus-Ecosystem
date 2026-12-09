@@ -18,9 +18,9 @@
     :root {
       --bg-canvas: #070B14;
       --bg-surface: #0D1322;
-      --bg-card: rgba(17, 25, 44, 0.84);
+      --bg-card: rgba(17, 25, 44, 0.86);
       --bg-card-elevated: rgba(24, 35, 60, 0.96);
-      --bg-glass: rgba(7, 11, 20, 0.86);
+      --bg-glass: rgba(7, 11, 20, 0.92);
       --border-subtle: rgba(148, 163, 184, 0.14);
       --border-active: rgba(59, 130, 246, 0.5);
       --text-primary: #F8FAFC;
@@ -30,14 +30,14 @@
       --accent-blue-dark: #2563EB;
       --accent-emerald: #10B981;
       --accent-amber: #F59E0B;
-      --accent-purple: #8B5CF6;
       --shadow-soft: 0 18px 38px -16px rgba(0, 0, 0, 0.6);
-      --shadow-glow: 0 0 32px rgba(59, 130, 246, 0.28);
-      --bottom-nav-height: 66px;
+      --shadow-glow: 0 0 28px rgba(59, 130, 246, 0.25);
+      --topbar-height: 68px;
+      --bottom-nav-height: 64px;
       --radius-lg: 22px;
       --radius-md: 15px;
       --radius-sm: 10px;
-      --transition: all 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+      --transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     [data-theme="light"] {
@@ -45,7 +45,7 @@
       --bg-surface: #FFFFFF;
       --bg-card: rgba(255, 255, 255, 0.95);
       --bg-card-elevated: #FFFFFF;
-      --bg-glass: rgba(255, 255, 255, 0.92);
+      --bg-glass: rgba(255, 255, 255, 0.94);
       --border-subtle: rgba(15, 23, 42, 0.09);
       --border-active: rgba(37, 99, 235, 0.42);
       --text-primary: #0F172A;
@@ -55,7 +55,6 @@
       --accent-blue-dark: #1D4ED8;
       --accent-emerald: #059669;
       --accent-amber: #D97706;
-      --accent-purple: #7C3AED;
       --shadow-soft: 0 14px 30px -12px rgba(15, 23, 42, 0.09);
       --shadow-glow: 0 10px 24px rgba(37, 99, 235, 0.16);
     }
@@ -68,6 +67,7 @@
 
     html {
       scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--topbar-height) + 16px);
     }
 
     html, body {
@@ -82,7 +82,7 @@
 
     body {
       min-height: 100vh;
-      padding-bottom: calc(var(--bottom-nav-height) + 18px);
+      padding-bottom: calc(var(--bottom-nav-height) + 28px);
       background-image:
         radial-gradient(circle at 15% 10%, rgba(59, 130, 246, 0.14), transparent 36%),
         radial-gradient(circle at 85% 18%, rgba(16, 185, 129, 0.10), transparent 34%);
@@ -90,7 +90,7 @@
 
     @media (min-width: 768px) {
       body {
-        padding-bottom: 40px;
+        padding-bottom: 44px;
       }
     }
 
@@ -108,7 +108,7 @@
       width: 100%;
       max-width: 1240px;
       margin: 0 auto;
-      padding: 0 16px;
+      padding: 0 14px;
     }
 
     @media (min-width: 768px) {
@@ -120,50 +120,64 @@
       position: sticky;
       top: 0;
       z-index: 60;
+      min-height: var(--topbar-height);
       background: var(--bg-glass);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
     }
 
     .nav-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      min-height: 66px;
+      gap: 10px;
+      width: 100%;
+      min-width: 0;
     }
 
     .brand-link {
       display: flex;
       align-items: center;
-      gap: 10px;
-      flex-shrink: 0;
+      gap: 8px;
+      min-width: 0;
+      flex-shrink: 1;
     }
 
     .brand-title {
       font-weight: 800;
-      font-size: 1.18rem;
+      font-size: 1.05rem;
       display: block;
       line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    @media (min-width: 480px) {
+      .brand-title { font-size: 1.18rem; }
     }
 
     .brand-tag {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       color: var(--text-muted);
-      display: block;
+      display: none;
+    }
+
+    @media (min-width: 480px) {
+      .brand-tag { display: block; }
     }
 
     .nav-links {
       display: none;
       align-items: center;
-      gap: 22px;
-      font-size: 0.88rem;
+      gap: 24px;
+      font-size: 0.9rem;
       font-weight: 600;
       color: var(--text-secondary);
     }
 
-    @media (min-width: 900px) {
+    @media (min-width: 920px) {
       .nav-links { display: flex; }
     }
 
@@ -172,18 +186,23 @@
     .nav-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-shrink: 0;
     }
 
+    @media (min-width: 480px) {
+      .nav-actions { gap: 8px; }
+    }
+
     .icon-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
       border: 1px solid var(--border-subtle);
       background: var(--bg-card);
       display: grid;
       place-items: center;
+      flex-shrink: 0;
       transition: var(--transition);
     }
 
@@ -193,15 +212,20 @@
       background: linear-gradient(135deg, var(--accent-blue), var(--accent-blue-dark));
       color: #FFFFFF;
       font-weight: 600;
-      font-size: 0.88rem;
-      padding: 10px 16px;
+      font-size: 0.84rem;
+      padding: 9px 14px;
       border-radius: var(--radius-sm);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
+      white-space: nowrap;
       box-shadow: var(--shadow-glow);
       transition: var(--transition);
+    }
+
+    @media (min-width: 768px) {
+      .btn-primary { font-size: 0.88rem; padding: 10px 16px; }
     }
 
     .btn-primary:hover { transform: translateY(-1px); }
@@ -211,14 +235,19 @@
       color: var(--text-primary);
       border: 1px solid var(--border-subtle);
       font-weight: 600;
-      font-size: 0.88rem;
-      padding: 10px 16px;
+      font-size: 0.84rem;
+      padding: 9px 14px;
       border-radius: var(--radius-sm);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
+      white-space: nowrap;
       transition: var(--transition);
+    }
+
+    @media (min-width: 768px) {
+      .btn-outline { font-size: 0.88rem; padding: 10px 16px; }
     }
 
     .btn-outline:hover { border-color: var(--border-active); }
@@ -227,24 +256,30 @@
       background: linear-gradient(135deg, var(--accent-emerald), #059669);
       color: #FFFFFF;
       font-weight: 600;
-      font-size: 0.88rem;
-      padding: 10px 16px;
+      font-size: 0.84rem;
+      padding: 9px 14px;
       border-radius: var(--radius-sm);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
+      white-space: nowrap;
       transition: var(--transition);
+    }
+
+    @media (min-width: 768px) {
+      .btn-emerald { font-size: 0.88rem; padding: 10px 16px; }
     }
 
     .pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 5px 12px;
+      gap: 5px;
+      padding: 5px 10px;
       border-radius: 999px;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 700;
+      white-space: nowrap;
       background: rgba(59, 130, 246, 0.14);
       color: var(--accent-blue);
       border: 1px solid rgba(59, 130, 246, 0.28);
@@ -258,35 +293,35 @@
 
     /* HERO SECTION */
     .hero {
-      padding: 36px 0 28px;
+      padding: 28px 0 24px;
     }
 
     @media (min-width: 768px) {
-      .hero { padding: 56px 0 38px; }
+      .hero { padding: 52px 0 36px; }
     }
 
     .hero-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      gap: 24px;
+      gap: 22px;
       align-items: center;
     }
 
     @media (min-width: 1024px) {
       .hero-grid {
         grid-template-columns: 1.2fr 0.95fr;
-        gap: 34px;
+        gap: 36px;
       }
     }
 
     .hero h1 {
-      font-size: 2.05rem;
+      font-size: 1.9rem;
       font-weight: 800;
-      margin: 14px 0;
+      margin: 12px 0;
     }
 
     @media (min-width: 768px) {
-      .hero h1 { font-size: 3.05rem; }
+      .hero h1 { font-size: 3rem; }
     }
 
     .hero-gradient-text {
@@ -297,43 +332,43 @@
     }
 
     .hero-lead {
-      font-size: 0.98rem;
+      font-size: 0.95rem;
       color: var(--text-secondary);
       max-width: 600px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .hero-cta-row {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
 
     .hero-trust-strip {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
-      font-size: 0.8rem;
+      gap: 10px;
+      font-size: 0.78rem;
       color: var(--text-secondary);
     }
 
     .hero-trust-item {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
-      padding: 7px 12px;
+      padding: 6px 11px;
       border-radius: var(--radius-sm);
     }
 
-    /* INTERACTIVE SANDBOX CARD */
+    /* CARDS & FORM CONTROLS */
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
-      padding: 20px;
+      padding: 18px;
       box-shadow: var(--shadow-soft);
       min-width: 0;
     }
@@ -345,7 +380,7 @@
     .field-group {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
       margin-bottom: 12px;
     }
 
@@ -357,12 +392,13 @@
 
     .input, .select {
       width: 100%;
+      min-width: 0;
       padding: 10px 12px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border-subtle);
       background: var(--bg-surface);
       color: var(--text-primary);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       outline: none;
     }
 
@@ -372,13 +408,17 @@
       background: var(--bg-surface);
       border: 1px solid var(--border-active);
       border-radius: var(--radius-md);
-      padding: 14px;
-      margin-top: 8px;
+      padding: 13px;
+      margin-top: 6px;
     }
 
     /* SECTIONS */
     .section {
-      padding: 34px 0;
+      padding: 28px 0;
+    }
+
+    @media (min-width: 768px) {
+      .section { padding: 38px 0; }
     }
 
     .section-head {
@@ -387,11 +427,11 @@
       align-items: flex-end;
       flex-wrap: wrap;
       gap: 14px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .section-head h2 {
-      font-size: 1.55rem;
+      font-size: 1.45rem;
       font-weight: 800;
     }
 
@@ -401,7 +441,7 @@
 
     .section-head p {
       color: var(--text-secondary);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       max-width: 560px;
       margin-top: 6px;
     }
@@ -409,7 +449,7 @@
     .grid-3 {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      gap: 16px;
+      gap: 14px;
     }
 
     @media (min-width: 860px) {
@@ -419,7 +459,7 @@
     .grid-2 {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      gap: 16px;
+      gap: 14px;
     }
 
     @media (min-width: 860px) {
@@ -436,7 +476,7 @@
     .tab-pill {
       padding: 8px 14px;
       border-radius: 999px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 600;
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
@@ -451,8 +491,8 @@
     }
 
     .feature-icon-box {
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       border-radius: 12px;
       background: rgba(59, 130, 246, 0.14);
       color: var(--accent-blue);
@@ -460,6 +500,7 @@
       place-items: center;
       margin-bottom: 12px;
       font-weight: 800;
+      font-size: 0.86rem;
     }
 
     .peer-card {
@@ -479,14 +520,14 @@
       border-radius: var(--radius-sm);
       background: rgba(16, 185, 129, 0.11);
       border: 1px solid rgba(16, 185, 129, 0.3);
-      font-size: 0.84rem;
+      font-size: 0.83rem;
     }
 
     .pass-card {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
-      padding: 22px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -503,14 +544,14 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       color: var(--text-secondary);
     }
 
     .site-footer {
       border-top: 1px solid var(--border-subtle);
-      padding: 26px 0;
-      margin-top: 24px;
+      padding: 24px 0;
+      margin-top: 20px;
       font-size: 0.84rem;
       color: var(--text-secondary);
     }
@@ -520,7 +561,7 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 12px;
     }
 
     /* MOBILE FIXED BOTTOM BAR */
@@ -529,6 +570,7 @@
       bottom: 0;
       left: 0;
       right: 0;
+      width: 100%;
       height: var(--bottom-nav-height);
       background: var(--bg-glass);
       backdrop-filter: blur(18px);
@@ -537,7 +579,7 @@
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       z-index: 80;
-      padding: 4px;
+      padding: 4px 6px;
     }
 
     @media (min-width: 768px) {
@@ -546,31 +588,38 @@
 
     .mobile-bottom-link {
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 2px;
-      font-size: 0.68rem;
+      font-size: 0.72rem;
       font-weight: 600;
       color: var(--text-secondary);
+      border-radius: 9px;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .mobile-bottom-link.primary-item {
+      background: rgba(59, 130, 246, 0.16);
       color: var(--accent-blue);
       font-weight: 700;
     }
 
     .toast {
       position: fixed;
-      top: 76px;
-      right: 16px;
+      top: calc(var(--topbar-height) + 10px);
+      right: 14px;
+      left: 14px;
+      max-width: 420px;
+      margin-left: auto;
       z-index: 120;
       background: var(--bg-card-elevated);
       color: var(--text-primary);
       border: 1px solid var(--border-active);
-      padding: 10px 15px;
+      padding: 10px 14px;
       border-radius: var(--radius-sm);
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 600;
       box-shadow: var(--shadow-soft);
       opacity: 0;
@@ -588,12 +637,12 @@
   <header class="navbar">
     <div class="container nav-inner">
       <a href="#top" class="brand-link">
-        <svg width="36" height="36" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 64 64" fill="none" aria-hidden="true" style="flex-shrink:0;">
           <path d="M32 7L5 19.5L32 32L52 22.8V35.5H56V19.5L32 7Z" fill="#0A2E8A"/>
           <path d="M15 26.5V35C15 44.6 22.2 52.8 32 55.4C41.8 52.8 49 44.6 49 35V26.5L32 34.3L15 26.5Z" fill="#1D4ED8"/>
           <path d="M32 34L22.5 43.5H28.5V53H35.5V43.5H41.5L32 34Z" fill="#38BDF8"/>
         </svg>
-        <div>
+        <div style="min-width:0;">
           <span class="brand-title display-font">UniPlus</span>
           <span class="brand-tag">Powered by Onlineflows</span>
         </div>
@@ -608,7 +657,7 @@
       <div class="nav-actions">
         <span class="pill pill-emerald" id="navCreditsBadge">50 Credits</span>
         <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Toggle light or dark mode">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
         </button>
         <a href="app.html" class="btn-primary">Open App →</a>
       </div>
@@ -650,8 +699,8 @@
 
       <!-- Interactive Quick Target Simulator -->
       <div class="card">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-          <h2 class="card-title" style="font-size: 1.05rem; font-weight: 700;">Instant CGPA Target Check</h2>
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;">
+          <h2 style="font-size: 1.05rem; font-weight: 700;">Instant CGPA Target Check</h2>
           <span class="pill">Live Preview</span>
         </div>
 
@@ -667,7 +716,7 @@
           </select>
         </div>
 
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 10px;">
           <div class="field-group">
             <label class="field-label" for="heroScaleSelect">Grading Scale</label>
             <select class="select" id="heroScaleSelect">
@@ -682,7 +731,7 @@
           </div>
         </div>
 
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 10px;">
           <div class="field-group">
             <label class="field-label" for="heroCompletedUnits">Units Completed</label>
             <input type="number" min="1" max="300" class="input" id="heroCompletedUnits" value="48" />
@@ -748,12 +797,12 @@
       <div class="grid-3" id="landingPeerCards"></div>
 
       <div class="perk-banner">
-        <strong>Credit &amp; Ad Reminder:</strong> Find Friend on <strong>@UniPlus_CGPA_Bot</strong> costs <strong>2 Credits</strong> per search. Watching an ad grants <strong>+2 Credits</strong> (up to 10/day)—when you open <strong>@UniPlus_CGPA_Bot</strong> on Telegram, tap <strong>🎁 Free Perk</strong> in the bot menu to watch available video ads.
+        <strong>Credit &amp; Ad Reminder:</strong> Your journey starts with <strong>50 Welcome Credits</strong> (once) and <strong>+10 Daily Login Bonus</strong> (once per day). Find Friend on <strong>@UniPlus_CGPA_Bot</strong> costs <strong>2 Credits</strong> per search, and watching an ad grants <strong>+2 Credits</strong> (up to 10/day)—when you open <strong>@UniPlus_CGPA_Bot</strong> on Telegram, tap <strong>🎁 Free Perk</strong> in the bot menu to watch available video ads.
       </div>
 
       <div class="grid-2" style="margin-top: 18px;">
         <div class="card">
-          <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px;">
             <h3 style="font-size: 1.05rem; font-weight: 700;">UniPlus WhatsApp Community</h3>
             <span class="pill">2 Groups</span>
           </div>
@@ -771,7 +820,7 @@
         </div>
 
         <div class="card">
-          <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px;">
             <h3 style="font-size: 1.05rem; font-weight: 700;">UniPlus Telegram Community</h3>
             <span class="pill pill-emerald">3 Groups + Bot</span>
           </div>
@@ -797,8 +846,8 @@
       <div class="section-head">
         <div>
           <span class="pill">FLEXIBLE ACCESS</span>
-          <h2 class="display-font" style="margin-top: 8px;">Start Free or Unlock Extended Passes</h2>
-          <p>Begin with your welcome and daily login credits, or verify a Flutterwave or Telegram Stars reference inside the app.</p>
+          <h2 class="display-font" style="margin-top: 8px;">Start With 50 Welcome Credits or Unlock Passes</h2>
+          <p>Begin with your 50-credit welcome bonus and +10 daily login bonus, or verify a Flutterwave or Telegram Stars reference inside the app.</p>
         </div>
       </div>
 
@@ -825,10 +874,10 @@
             <span class="pill pill-emerald">Most Popular • 30 Days</span>
             <h3 style="font-size: 1.2rem; font-weight: 800; margin-top: 10px;">Scholar Monthly Pass</h3>
             <p style="font-size: 0.84rem; color: var(--text-secondary); margin: 6px 0 14px;">
-              Built for active semesters with bonus credits and instant receipt verification.
+              Built for active semesters with pass verification and full workspace access.
             </p>
             <ul class="pass-list">
-              <li>• 30 days of pass access + 60 bonus credits</li>
+              <li>• 30 days of active pass coverage</li>
               <li>• Full semester target planning &amp; habit tracking</li>
               <li>• Flutterwave &amp; Telegram Stars verification</li>
               <li>• Seamless sync with @UniPlus_CGPA_Bot</li>
@@ -845,7 +894,7 @@
               Long-horizon academic coverage across exams, coursework, and peer collaboration.
             </p>
             <ul class="pass-list">
-              <li>• 120 days of pass access + 200 bonus credits</li>
+              <li>• 120 days of active pass coverage</li>
               <li>• Multi-semester CGPA progression tracking</li>
               <li>• Priority pass reference verification</li>
               <li>• Full access to communities &amp; bot perks</li>
@@ -873,18 +922,10 @@
 
   <!-- MOBILE FIXED BOTTOM BAR -->
   <nav class="mobile-bottom-bar" aria-label="Quick Mobile Navigation">
-    <a href="#top" class="mobile-bottom-link">
-      <span>Home</span>
-    </a>
-    <a href="#features" class="mobile-bottom-link">
-      <span>Features</span>
-    </a>
-    <a href="#peers-preview" class="mobile-bottom-link">
-      <span>Peers</span>
-    </a>
-    <a href="app.html" class="mobile-bottom-link primary-item">
-      <span>Open App →</span>
-    </a>
+    <a href="#top" class="mobile-bottom-link">Home</a>
+    <a href="#features" class="mobile-bottom-link">Features</a>
+    <a href="#peers-preview" class="mobile-bottom-link">Peers</a>
+    <a href="app.html" class="mobile-bottom-link primary-item">Open App →</a>
   </nav>
 
   <script>
@@ -948,8 +989,8 @@
     const defaultState = {
       theme: 'dark',
       activeTab: 'cgpa',
-      credits: 0,
-      welcomeBonusClaimed: false,
+      credits: WELCOME_BONUS_CREDITS,
+      welcomeBonusClaimed: true,
       lastDailyBonusDate: null,
       planName: 'Starter Pass',
       planExpiry: '',
@@ -973,7 +1014,9 @@
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return structuredClone(defaultState);
-        return { ...structuredClone(defaultState), ...JSON.parse(raw) };
+        const parsed = { ...structuredClone(defaultState), ...JSON.parse(raw) };
+        parsed.credits = Math.max(0, Number(parsed.credits) || 0);
+        return parsed;
       } catch {
         return structuredClone(defaultState);
       }
@@ -982,13 +1025,14 @@
     let state = loadState();
 
     function saveState() {
+      state.credits = Math.max(0, Number(state.credits) || 0);
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       updateCreditsBadge();
     }
 
     function updateCreditsBadge() {
       const badge = document.getElementById('navCreditsBadge');
-      if (badge) badge.textContent = `${Number(state.credits) || 0} Credits`;
+      if (badge) badge.textContent = `${Math.max(0, Number(state.credits) || 0)} Credits`;
     }
 
     function showToast(msg) {
@@ -1045,11 +1089,15 @@
       let changed = false;
 
       if (!state.welcomeBonusClaimed && !ledger.welcomeClaimed) {
-        state.credits = (Number(state.credits) || 0) + WELCOME_BONUS_CREDITS;
+        state.credits = Math.max(WELCOME_BONUS_CREDITS, (Number(state.credits) || 0) + WELCOME_BONUS_CREDITS);
         state.welcomeBonusClaimed = true;
         ledger.welcomeClaimed = true;
         changed = true;
       } else {
+        if ((Number(state.credits) || 0) === 0 && !ledger.welcomeClaimed) {
+          state.credits = WELCOME_BONUS_CREDITS;
+          changed = true;
+        }
         state.welcomeBonusClaimed = true;
         ledger.welcomeClaimed = true;
       }
@@ -1190,7 +1238,6 @@
       window.open(`${UNIPLUS_BOT_URL}?start=freeperk`, '_blank', 'noopener,noreferrer');
     });
 
-    // Hydrate hero fields from shared state
     if (state.scale) document.getElementById('heroScaleSelect').value = String(state.scale);
     if (state.priorCgpa !== undefined) document.getElementById('heroCurrentCgpa').value = state.priorCgpa;
     if (state.priorUnits !== undefined) document.getElementById('heroCompletedUnits').value = state.priorUnits;
