@@ -571,6 +571,30 @@
       border: 1px solid rgba(245, 158, 11, 0.45);
     }
 
+    .focus-timer-box {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .material-item-card {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
     .toast {
       position: fixed;
       top: 72px;
@@ -668,7 +692,7 @@
 
     <div class="topbar-right">
       <button type="button" class="status-chip" id="topbarCreditBtn" title="Mini App Points (separate from Telegram Bot)">
-        <span id="creditBadge" data-app-credits>0 Credits</span>
+        <span id="creditBadge" data-app-credits>0 Points</span>
       </button>
       <button type="button" class="icon-action" id="themeBtn" aria-label="Toggle theme">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
@@ -679,7 +703,7 @@
   <div class="toast" id="toastBox" role="status" aria-live="polite"></div>
 
   <main class="app-container">
-    <!-- EXHAUSTED MINI APP CREDITS RECOVERY BANNER (Dedicated Mini App Video Link) -->
+    <!-- EXHAUSTED MINI APP CREDITS RECOVERY BANNER -->
     <div class="exhausted-banner" id="exhaustedCreditsBox">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
         <div>
@@ -784,7 +808,7 @@
           <div class="card">
             <div class="card-header" style="margin-bottom: 8px;">
               <h3 class="card-title">Saved Semesters</h3>
-              <span style="font-size:0.74rem; color:var(--text-muted);">Delete costs 1 pt</span>
+              <span style="font-size:0.74rem; color:var(--text-muted);">Delete costs -1 Pt</span>
             </div>
             <div id="savedSemestersList" style="font-size: 0.84rem; color: var(--text-secondary);">
               No saved semesters yet.
@@ -811,6 +835,17 @@
 
         <div class="card">
           <h2 class="card-title" style="margin-bottom: 10px;">Focused Study Session Logger</h2>
+          <div class="focus-timer-box">
+            <div>
+              <div style="font-size:0.74rem; color:var(--text-muted);">Focus Countdown</div>
+              <strong style="font-size:1.25rem; color:var(--accent-blue);" id="focusCountdownDisplay">45:00</strong>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn-outline" id="startFocusTimerBtn" style="padding:7px 11px; font-size:0.78rem;">Start</button>
+              <button type="button" class="btn-outline" id="resetFocusTimerBtn" style="padding:7px 11px; font-size:0.78rem;">Reset</button>
+            </div>
+          </div>
+
           <div class="field-group">
             <label class="field-label" for="studyCourseInput">Course or Topic Studied</label>
             <input type="text" class="input" id="studyCourseInput" placeholder="e.g., MCB 305 — Microbial Genetics" />
@@ -844,7 +879,7 @@
           </div>
 
           <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;">
-            <input type="search" id="appCourseSearchInput" class="input" style="flex: 1 1 180px;" placeholder="Search 40+ courses or free PDF/Word notes..." />
+            <input type="search" id="appCourseSearchInput" class="input" style="flex: 1 1 180px;" placeholder="Search courses or free PDF/Word study materials..." />
             <button type="button" id="searchMaterialsBtn" class="btn-outline">Search (-1 Pt)</button>
             <button type="button" id="appAddCustomDeptBtn" class="btn-primary">+ Add Custom</button>
           </div>
@@ -900,13 +935,13 @@
 
         <div class="workspace-grid workspace-grid-3" id="appPeerCards"></div>
 
-        <!-- Find Friend on Telegram Bot + Dedicated Mini App Video Ad Top-Up -->
+        <!-- Find Friend on Mini App + Dedicated App Video Ad Top-Up -->
         <div class="find-friend-box">
           <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap;">
             <div>
               <h3 class="card-title">Find Friend &amp; Mini App Video Points</h3>
               <p style="font-size: 0.84rem; color: var(--text-secondary); margin-top: 4px;">
-                Mini App points are separate from Telegram bot credits. Each Find Friend consumes <strong>2 Points</strong>.
+                Mini App points are separate from Telegram bot credits. Each Find Friend consumes <strong>2 Points</strong> and shows one registered member at a time.
               </p>
               <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 4px;">
                 Mini App Video Portal reward: <strong>+5 Points</strong> when exhausted (or <strong>+2 Points</strong> per ad watch, max 10/day).
@@ -1123,7 +1158,7 @@
     const UNIPLUS_BOT_USERNAME = "UniPlus_CGPA_Bot";
     const UNIPLUS_BOT_URL = `https://t.me/${UNIPLUS_BOT_USERNAME}`;
 
-    // Dedicated Mini App video portal link (different from Telegram bot video/perk link)
+    // Dedicated Mini App video link (separate from Telegram bot video/perk link)
     const MINIAPP_VIDEO_PORTAL_URL = "https://uniplus-ecosystem.vercel.app/watch-video.html";
 
     const WELCOME_BONUS_CREDITS = 50;
@@ -1134,7 +1169,7 @@
     const EXHAUSTED_VIDEO_REWARD = 5;
     const MAX_DAILY_AD_CLAIMS = 10;
 
-    // Mini App point costs (independent of Telegram bot credits)
+    // Mini App point costs (separate from Telegram bot credits)
     const APP_COSTS = {
       saveCgpa: 1,
       deleteCgpa: 1,
@@ -1162,7 +1197,7 @@
         category: 'Life Sciences & Microbiology',
         sourceLabel: 'Open Academic Courseware (Free)',
         fileUrl: './materials/general-microbiology-notes.pdf',
-        vipRequired: true,
+        vipOnly: true,
         cost: APP_COSTS.openMaterial
       },
       {
@@ -1172,7 +1207,7 @@
         category: 'Computer Science & IT',
         sourceLabel: 'MIT OpenCourseWare / Open Notes (Free)',
         fileUrl: './materials/data-structures-algorithms.pdf',
-        vipRequired: true,
+        vipOnly: true,
         cost: APP_COSTS.openMaterial
       },
       {
@@ -1182,7 +1217,7 @@
         category: 'Medicine, Nursing & Health Sciences',
         sourceLabel: 'Open University Study Pack (Free)',
         fileUrl: './materials/human-physiology-guide.docx',
-        vipRequired: true,
+        vipOnly: true,
         cost: APP_COSTS.openMaterial
       },
       {
@@ -1192,7 +1227,7 @@
         category: 'Engineering & Applied Sciences',
         sourceLabel: 'Open Engineering Repository (Free)',
         fileUrl: './materials/engineering-math-workbook.pdf',
-        vipRequired: true,
+        vipOnly: true,
         cost: APP_COSTS.openMaterial
       },
       {
@@ -1202,7 +1237,7 @@
         category: 'Law, Arts & Humanities',
         sourceLabel: 'Open Legal & Humanities Notes (Free)',
         fileUrl: './materials/legal-reasoning-briefs.docx',
-        vipRequired: true,
+        vipOnly: true,
         cost: APP_COSTS.openMaterial
       },
       {
@@ -1212,7 +1247,7 @@
         category: 'Business, Accounting & Social Sciences',
         sourceLabel: 'Open Academic Compendium (Free)',
         fileUrl: './materials/economics-accounting-guide.pdf',
-        vipRequired: true,
+        vipOnly: true,
         cost: APP_COSTS.openMaterial
       },
       {
@@ -1222,7 +1257,7 @@
         category: 'Agriculture & Natural Sciences',
         sourceLabel: 'Open Science Study Notes (Free)',
         fileUrl: './materials/agronomy-chemistry-notes.docx',
-        vipRequired: true,
+        vipOnly: true,
         cost: APP_COSTS.openMaterial
       },
       {
@@ -1232,7 +1267,7 @@
         category: 'Education & Quantitative Sciences',
         sourceLabel: 'Open Study Archive (Free)',
         fileUrl: './materials/research-statistics-guide.pdf',
-        vipRequired: true,
+        vipOnly: true,
         cost: APP_COSTS.openMaterial
       }
     ];
@@ -1401,23 +1436,6 @@
       } catch {}
     }
 
-    function getBotDeepLink(startParam = "") {
-      const tgId = getUniPlusTgId();
-      const payload = startParam ? `${startParam}_${tgId || "guest"}` : "";
-      return payload
-        ? `${UNIPLUS_BOT_URL}?start=${encodeURIComponent(payload)}`
-        : UNIPLUS_BOT_URL;
-    }
-
-    function openTelegramBot(startParam = "") {
-      const targetUrl = getBotDeepLink(startParam);
-      if (window.Telegram && window.Telegram.WebApp && typeof window.Telegram.WebApp.openTelegramLink === "function") {
-        window.Telegram.WebApp.openTelegramLink(targetUrl);
-      } else {
-        window.open(targetUrl, "_blank", "noopener,noreferrer");
-      }
-    }
-
     const masterPrograms = [
       'Microbiology', 'Computer Science', 'Medicine & Surgery', 'Nursing Science', 'Pharmacy',
       'Medical Laboratory Science', 'Biochemistry', 'Biotechnology', 'Industrial Chemistry', 'Physics',
@@ -1471,6 +1489,8 @@
     let currentFindIndex = 0;
     let activeFoundMember = null;
     let registeredMembersPool = [...FEATURED_PEERS];
+    let focusRemainingSecs = 45 * 60;
+    let focusTimerHandle = null;
 
     function loadState() {
       try {
@@ -1512,7 +1532,7 @@
       const current = Math.max(0, Number(state.credits) || 0);
       if (current < needed) {
         renderExhaustedBanner();
-        showToast(`Need ${needed} Mini App points for ${actionName} (you have ${current}). Watch a video on the app to earn points!`);
+        showToast(`Need ${needed} Mini App points for ${actionName} (you have ${current}). Watch an app video to earn points!`);
         return false;
       }
       state.credits = current - needed;
@@ -1844,6 +1864,79 @@
       showToast(`Study habit deleted (-${APP_COSTS.deleteHabit} point). Balance: ${state.credits}.`);
     };
 
+    function formatFocusClock(totalSecs) {
+      const safe = Math.max(0, Number(totalSecs) || 0);
+      const mins = Math.floor(safe / 60);
+      const secs = safe % 60;
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function renderFocusClock() {
+      const el = document.getElementById('focusCountdownDisplay');
+      if (el) el.textContent = formatFocusClock(focusRemainingSecs);
+    }
+
+    function completeFocusSessionAction() {
+      if (focusTimerHandle) {
+        clearInterval(focusTimerHandle);
+        focusTimerHandle = null;
+      }
+      const mins = Math.max(1, Number(document.getElementById('studyMinutesInput').value) || 45);
+      const courseLabel = document.getElementById('studyCourseInput').value.trim() || state.dept;
+      if (!spendAppPoints(APP_COSTS.completeFocus, 'Complete Focus Study')) {
+        focusRemainingSecs = mins * 60;
+        renderFocusClock();
+        return;
+      }
+      state.studyMins += mins;
+      document.getElementById('studyCourseInput').value = '';
+      focusRemainingSecs = mins * 60;
+      saveState();
+      renderHabits();
+      renderFocusClock();
+      showToast(`Completed ${mins}m focus study (${courseLabel}) — -${APP_COSTS.completeFocus} points. Balance: ${state.credits}.`);
+    }
+
+    document.getElementById('studyMinutesInput').addEventListener('change', (e) => {
+      if (focusTimerHandle) {
+        clearInterval(focusTimerHandle);
+        focusTimerHandle = null;
+      }
+      const mins = Math.max(1, Number(e.target.value) || 45);
+      focusRemainingSecs = mins * 60;
+      renderFocusClock();
+    });
+
+    document.getElementById('startFocusTimerBtn').addEventListener('click', () => {
+      if (focusTimerHandle) return;
+      if (focusRemainingSecs <= 0) {
+        const mins = Math.max(1, Number(document.getElementById('studyMinutesInput').value) || 45);
+        focusRemainingSecs = mins * 60;
+      }
+      showToast('Focus timer started.');
+      focusTimerHandle = setInterval(() => {
+        if (focusRemainingSecs > 1) {
+          focusRemainingSecs -= 1;
+          renderFocusClock();
+        } else {
+          focusRemainingSecs = 0;
+          renderFocusClock();
+          completeFocusSessionAction();
+        }
+      }, 1000);
+    });
+
+    document.getElementById('resetFocusTimerBtn').addEventListener('click', () => {
+      if (focusTimerHandle) {
+        clearInterval(focusTimerHandle);
+        focusTimerHandle = null;
+      }
+      const mins = Math.max(1, Number(document.getElementById('studyMinutesInput').value) || 45);
+      focusRemainingSecs = mins * 60;
+      renderFocusClock();
+      showToast('Focus timer reset.');
+    });
+
     function renderHabits() {
       const listEl = document.getElementById('habitListContainer');
       listEl.innerHTML = !state.habits.length
@@ -1889,17 +1982,7 @@
       showToast(`Study habit added (-${APP_COSTS.addHabit} point). Balance: ${state.credits}.`);
     });
 
-    document.getElementById('logSessionBtn').addEventListener('click', () => {
-      const mins = Math.max(1, Number(document.getElementById('studyMinutesInput').value) || 45);
-      const courseLabel = document.getElementById('studyCourseInput').value.trim() || state.dept;
-      if (!spendAppPoints(APP_COSTS.completeFocus, 'Complete Focus Study')) return;
-
-      state.studyMins += mins;
-      document.getElementById('studyCourseInput').value = '';
-      saveState();
-      renderHabits();
-      showToast(`Completed ${mins}m focus study (${courseLabel}) — -${APP_COSTS.completeFocus} points. Balance: ${state.credits}.`);
-    });
+    document.getElementById('logSessionBtn').addEventListener('click', completeFocusSessionAction);
 
     // All Courses / Programs + Free Open Materials Search (-1 pt) & VIP Document Access (-3 pts)
     function getAllProgramsList() {
@@ -1981,7 +2064,7 @@
           Active Course: <strong style="color:var(--text-primary);">${dept}</strong> • VIP Status: <strong style="color:${state.isVip ? 'var(--accent-emerald)' : 'var(--accent-amber)'};">${state.isVip ? 'VIP Unlocked' : 'Standard (Upgrade to VIP for PDF/Word)'}</strong>
         </div>
         ${listToRender.map((doc) => `
-          <div style="padding:12px 14px; border-radius:var(--radius-sm); background:var(--bg-surface); border:1px solid var(--border-subtle); display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+          <div class="material-item-card">
             <div style="flex:1 1 210px;">
               <strong style="font-size:0.88rem; display:block;">${doc.title}</strong>
               <span style="font-size:0.75rem; color:var(--text-muted); display:block; margin-top:2px;">
@@ -2441,6 +2524,7 @@
     renderTopKPIs();
     renderCgpaEngine();
     renderHabits();
+    renderFocusClock();
     renderMaterials();
     renderPeersTab();
     renderBonusControls();
