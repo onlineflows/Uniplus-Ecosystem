@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563EB'/%3E%3Cpath d='M18 18v16c0 7.7 6.3 14 14 14s14-6.3 14-14V18' stroke='white' stroke-width='6' stroke-linecap='round' fill='none'/%3E%3Cpath d='M46 14v12M40 20h12' stroke='%2310B981' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 8L6 20l26 12 20-9.2V34h4V20L32 8z' fill='%230B2E8A'/%3E%3Cpath d='M16 26v8c0 9.5 7.2 17.5 16 20 8.8-2.5 16-10.5 16-20v-8l-16 7.4L16 26z' fill='%231D4ED8'/%3E%3Cpath d='M32 34l-9 9h6v10h6V43h6l-9-9z' fill='%2338BDF8'/%3E%3C/svg%3E" />
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -131,10 +131,10 @@
     }
 
     .brand-logo {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
-      background: linear-gradient(135deg, var(--accent-blue), var(--accent-blue-dark));
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: transparent;
       display: grid;
       place-items: center;
       flex-shrink: 0;
@@ -546,9 +546,10 @@
     <div>
       <div class="brand-box">
         <div class="brand-logo" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-            <path d="M5 5v7a7 7 0 0 0 14 0V5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
-            <path d="M18 3v6M15 6h6" stroke="#34D399" stroke-width="2.4" stroke-linecap="round"/>
+          <svg width="36" height="36" viewBox="0 0 64 64" fill="none">
+            <path d="M32 7L5 19.5L32 32L52 22.8V35.5H56V19.5L32 7Z" fill="#0A2E8A"/>
+            <path d="M15 26.5V35C15 44.6 22.2 52.8 32 55.4C41.8 52.8 49 44.6 49 35V26.5L32 34.3L15 26.5Z" fill="#1D4ED8"/>
+            <path d="M32 34L22.5 43.5H28.5V53H35.5V43.5H41.5L32 34Z" fill="#38BDF8"/>
           </svg>
         </div>
         <div>
@@ -557,7 +558,7 @@
         </div>
       </div>
 
-      <nav class="side-nav">
+      <nav class="side-nav" id="sidebarNav">
         <button type="button" class="nav-btn active" data-tab="cgpa">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/></svg>
           CGPA &amp; Target Engine
@@ -598,7 +599,11 @@
   <header class="app-topbar">
     <div class="topbar-left">
       <div class="mobile-brand-mini display-font">
-        <span style="width: 9px; height: 9px; border-radius: 50%; background: var(--accent-emerald);"></span>
+        <svg width="24" height="24" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M32 7L5 19.5L32 32L52 22.8V35.5H56V19.5L32 7Z" fill="#0A2E8A"/>
+          <path d="M15 26.5V35C15 44.6 22.2 52.8 32 55.4C41.8 52.8 49 44.6 49 35V26.5L32 34.3L15 26.5Z" fill="#1D4ED8"/>
+          <path d="M32 34L22.5 43.5H28.5V53H35.5V43.5H41.5L32 34Z" fill="#38BDF8"/>
+        </svg>
         UniPlus
       </div>
       <h1 class="page-heading" id="pageTitle">CGPA &amp; Target Engine</h1>
@@ -606,7 +611,7 @@
 
     <div class="topbar-right">
       <button type="button" class="status-chip" onclick="switchTab('upgrade')" title="Manage credits or verify pass">
-        <span id="creditBadge">10 Credits</span>
+        <span id="creditBadge">50 Credits</span>
       </button>
       <button type="button" class="icon-action" id="themeBtn" aria-label="Toggle theme">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
@@ -888,10 +893,12 @@
 
             <div style="padding: 12px 14px; border-radius: var(--radius-md); background: var(--bg-surface); border: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
               <div>
-                <strong style="font-size: 0.88rem;">Free Bonus Credits (+5 Credits)</strong>
-                <div style="font-size: 0.78rem; color: var(--text-secondary);">Top up free calculation credits</div>
+                <strong style="font-size: 0.88rem;">Daily Login Bonus (+10 Credits / Day)</strong>
+                <div style="font-size: 0.78rem; color: var(--text-secondary);" id="bonusStatusText">
+                  50-credit welcome bonus locked • +10 daily login bonus checked once per day
+                </div>
               </div>
-              <button type="button" class="btn-outline" id="claimFreeCreditsBtn">Claim +5 Credits</button>
+              <button type="button" class="btn-outline" id="claimFreeCreditsBtn">Check Daily Bonus</button>
             </div>
           </div>
         </div>
@@ -957,7 +964,7 @@
   </main>
 
   <!-- MOBILE FIXED BOTTOM BAR -->
-  <nav class="bottom-nav" aria-label="Mobile Bottom Navigation">
+  <nav class="bottom-nav" id="bottomNav" aria-label="Mobile Bottom Navigation">
     <button type="button" class="bottom-nav-btn active" data-tab="cgpa">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/></svg>
       <span>CGPA</span>
@@ -985,28 +992,33 @@
     const UNIPLUS_BOT_URL = `https://t.me/${UNIPLUS_BOT_USERNAME}`;
     const UNIPLUS_APP_BASE = "https://uniplus-ecosystem.vercel.app/app.html";
 
-    // WhatsApp Community (with 2 groups) + Telegram Community (with groups)
+    const WELCOME_BONUS_CREDITS = 50;
+    const DAILY_LOGIN_BONUS_CREDITS = 10;
+    const STORAGE_KEY = 'uniplus_app_state_v2';
+    const BONUS_BACKUP_KEY = 'uniplus_bonus_ledger_v1';
+
+    // Exact Telegram & WhatsApp Community + Group Links
     const UNIPLUS_COMMUNITIES = {
       whatsapp: {
         title: "UniPlus WhatsApp Community",
         badge: "WhatsApp • 2 Groups",
         description:
           "Official WhatsApp community by UniPlus (powered by Onlineflows) for university students to join focused study and peer groups, share academic tips, and stay connected across campuses.",
-        url: "https://chat.whatsapp.com/REPLACE_WHATSAPP_COMMUNITY_LINK",
+        url: "https://chat.whatsapp.com/Io2gR8XccSS5mP7TQiJHCE",
         groups: [
           {
             id: "wa_cgpa_course_help",
-            title: "UniPlus CGPA & Course Help (WhatsApp)",
+            title: "UniPlus CGPA and Course Help",
             description:
               "A dedicated WhatsApp group for discussing course units, GPA/CGPA calculations, exam prep, and subject-specific academic support.",
-            url: "https://chat.whatsapp.com/REPLACE_WITH_WA_GROUP_1"
+            url: "https://chat.whatsapp.com/Io2gR8XccSS5mP7TQiJHCE"
           },
           {
             id: "wa_peers_campus_hub",
-            title: "UniPlus Peers & Campus Hub (WhatsApp)",
+            title: "UniPlus Peers & Campus Hub",
             description:
               "A WhatsApp group for peer networking, study accountability, campus updates, and general student collaboration.",
-            url: "https://chat.whatsapp.com/REPLACE_WITH_WA_GROUP_2"
+            url: "https://chat.whatsapp.com/Kup1k87F6dJ6LScUlj87Yo?s=cl&p=a&iam=2"
           }
         ]
       },
@@ -1015,28 +1027,28 @@
         badge: "Telegram • 3 Groups",
         description:
           "Official Telegram community by UniPlus (powered by Onlineflows) housing specialized study, peer, and bot-connected groups alongside direct Telegram messaging for registered members.",
-        url: UNIPLUS_BOT_URL,
+        url: "https://t.me/UniPlusTelegramCommunity",
         groups: [
           {
             id: "tg_cgpa_academic_lounge",
             title: "UniPlus CGPA & Academic Lounge",
             description:
               "Telegram group for GPA/CGPA breakdowns, grading system questions, past questions/notes sharing, and study strategies.",
-            url: "https://t.me/REPLACE_WITH_TG_GROUP_1"
+            url: "https://t.me/+8iKXOmKb9rI0NzA8"
           },
           {
             id: "tg_peers_direct_connect",
-            title: "UniPlus Peers & Direct Connect",
+            title: "UniPlus Peers & Direct Contacts",
             description:
               "Telegram group for students to meet peers, coordinate study partners, and connect directly with registered members on Telegram.",
-            url: "https://t.me/REPLACE_WITH_TG_GROUP_2"
+            url: "https://t.me/+Its1IVp0cbllYTRk"
           },
           {
             id: "tg_bot_perks_vip_updates",
             title: "UniPlus Bot, Perks & VIP Updates",
             description:
               "Telegram group for @UniPlus_CGPA_Bot announcements, credit/perk tips, VIP pass updates, and feature feedback.",
-            url: "https://t.me/REPLACE_WITH_TG_GROUP_3"
+            url: "https://t.me/+b5C5meWSvMs5YTFk"
           }
         ]
       }
@@ -1049,7 +1061,55 @@
       if (tgUser && tgUser.id) return String(tgUser.id);
 
       const params = new URLSearchParams(window.location.search);
-      return params.get("tg_id") || "";
+      return (params.get("tg_id") || "").trim();
+    }
+
+    function getUserIdentityKey() {
+      const tgId = getUniPlusTgId();
+      if (tgId) return `tg_${tgId}`;
+      let localUid = localStorage.getItem('uniplus_device_uid');
+      if (!localUid) {
+        localUid = `guest_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+        localStorage.setItem('uniplus_device_uid', localUid);
+      }
+      return localUid;
+    }
+
+    function getTodayDateKey() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function loadBonusLedger(identityKey) {
+      try {
+        const raw = localStorage.getItem(BONUS_BACKUP_KEY);
+        const all = raw ? JSON.parse(raw) : {};
+        return all[identityKey] || {
+          welcomeClaimed: false,
+          welcomeClaimedAt: null,
+          lastDailyBonusDate: null,
+          dailyClaimedDates: []
+        };
+      } catch {
+        return {
+          welcomeClaimed: false,
+          welcomeClaimedAt: null,
+          lastDailyBonusDate: null,
+          dailyClaimedDates: []
+        };
+      }
+    }
+
+    function saveBonusLedger(identityKey, entry) {
+      try {
+        const raw = localStorage.getItem(BONUS_BACKUP_KEY);
+        const all = raw ? JSON.parse(raw) : {};
+        all[identityKey] = entry;
+        localStorage.setItem(BONUS_BACKUP_KEY, JSON.stringify(all));
+      } catch {}
     }
 
     function getBotDeepLink(startParam = "") {
@@ -1081,13 +1141,12 @@
     function syncOutgoingBotLinks() {
       document.querySelectorAll('a[href*="t.me/"]').forEach((link) => {
         const currentHref = link.getAttribute("href") || "";
-        if (!currentHref.includes(UNIPLUS_BOT_USERNAME)) {
+        const isCommunityInvite = currentHref.includes("t.me/+") || currentHref.includes("UniPlusTelegramCommunity");
+        if (!isCommunityInvite && !currentHref.includes(UNIPLUS_BOT_USERNAME)) {
           link.setAttribute("href", getBotDeepLink());
         }
       });
     }
-
-    const STORAGE_KEY = 'uniplus_app_state_v2';
 
     const masterPrograms = [
       'Microbiology', 'Computer Science', 'Medicine & Surgery', 'Nursing Science', 'Pharmacy',
@@ -1105,7 +1164,9 @@
     const defaultState = {
       theme: 'dark',
       activeTab: 'cgpa',
-      credits: 10,
+      credits: 0,
+      welcomeBonusClaimed: false,
+      lastDailyBonusDate: null,
       planName: 'Starter Pass',
       planExpiry: '',
       lastTxRef: '',
@@ -1151,6 +1212,83 @@
       renderTopKPIs();
     }
 
+    // Verified & Backed-Up Bonus Engine:
+    // 1) Fixed 50-credit welcome bonus awarded ONCE upon registration/first setup
+    // 2) Fixed 10-credit daily login bonus awarded AT MOST ONCE per calendar day (YYYY-MM-DD)
+    function processVerifiedBonuses(manualCheck = false) {
+      const identityKey = getUserIdentityKey();
+      const todayKey = getTodayDateKey();
+      const ledger = loadBonusLedger(identityKey);
+
+      let creditsAdded = 0;
+      const messages = [];
+
+      // Verify & apply one-time 50-credit registration welcome bonus
+      const alreadyGotWelcome = Boolean(state.welcomeBonusClaimed || ledger.welcomeClaimed);
+      if (!alreadyGotWelcome) {
+        state.credits = (Number(state.credits) || 0) + WELCOME_BONUS_CREDITS;
+        state.welcomeBonusClaimed = true;
+        ledger.welcomeClaimed = true;
+        ledger.welcomeClaimedAt = new Date().toISOString();
+        creditsAdded += WELCOME_BONUS_CREDITS;
+        messages.push(`+${WELCOME_BONUS_CREDITS} Welcome Bonus`);
+      } else {
+        state.welcomeBonusClaimed = true;
+        ledger.welcomeClaimed = true;
+      }
+
+      // Verify & apply once-per-day 10-credit login bonus
+      if (!Array.isArray(ledger.dailyClaimedDates)) {
+        ledger.dailyClaimedDates = [];
+      }
+      const alreadyGotTodayDaily =
+        state.lastDailyBonusDate === todayKey ||
+        ledger.lastDailyBonusDate === todayKey ||
+        ledger.dailyClaimedDates.includes(todayKey);
+
+      if (!alreadyGotTodayDaily) {
+        state.credits = (Number(state.credits) || 0) + DAILY_LOGIN_BONUS_CREDITS;
+        state.lastDailyBonusDate = todayKey;
+        ledger.lastDailyBonusDate = todayKey;
+        ledger.dailyClaimedDates.push(todayKey);
+        creditsAdded += DAILY_LOGIN_BONUS_CREDITS;
+        messages.push(`+${DAILY_LOGIN_BONUS_CREDITS} Daily Login Bonus`);
+      } else {
+        state.lastDailyBonusDate = ledger.lastDailyBonusDate || state.lastDailyBonusDate || todayKey;
+        ledger.lastDailyBonusDate = state.lastDailyBonusDate;
+        if (!ledger.dailyClaimedDates.includes(todayKey)) {
+          ledger.dailyClaimedDates.push(todayKey);
+        }
+      }
+
+      saveBonusLedger(identityKey, ledger);
+      saveState();
+      updateBonusStatusUI(ledger, todayKey);
+
+      if (creditsAdded > 0) {
+        showToast(`Verified: ${messages.join(' & ')} credited!`);
+      } else if (manualCheck) {
+        showToast(`Already claimed today's ${DAILY_LOGIN_BONUS_CREDITS}-credit daily bonus (50 welcome bonus is fixed once).`);
+      }
+
+      syncStudentToSupabase({
+        telegramId: getUniPlusTgId(),
+        tgHandle: state.tgHandle,
+        dept: state.dept,
+        school: state.school,
+        scale: state.scale,
+        credits: state.credits,
+        planName: state.planName
+      });
+    }
+
+    function updateBonusStatusUI(ledger, todayKey) {
+      const el = document.getElementById('bonusStatusText');
+      if (!el) return;
+      const dailyDoneToday = ledger.lastDailyBonusDate === todayKey || (ledger.dailyClaimedDates || []).includes(todayKey);
+      el.textContent = `Welcome (${WELCOME_BONUS_CREDITS} cr): Claimed Once • Daily (${DAILY_LOGIN_BONUS_CREDITS} cr for ${todayKey}): ${dailyDoneToday ? 'Claimed Today ✓' : 'Available'}`;
+    }
+
     function showToast(msg) {
       const box = document.getElementById('toastBox');
       box.textContent = msg;
@@ -1167,7 +1305,7 @@
       saveState();
     });
 
-    // Tab Navigation
+    // Tab Navigation (Desktop Sidebar + Mobile Bottom Nav)
     const tabTitles = {
       cgpa: 'CGPA & Target Engine',
       habits: 'Study Habits & Streaks',
@@ -1177,23 +1315,31 @@
     };
 
     function switchTab(tabName) {
-      state.activeTab = tabName;
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-      const target = document.getElementById(`tab-${tabName}`);
-      if (target) target.classList.add('active');
+      const safeTab = tabTitles[tabName] ? tabName : 'cgpa';
+      state.activeTab = safeTab;
 
-      document.querySelectorAll('.nav-btn, .bottom-nav-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.getAttribute('data-tab') === tabName);
+      document.querySelectorAll('.tab-panel').forEach((panel) => {
+        panel.classList.toggle('active', panel.id === `tab-${safeTab}`);
       });
 
-      document.getElementById('pageTitle').textContent = tabTitles[tabName] || 'UniPlus';
+      document.querySelectorAll('.nav-btn, .bottom-nav-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.getAttribute('data-tab') === safeTab);
+      });
+
+      document.getElementById('pageTitle').textContent = tabTitles[safeTab] || 'UniPlus';
       saveState();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    document.querySelectorAll('[data-tab]').forEach(el => {
-      el.addEventListener('click', () => switchTab(el.getAttribute('data-tab')));
-    });
+    function bindNavigationEvents() {
+      document.querySelectorAll('[data-tab]').forEach((el) => {
+        el.addEventListener('click', (event) => {
+          event.preventDefault();
+          const tab = el.getAttribute('data-tab');
+          if (tab) switchTab(tab);
+        });
+      });
+    }
 
     // CGPA Engine
     const gradeScales = {
@@ -1600,9 +1746,7 @@
     });
 
     document.getElementById('claimFreeCreditsBtn').addEventListener('click', () => {
-      state.credits += 5;
-      saveState();
-      showToast('+5 free credits added!');
+      processVerifiedBonuses(true);
     });
 
     document.getElementById('saveProfileBtn').addEventListener('click', () => {
@@ -1611,6 +1755,15 @@
       state.school = document.getElementById('profileSchoolInput').value.trim() || 'University';
       state.tgHandle = document.getElementById('profileTgInput').value.trim();
       saveState();
+      syncStudentToSupabase({
+        telegramId: getUniPlusTgId(),
+        tgHandle: state.tgHandle,
+        dept: state.dept,
+        school: state.school,
+        scale: state.scale,
+        credits: state.credits,
+        planName: state.planName
+      });
       showToast('Profile settings saved.');
     });
 
@@ -1666,24 +1819,18 @@
       }
     }
 
-    async function saveCgpaRecordToSupabase(studentId, semesterLabel, gpa, totalUnits) {
-      if (!sbClient || !studentId) return;
-      const { error } = await sbClient.from('cgpa_records').insert({
-        student_id: studentId,
-        semester_label: semesterLabel,
-        gpa: Number(gpa),
-        total_units: Number(totalUnits)
-      });
-      if (error) console.warn('CGPA record insert note:', error.message);
-    }
-
     function handleUrlRouting() {
       const params = new URLSearchParams(window.location.search);
       const deptParam = params.get('dept');
       const planParam = params.get('plan');
 
       if (deptParam && deptParam.trim()) {
-        addCustomProgram(deptParam.trim());
+        const cleanDept = deptParam.trim();
+        if (!getAllProgramsList().some(d => d.toLowerCase() === cleanDept.toLowerCase())) {
+          state.customDepts.unshift(cleanDept);
+        }
+        state.dept = cleanDept;
+        saveState();
       }
 
       if (window.location.hash === '#upgrade' || planParam) {
@@ -1700,12 +1847,14 @@
       }
     }
 
+    bindNavigationEvents();
     syncOutgoingBotLinks();
     renderTopKPIs();
     renderCgpaEngine();
     renderHabits();
     renderMaterials();
     renderPeersTab();
+    processVerifiedBonuses(false);
     handleUrlRouting();
   </script>
 </body>
