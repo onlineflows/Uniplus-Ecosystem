@@ -12,6 +12,10 @@
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563EB'/%3E%3Cpath d='M18 18v16c0 7.7 6.3 14 14 14s14-6.3 14-14V18' stroke='white' stroke-width='6' stroke-linecap='round' fill='none'/%3E%3Cpath d='M46 14v12M40 20h12' stroke='%2310B981' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E" />
 
+  <!-- Add inside <head> or right before your main <script> in app.html -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+
   <style>
     :root {
       --bg-canvas: #070B14;
@@ -1415,6 +1419,51 @@
       document.getElementById('profileSchoolInput').value = state.school;
       document.getElementById('profileTgInput').value = state.tgHandle;
     }
+
+    // Replace with your own Supabase Project URL and anon key
+const SUPABASE_URL = 'https://bkgmaxeszvgtqpfqwqki.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_EA8LXpY61iidlkTqTYL6Uw_jU5LBsSN';
+
+const sbClient = (window.supabase && SUPABASE_URL.startsWith('https://'))
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+  : null;
+
+// Example helper to upsert a student profile by telegram_id (or a local/session ID)
+async function syncStudentToSupabase(profileData) {
+  if (!sbClient) return;
+  try {
+    const payload = {
+      telegram_id: profileData.telegramId ? Number(profileData.telegramId) : null,
+      telegram_handle: profileData.tgHandle || null,
+      department: profileData.dept,
+      university: profileData.school,
+      scale: Number(profileData.scale) || 5.0,
+      credits: Number(profileData.credits) || 0,
+      plan_name: profileData.planName || 'Starter Pass'
+    };
+
+    const { error } = await sbClient
+      .from('students')
+      .upsert(payload, { onConflict: 'telegram_id' });
+
+    if (error) console.warn('Supabase sync note:', error.message);
+  } catch (err) {
+    console.warn('Supabase offline fallback:', err);
+  }
+}
+
+// Example helper to save a semester GPA record
+async function saveCgpaRecordToSupabase(studentId, semesterLabel, gpa, totalUnits) {
+  if (!sbClient || !studentId) return;
+  const { error } = await sbClient.from('cgpa_records').insert({
+    student_id: studentId,
+    semester_label: semesterLabel,
+    gpa: Number(gpa),
+    total_units: Number(totalUnits)
+  });
+  if (error) console.warn('CGPA record insert note:', error.message);
+}
+
 
     // Handle Deep-Link Params from index.html (?plan=monthly#upgrade, ?dept=Law)
     function handleUrlRouting() {
