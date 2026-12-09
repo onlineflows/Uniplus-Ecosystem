@@ -503,6 +503,15 @@
       gap: 12px;
     }
 
+    .perk-tip-note {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      font-size: 0.8rem;
+      color: var(--text-primary);
+    }
+
     .community-section {
       margin-top: 22px;
       padding-top: 20px;
@@ -860,6 +869,10 @@
             <span class="pill-badge" id="findCostBadge">Cost: 2 Credits / Find</span>
           </div>
 
+          <div class="perk-tip-note" id="botPerkInstructionBox">
+            <strong>Tip for watching ads:</strong> When you open <strong>@UniPlus_CGPA_Bot</strong> on Telegram, tap <strong>🎁 Free Perk</strong> in the bot menu to see and watch the available video ad.
+          </div>
+
           <div style="display: flex; gap: 10px; flex-wrap: wrap;">
             <button type="button" class="btn-primary" id="findFriendBotBtn">
               Find Friend on Telegram Bot (-2 Credits)
@@ -1048,13 +1061,13 @@
     const STORAGE_KEY = 'uniplus_app_state_v2';
     const BONUS_BACKUP_KEY = 'uniplus_bonus_ledger_v1';
 
-    // Five specified peers (usernames stored in link target only, never displayed visibly)
+    // Specified peers (usernames stored in link target only; never shown visibly)
     const FEATURED_PEERS = [
       {
         name: "Sarah Raph",
         gender: "Female",
         school: "Federal University Wukari",
-        username: "@callmephina",
+        username: "@callmehphina",
         note: "Active student peer open for study collaboration and recommendations."
       },
       {
@@ -1084,6 +1097,20 @@
         school: "Federal University Wukari",
         username: "@princesol1",
         note: "Focused on exam preparation, revision sessions, and peer networking."
+      },
+      {
+        name: "Kenzie Joy",
+        gender: "Female",
+        school: "Federal University Wukari",
+        username: "@lovely_creation02",
+        note: "Open to peer study support, academic notes exchange, and campus connections."
+      },
+      {
+        name: "Joy",
+        gender: "Female",
+        school: "Federal University Wukari",
+        username: "@Rika22",
+        note: "Available for study accountability, coursework tips, and peer collaboration."
       }
     ];
 
@@ -1210,6 +1237,15 @@
       return payload
         ? `${UNIPLUS_BOT_URL}?start=${encodeURIComponent(payload)}`
         : UNIPLUS_BOT_URL;
+    }
+
+    function openTelegramBot(startParam = "") {
+      const targetUrl = getBotDeepLink(startParam);
+      if (window.Telegram && window.Telegram.WebApp && typeof window.Telegram.WebApp.openTelegramLink === "function") {
+        window.Telegram.WebApp.openTelegramLink(targetUrl);
+      } else {
+        window.open(targetUrl, "_blank", "noopener,noreferrer");
+      }
     }
 
     function syncOutgoingBotLinks() {
@@ -1366,7 +1402,7 @@
       box.textContent = msg;
       box.classList.add('show');
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => box.classList.remove('show'), 2800);
+      window._toastTimer = setTimeout(() => box.classList.remove('show'), 3400);
     }
 
     // Theme
@@ -1778,19 +1814,17 @@
     document.getElementById('findFriendBotBtn').addEventListener('click', () => {
       const currentCredits = Number(state.credits) || 0;
       if (currentCredits < FIND_FRIEND_COST_CREDITS) {
-        showToast(`Need ${FIND_FRIEND_COST_CREDITS} credits to Find Friend. Watch an ad (+${AD_REWARD_CREDITS} cr) or check Daily Bonus.`);
+        showToast(`Need ${FIND_FRIEND_COST_CREDITS} credits to Find Friend. Tap Watch Ad (+${AD_REWARD_CREDITS} cr) and click Free Perk in @${UNIPLUS_BOT_USERNAME}.`);
         return;
       }
 
       state.credits = currentCredits - FIND_FRIEND_COST_CREDITS;
       saveState();
-      showToast(`-${FIND_FRIEND_COST_CREDITS} credits used. Opening Find Friend on @${UNIPLUS_BOT_USERNAME}...`);
-
-      const botUrl = getBotDeepLink("findfriend");
-      window.open(botUrl, "_blank", "noopener,noreferrer");
+      showToast(`-${FIND_FRIEND_COST_CREDITS} credits used. Opening @${UNIPLUS_BOT_USERNAME} — tap Free Perk for video ads if needed.`);
+      openTelegramBot("findfriend");
     });
 
-    // Watch Ad for Credits (Balanced for ₦1 per ad -> +2 credits, max 10/day)
+    // Watch Ad -> Redirects to @UniPlus_CGPA_Bot & reminds user to tap Free Perk
     document.getElementById('watchAdForCreditsBtn').addEventListener('click', () => {
       const identityKey = getUserIdentityKey();
       const todayKey = getTodayDateKey();
@@ -1801,7 +1835,8 @@
 
       const claimedToday = Number(ledger.adClaimsByDate[todayKey] || 0);
       if (claimedToday >= MAX_DAILY_AD_CLAIMS) {
-        showToast(`Daily ad reward limit (${MAX_DAILY_AD_CLAIMS}/day) reached for today.`);
+        showToast(`Daily ad reward limit (${MAX_DAILY_AD_CLAIMS}/day) reached. Opening @${UNIPLUS_BOT_USERNAME} — tap Free Perk.`);
+        openTelegramBot("freeperk");
         return;
       }
 
@@ -1810,7 +1845,8 @@
 
       state.credits = (Number(state.credits) || 0) + AD_REWARD_CREDITS;
       saveState();
-      showToast(`Ad verified: +${AD_REWARD_CREDITS} credits added (${claimedToday + 1}/${MAX_DAILY_AD_CLAIMS} today).`);
+      showToast(`+${AD_REWARD_CREDITS} credits added. Opening @${UNIPLUS_BOT_USERNAME} — click Free Perk to watch the video ad!`);
+      openTelegramBot("freeperk");
     });
 
     // Upgrade & Payment Verification Center
