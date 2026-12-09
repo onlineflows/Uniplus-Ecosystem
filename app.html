@@ -1054,6 +1054,59 @@ function renderCommunityGroups(communityKey, containerEl) {
   `;
 }
 
+    const UNIPLUS_COMMUNITIES = {
+  whatsapp: {
+    title: "UniPlus WhatsApp Community",
+    description:
+      "Official WhatsApp community by UniPlus (powered by Onlineflows) for university students to join focused study and peer groups, share academic tips, and stay connected across campuses.",
+    url: "https://chat.whatsapp.com/REPLACE_WHATSAPP_COMMUNITY_LINK",
+    groups: [
+      {
+        id: "wa_cgpa_course_help",
+        title: "UniPlus CGPA & Course Help (WhatsApp)",
+        description:
+          "A dedicated WhatsApp group for discussing course units, GPA/CGPA calculations, exam prep, and subject-specific academic support.",
+        url: "https://chat.whatsapp.com/REPLACE_WITH_WA_GROUP_1"
+      },
+      {
+        id: "wa_peers_campus_hub",
+        title: "UniPlus Peers & Campus Hub (WhatsApp)",
+        description:
+          "A WhatsApp group for peer networking, study accountability, campus updates, and general student collaboration.",
+        url: "https://chat.whatsapp.com/REPLACE_WITH_WA_GROUP_2"
+      }
+    ]
+  },
+  telegram: {
+    title: "UniPlus Telegram Community",
+    description:
+      "Official Telegram community by UniPlus (powered by Onlineflows) housing specialized study, peer, and bot-connected groups alongside direct Telegram messaging for registered members.",
+    url: "https://t.me/UniPlus_CGPA_Bot",
+    groups: [
+      {
+        id: "tg_cgpa_academic_lounge",
+        title: "UniPlus CGPA & Academic Lounge",
+        description:
+          "Telegram group for GPA/CGPA breakdowns, grading system questions, past questions/notes sharing, and study strategies.",
+        url: "https://t.me/REPLACE_WITH_TG_GROUP_1"
+      },
+      {
+        id: "tg_peers_direct_connect",
+        title: "UniPlus Peers & Direct Connect",
+        description:
+          "Telegram group for students to meet peers, coordinate study partners, and connect directly with registered members on Telegram.",
+        url: "https://t.me/REPLACE_WITH_TG_GROUP_2"
+      },
+      {
+        id: "tg_bot_perks_vip_updates",
+        title: "UniPlus Bot, Perks & VIP Updates",
+        description:
+          "Telegram group for @UniPlus_CGPA_Bot announcements, credit/perk tips, VIP pass updates, and feature feedback.",
+        url: "https://t.me/REPLACE_WITH_TG_GROUP_3"
+      }
+    ]
+  }
+};
 
     const STORAGE_KEY = 'uniplus_app_state_v2';
 
