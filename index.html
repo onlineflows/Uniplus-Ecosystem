@@ -655,7 +655,7 @@
       </nav>
 
       <div class="nav-actions">
-        <span class="pill pill-emerald" id="navCreditsBadge">50 Credits</span>
+        <span class="pill pill-emerald" id="navCreditsBadge">0 Credits</span>
         <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Toggle light or dark mode">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
         </button>
@@ -686,7 +686,7 @@
 
         <div class="hero-trust-strip">
           <div class="hero-trust-item">
-            <strong>50 Welcome Credits</strong><span>(Once)</span>
+            <strong>Welcome Bonus</strong><span>Unlocked on App Launch</span>
           </div>
           <div class="hero-trust-item">
             <strong>+10 Daily Bonus</strong><span>(Once / Day)</span>
@@ -797,7 +797,7 @@
       <div class="grid-3" id="landingPeerCards"></div>
 
       <div class="perk-banner">
-        <strong>Credit &amp; Ad Reminder:</strong> Your journey starts with <strong>50 Welcome Credits</strong> (once) and <strong>+10 Daily Login Bonus</strong> (once per day). Find Friend on <strong>@UniPlus_CGPA_Bot</strong> costs <strong>2 Credits</strong> per search, and watching an ad grants <strong>+2 Credits</strong> (up to 10/day)—when you open <strong>@UniPlus_CGPA_Bot</strong> on Telegram, tap <strong>🎁 Free Perk</strong> in the bot menu to watch available video ads.
+        <strong>Credit &amp; Ad Reminder:</strong> Your welcome bonus is initiated when you open the app, followed by a <strong>+10 Daily Login Bonus</strong> (once per day). Find Friend on <strong>@UniPlus_CGPA_Bot</strong> costs <strong>2 Credits</strong> per search, and watching an ad grants <strong>+2 Credits</strong> (up to 10/day)—when you open <strong>@UniPlus_CGPA_Bot</strong> on Telegram, tap <strong>🎁 Free Perk</strong> in the bot menu to watch available video ads.
       </div>
 
       <div class="grid-2" style="margin-top: 18px;">
@@ -846,8 +846,8 @@
       <div class="section-head">
         <div>
           <span class="pill">FLEXIBLE ACCESS</span>
-          <h2 class="display-font" style="margin-top: 8px;">Start With 50 Welcome Credits or Unlock Passes</h2>
-          <p>Begin with your 50-credit welcome bonus and +10 daily login bonus, or verify a Flutterwave or Telegram Stars reference inside the app.</p>
+          <h2 class="display-font" style="margin-top: 8px;">Launch the App or Unlock Extended Passes</h2>
+          <p>Open the app to initiate your welcome bonus and daily login bonus, or verify a Flutterwave or Telegram Stars reference inside the app.</p>
         </div>
       </div>
 
@@ -860,7 +860,7 @@
               Ideal for testing your GPA targets, tracking study habits, and connecting with peers.
             </p>
             <ul class="pass-list">
-              <li>• 50 Welcome Credits (claimed once)</li>
+              <li>• Welcome bonus initiated on app launch</li>
               <li>• +10 Daily Login Bonus (once per day)</li>
               <li>• 5.00, 4.00 &amp; 10.0 CGPA calculator</li>
               <li>• AI study prompt builder &amp; peer links</li>
@@ -934,8 +934,6 @@
     const STORAGE_KEY = 'uniplus_app_state_v2';
     const BONUS_BACKUP_KEY = 'uniplus_bonus_ledger_v1';
 
-    const WELCOME_BONUS_CREDITS = 50;
-    const DAILY_LOGIN_BONUS_CREDITS = 10;
     const AD_REWARD_CREDITS = 2;
     const MAX_DAILY_AD_CLAIMS = 10;
 
@@ -980,7 +978,7 @@
         { code: "03", title: "AI Study Prompt Builder", desc: "Generate tailored prompts to explain tough concepts, build practice quizzes, or summarize notes." }
       ],
       bot: [
-        { code: "01", title: "50 Welcome + 10 Daily Credits", desc: "Start with 50 welcome credits once and claim a +10 daily login bonus once per day." },
+        { code: "01", title: "Welcome & Daily Credits", desc: "Open the app to initiate your welcome bonus and claim a +10 daily login bonus once per day." },
         { code: "02", title: "Find Friend (-2 Credits)", desc: "Discover registered members on @UniPlus_CGPA_Bot using credits from your balance." },
         { code: "03", title: "Watch Ad (+2 Credits)", desc: "Earn +2 credits per ad (up to 10/day) and tap Free Perk inside @UniPlus_CGPA_Bot to watch ads." }
       ]
@@ -989,8 +987,8 @@
     const defaultState = {
       theme: 'dark',
       activeTab: 'cgpa',
-      credits: WELCOME_BONUS_CREDITS,
-      welcomeBonusClaimed: true,
+      credits: 0,
+      welcomeBonusClaimed: false,
       lastDailyBonusDate: null,
       planName: 'Starter Pass',
       planExpiry: '',
@@ -1080,48 +1078,6 @@
         all[identityKey] = entry;
         localStorage.setItem(BONUS_BACKUP_KEY, JSON.stringify(all));
       } catch {}
-    }
-
-    function ensureInitialBonuses() {
-      const identityKey = getUserIdentityKey();
-      const todayKey = getTodayDateKey();
-      const ledger = loadBonusLedger(identityKey);
-      let changed = false;
-
-      if (!state.welcomeBonusClaimed && !ledger.welcomeClaimed) {
-        state.credits = Math.max(WELCOME_BONUS_CREDITS, (Number(state.credits) || 0) + WELCOME_BONUS_CREDITS);
-        state.welcomeBonusClaimed = true;
-        ledger.welcomeClaimed = true;
-        changed = true;
-      } else {
-        if ((Number(state.credits) || 0) === 0 && !ledger.welcomeClaimed) {
-          state.credits = WELCOME_BONUS_CREDITS;
-          changed = true;
-        }
-        state.welcomeBonusClaimed = true;
-        ledger.welcomeClaimed = true;
-      }
-
-      if (!Array.isArray(ledger.dailyClaimedDates)) ledger.dailyClaimedDates = [];
-      const claimedToday =
-        state.lastDailyBonusDate === todayKey ||
-        ledger.lastDailyBonusDate === todayKey ||
-        ledger.dailyClaimedDates.includes(todayKey);
-
-      if (!claimedToday) {
-        state.credits = (Number(state.credits) || 0) + DAILY_LOGIN_BONUS_CREDITS;
-        state.lastDailyBonusDate = todayKey;
-        ledger.lastDailyBonusDate = todayKey;
-        ledger.dailyClaimedDates.push(todayKey);
-        changed = true;
-      }
-
-      if (changed) {
-        saveBonusLedger(identityKey, ledger);
-        saveState();
-      } else {
-        updateCreditsBadge();
-      }
     }
 
     // Theme
@@ -1243,7 +1199,7 @@
     if (state.priorUnits !== undefined) document.getElementById('heroCompletedUnits').value = state.priorUnits;
     if (state.targetCgpa !== undefined) document.getElementById('heroTargetCgpa').value = state.targetCgpa;
 
-    ensureInitialBonuses();
+    updateCreditsBadge();
     computeHeroTarget();
     renderShowcase('cgpa');
     renderLandingPeers();
