@@ -977,6 +977,84 @@ document.querySelectorAll('a[href*="t.me/"]').forEach((link) => {
   }
 });
 
+    const UNIPLUS_BOT_USERNAME = "UniPlus_CGPA_Bot"; //[span_2](start_span)[span_2](end_span)[span_3](start_span)[span_3](end_span)
+
+const UNIPLUS_COMMUNITIES = {
+  whatsapp: {
+    title: "UniPlus WhatsApp Community",
+    subtitle: "Join groups within the WhatsApp community.",
+    // Replace with your WhatsApp Community link if you have one
+    communityUrl: "https://chat.whatsapp.com/REPLACE_WHATSAPP_COMMUNITY_LINK",
+    groups: [
+      {
+        id: "wa_group_1",
+        name: "WhatsApp Group 1 — Study & CGPA",
+        description: "Academic support, course units, and CGPA discussions.",
+        url: "https://chat.whatsapp.com/REPLACE_WITH_GROUP_1_INVITE"
+      },
+      {
+        id: "wa_group_2",
+        name: "WhatsApp Group 2 — Peers & Campus",
+        description: "Peer networking, announcements, and group meetups.",
+        url: "https://chat.whatsapp.com/REPLACE_WITH_GROUP_2_INVITE"
+      }
+    ]
+  },
+  telegram: {
+    title: "UniPlus Telegram Community",
+    subtitle: "Explore groups inside the Telegram community or message registered users directly.",
+    // Replace with your main Telegram community/group link
+    communityUrl: "https://t.me/UniPlus_CGPA_Bot", //[span_4](start_span)[span_4](end_span)[span_5](start_span)[span_5](end_span)
+    groups: [
+      {
+        id: "tg_group_1",
+        name: "Telegram Group 1 — Study & CGPA",
+        description: "Telegram study group for courses and GPA/CGPA help.",
+        url: "https://t.me/REPLACE_WITH_TG_GROUP_1"
+      },
+      {
+        id: "tg_group_2",
+        name: "Telegram Group 2 — Peers Hub",
+        description: "Telegram peer group for student collaboration.",
+        url: "https://t.me/REPLACE_WITH_TG_GROUP_2"
+      }
+    ]
+  }
+};
+
+function renderCommunityGroups(communityKey, containerEl) {
+  const community = UNIPLUS_COMMUNITIES[communityKey];
+  if (!community || !containerEl) return;
+
+  const groupsHtml = community.groups.map((group) => `
+    <div class="community-group-card" data-group-id="${group.id}">
+      <div class="group-meta">
+        <strong>${group.name}</strong>
+        <p>${group.description}</p>
+      </div>
+      <a class="btn-join-group" href="${group.url}" target="_blank" rel="noopener noreferrer">
+        Open Group
+      </a>
+    </div>
+  `).join("");
+
+  containerEl.innerHTML = `
+    <div class="community-block">
+      <div class="community-header">
+        <h4>${community.title}</h4>
+        <p>${community.subtitle}</p>
+        <a class="btn-community-main" href="${community.communityUrl}" target="_blank" rel="noopener noreferrer">
+          Open Community
+        </a>
+      </div>
+      <div class="community-groups-list">
+        ${groupsHtml}
+      </div>
+    </div>
+  `;
+}
+
+
     const STORAGE_KEY = 'uniplus_app_state_v2';
 
     const masterPrograms = [
