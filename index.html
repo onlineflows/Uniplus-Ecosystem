@@ -89,9 +89,7 @@
     }
 
     @media (min-width: 768px) {
-      body {
-        padding-bottom: 44px;
-      }
+      body { padding-bottom: 44px; }
     }
 
     h1, h2, h3, h4, .display-font {
@@ -115,7 +113,6 @@
       .container { padding: 0 28px; }
     }
 
-    /* TOP NAVBAR */
     .navbar {
       position: sticky;
       top: 0;
@@ -291,10 +288,7 @@
       border-color: rgba(16, 185, 129, 0.3);
     }
 
-    /* HERO SECTION */
-    .hero {
-      padding: 28px 0 24px;
-    }
+    .hero { padding: 28px 0 24px; }
 
     @media (min-width: 768px) {
       .hero { padding: 52px 0 36px; }
@@ -314,11 +308,7 @@
       }
     }
 
-    .hero h1 {
-      font-size: 1.9rem;
-      font-weight: 800;
-      margin: 12px 0;
-    }
+    .hero h1 { font-size: 1.9rem; font-weight: 800; margin: 12px 0; }
 
     @media (min-width: 768px) {
       .hero h1 { font-size: 3rem; }
@@ -363,7 +353,6 @@
       border-radius: var(--radius-sm);
     }
 
-    /* CARDS & FORM CONTROLS */
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
@@ -412,10 +401,7 @@
       margin-top: 6px;
     }
 
-    /* SECTIONS */
-    .section {
-      padding: 28px 0;
-    }
+    .section { padding: 28px 0; }
 
     @media (min-width: 768px) {
       .section { padding: 38px 0; }
@@ -430,10 +416,7 @@
       margin-bottom: 20px;
     }
 
-    .section-head h2 {
-      font-size: 1.45rem;
-      font-weight: 800;
-    }
+    .section-head h2 { font-size: 1.45rem; font-weight: 800; }
 
     @media (min-width: 768px) {
       .section-head h2 { font-size: 2rem; }
@@ -564,7 +547,6 @@
       gap: 12px;
     }
 
-    /* MOBILE FIXED BOTTOM BAR */
     .mobile-bottom-bar {
       position: fixed;
       bottom: 0;
@@ -659,7 +641,7 @@
         <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Toggle light or dark mode">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
         </button>
-        <a href="app.html" class="btn-primary">Open App →</a>
+        <a href="app.html" class="btn-primary" id="topOpenAppLink">Open App →</a>
       </div>
     </div>
   </header>
@@ -686,10 +668,10 @@
 
         <div class="hero-trust-strip">
           <div class="hero-trust-item">
-            <strong>Welcome Bonus</strong><span>Unlocked on App Launch</span>
+            <strong>Welcome Bonus: +50</strong><span>(Claim in App Once)</span>
           </div>
           <div class="hero-trust-item">
-            <strong>+10 Daily Bonus</strong><span>(Once / Day)</span>
+            <strong>Daily Bonus: +10</strong><span>(Every 24 Hours)</span>
           </div>
           <div class="hero-trust-item">
             <strong>Find Friend: -2 Credits</strong><span>• Ad: +2 Credits</span>
@@ -797,7 +779,7 @@
       <div class="grid-3" id="landingPeerCards"></div>
 
       <div class="perk-banner">
-        <strong>Credit &amp; Ad Reminder:</strong> Your welcome bonus is initiated when you open the app, followed by a <strong>+10 Daily Login Bonus</strong> (once per day). Find Friend on <strong>@UniPlus_CGPA_Bot</strong> costs <strong>2 Credits</strong> per search, and watching an ad grants <strong>+2 Credits</strong> (up to 10/day)—when you open <strong>@UniPlus_CGPA_Bot</strong> on Telegram, tap <strong>🎁 Free Perk</strong> in the bot menu to watch available video ads.
+        <strong>Credit &amp; Ad Reminder:</strong> Credits start at <strong>0</strong> until claimed in the app. Once inside the app, first-time visitors can claim the <strong>+50 Welcome Bonus</strong> once, and claim the <strong>+10 Daily Bonus</strong> every <strong>24 hours</strong>. Find Friend on <strong>@UniPlus_CGPA_Bot</strong> costs <strong>2 Credits</strong>, and watching an ad grants <strong>+2 Credits</strong> (up to 10/day)—when you open <strong>@UniPlus_CGPA_Bot</strong> on Telegram, tap <strong>🎁 Free Perk</strong> in the bot menu to watch available video ads.
       </div>
 
       <div class="grid-2" style="margin-top: 18px;">
@@ -846,8 +828,8 @@
       <div class="section-head">
         <div>
           <span class="pill">FLEXIBLE ACCESS</span>
-          <h2 class="display-font" style="margin-top: 8px;">Launch the App or Unlock Extended Passes</h2>
-          <p>Open the app to initiate your welcome bonus and daily login bonus, or verify a Flutterwave or Telegram Stars reference inside the app.</p>
+          <h2 class="display-font" style="margin-top: 8px;">Open the App to Claim Bonuses or Unlock Passes</h2>
+          <p>Credits start at 0 here and update when you claim your +50 Welcome Bonus and +10 Daily Bonus (every 24 hours) inside the app.</p>
         </div>
       </div>
 
@@ -860,13 +842,13 @@
               Ideal for testing your GPA targets, tracking study habits, and connecting with peers.
             </p>
             <ul class="pass-list">
-              <li>• Welcome bonus initiated on app launch</li>
-              <li>• +10 Daily Login Bonus (once per day)</li>
+              <li>• +50 Welcome Bonus (claim once in app)</li>
+              <li>• +10 Daily Bonus (refreshes every 24 hours)</li>
               <li>• 5.00, 4.00 &amp; 10.0 CGPA calculator</li>
               <li>• AI study prompt builder &amp; peer links</li>
             </ul>
           </div>
-          <a href="app.html" class="btn-outline" style="width: 100%;">Start in Workspace</a>
+          <a href="app.html?tab=upgrade" class="btn-outline" style="width: 100%;">Claim Bonuses in App →</a>
         </div>
 
         <div class="pass-card featured">
@@ -931,8 +913,8 @@
   <script>
     const UNIPLUS_BOT_USERNAME = "UniPlus_CGPA_Bot";
     const UNIPLUS_BOT_URL = `https://t.me/${UNIPLUS_BOT_USERNAME}`;
-    const STORAGE_KEY = 'uniplus_app_state_v2';
-    const BONUS_BACKUP_KEY = 'uniplus_bonus_ledger_v1';
+    const STORAGE_KEY = 'uniplus_app_state_v3';
+    const BONUS_BACKUP_KEY = 'uniplus_bonus_ledger_v2';
 
     const AD_REWARD_CREDITS = 2;
     const MAX_DAILY_AD_CLAIMS = 10;
@@ -978,7 +960,7 @@
         { code: "03", title: "AI Study Prompt Builder", desc: "Generate tailored prompts to explain tough concepts, build practice quizzes, or summarize notes." }
       ],
       bot: [
-        { code: "01", title: "Welcome & Daily Credits", desc: "Open the app to initiate your welcome bonus and claim a +10 daily login bonus once per day." },
+        { code: "01", title: "Welcome (+50) & Daily (+10)", desc: "Claim your +50 Welcome Bonus once in the app, then claim +10 Daily Bonus every 24 hours." },
         { code: "02", title: "Find Friend (-2 Credits)", desc: "Discover registered members on @UniPlus_CGPA_Bot using credits from your balance." },
         { code: "03", title: "Watch Ad (+2 Credits)", desc: "Earn +2 credits per ad (up to 10/day) and tap Free Perk inside @UniPlus_CGPA_Bot to watch ads." }
       ]
@@ -989,7 +971,7 @@
       activeTab: 'cgpa',
       credits: 0,
       welcomeBonusClaimed: false,
-      lastDailyBonusDate: null,
+      lastDailyBonusClaimedAt: 0,
       planName: 'Starter Pass',
       planExpiry: '',
       scale: 5,
@@ -1062,12 +1044,11 @@
         const all = raw ? JSON.parse(raw) : {};
         return all[identityKey] || {
           welcomeClaimed: false,
-          lastDailyBonusDate: null,
-          dailyClaimedDates: [],
+          lastDailyClaimedAt: 0,
           adClaimsByDate: {}
         };
       } catch {
-        return { welcomeClaimed: false, lastDailyBonusDate: null, dailyClaimedDates: [], adClaimsByDate: {} };
+        return { welcomeClaimed: false, lastDailyClaimedAt: 0, adClaimsByDate: {} };
       }
     }
 
@@ -1080,7 +1061,6 @@
       } catch {}
     }
 
-    // Theme
     document.documentElement.setAttribute('data-theme', state.theme || 'dark');
     document.getElementById('themeToggleBtn').addEventListener('click', () => {
       state.theme = state.theme === 'dark' ? 'light' : 'dark';
@@ -1088,7 +1068,6 @@
       saveState();
     });
 
-    // Hero Live CGPA Simulator
     function computeHeroTarget() {
       const scale = Math.max(1, Number(document.getElementById('heroScaleSelect').value) || 5);
       const current = Math.max(0, Number(document.getElementById('heroCurrentCgpa').value) || 0);
@@ -1129,7 +1108,6 @@
       window.location.href = 'app.html';
     });
 
-    // Showcase Tabs
     function renderShowcase(key) {
       const items = SHOWCASE_DATA[key] || SHOWCASE_DATA.cgpa;
       document.getElementById('showcaseCardsGrid').innerHTML = items.map((item) => `
@@ -1149,7 +1127,6 @@
       });
     });
 
-    // Peer Cards (Username in link only; visible CTA is strictly "Message them")
     function getPeerLink(peer) {
       const clean = String(peer.username || '').replace(/^@/, '').trim();
       return clean ? `https://t.me/${encodeURIComponent(clean)}` : UNIPLUS_BOT_URL;
