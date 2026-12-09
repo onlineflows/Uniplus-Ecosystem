@@ -1,0 +1,377 @@
+require("dotenv").config();
+const TelegramBot = require("node-telegram-bot-api");
+const { createClient } = require("@supabase/supabase-js");
+
+const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
+const MINI_APP_URL = process.env.MINI_APP_URL || "https://uniplus-ecosystem.vercel.app/app.html";
+const SUPABASE_URL = process.env.SUPABASE_URL || "https://bkgmaxeszvgtqpfqwqki.supabase.co";
+const SUPABASE_SERVICE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_ANON_KEY;
+
+if (!BOT_TOKEN) {
+  console.error("Missing TELEGRAM_BOT_TOKEN in .env");
+  process.exit(1);
+}
+
+const bot = new TelegramBot(BOT_TOKEN, { polling: true });
+const sb = SUPABASE_SERVICE_KEY ? createClient(SUPABASE_URL, SUPABASE_SERVICE_KEY) : null;
+
+const WELCOME_CREDITS = 50;
+const DAILY_CREDITS = 10;
+const TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000;
+const FIND_COST = 2;
+const AD_REWARD = 2;
+
+// In-memory fallback when Supabase table is offline or empty
+const fallbackUsers = new Map();
+const defaultMembers = [
+  { telegram_id: 900001, full_name: "Sarah Raph", telegram_handle: "@callmehphina", department: "Microbiology", university: "Federal University Wukari", gender: "Female" },
+  { telegram_id: 900002, full_name: "Mhiz Whitney", telegram_handle: "Mhizwhitney", department: "Microbiology", university: "Federal University Wukari", gender: "Female" },
+  { telegram_id: 900003, full_name: "Daniel Prince", telegram_handle: "@phidanswave", department: "Computer Science", university: "Abia State University", gender: "Male" },
+  { telegram_id: 900004, full_name: "ChiNeche", telegram_handle: "@NdukaFavourNeche", department: "Microbiology", university: "Federal University Wukari", gender: "Male" },
+  { telegram_id: 900005, full_name: "AJAH Celestine", telegram_handle: "@princesol1", department: "Microbiology", university: "Federal University Wukari", gender: "Male" },
+  { telegram_id: 900006, full_name: "Kenzie Joy", telegram_handle: "@lovely_creation02", department: "Microbiology", university: "Federal University Wukari", gender: "Female" },
+  { telegram_id: 900007, full_name: "Joy", telegram_handle: "@Rika22", department: "Microbiology", university: "Federal University Wukari", gender: "Female" }
+];
+
+const mainReplyKeyboard = {
+  reply_markup: {
+    keyboard: [
+      [{ text: "🔍 Find Friend" }, { text: "🎁 Welcome & Daily Bonus" }],
+      [{ text: "💳 My Credits" }, { text: "🎬 Free Perk (+2 Cr)" }],
+      [{ text: "📱 Open Mini App" }]
+    ],
+    resize_keyboard: true
+  }
+};
+
+function formatDuration(ms) {
+  const secs = Math.max(1, Math.floor(ms / 1000));
+  const h = Math.floor(secs / 3600);
+  const m = Math.floor((secs % 3600) / 60);
+  const s = secs % 60;
+  return `${h}h ${m}m ${s}s`;
+}
+
+async function getOrCreateStudent(tgUser) {
+  const telegramId = Number(tgUser.id);
+  const fullName = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(" ") || `Student ${telegramId}`;
+  const handle = tgUser.username ? `@${tgUser.username}` : null;
+
+  if (sb) {
+    try {
+      const { data } = await sb
+        .from("students")
+        .select("*")
+        .eq("telegram_id", telegramId)
+        .maybeSingle();
+
+      if (data) {
+        return {
+          ...data,
+          credits: Math.max(0, Number(data.credits) || 0),
+          last_daily_claimed_at: Number(data.last_daily_claimed_at) || 0
+        };
+      }
+
+      const newRow = {
+        telegram_id: telegramId,
+        telegram_handle: handle,
+        full_name: fullName,
+        credits: 0,
+        welcome_bonus_claimed: false,
+        last_daily_claimed_at: 0,
+        plan_name: "Starter Pass",
+        updated_at: new Date().toISOString()
+      };
+
+      const { data: inserted } = await sb
+        .from("students")
+        .upsert(newRow, { onConflict: "telegram_id" })
+        .select()
+        .single();
+
+      return inserted || newRow;
+    } catch (e) {
+      console.warn("Supabase getOrCreateStudent fallback:", e.message);
+    }
+  }
+
+  if (!fallbackUsers.has(telegramId)) {
+    fallbackUsers.set(telegramId, {
+      telegram_id: telegramId,
+      telegram_handle: handle,
+      full_name: fullName,
+      credits: 0,
+      welcome_bonus_claimed: false,
+      last_daily_claimed_at: 0,
+      plan_name: "Starter Pass"
+    });
+  }
+  return fallbackUsers.get(telegramId);
+}
+
+async function saveStudent(student) {
+  student.credits = Math.max(0, Number(student.credits) || 0);
+  fallbackUsers.set(Number(student.telegram_id), student);
+
+  if (sb) {
+    try {
+      await sb.from("students").upsert(
+        {
+          telegram_id: Number(student.telegram_id),
+          telegram_handle: student.telegram_handle || null,
+          full_name: student.full_name || null,
+          department: student.department || "Microbiology",
+          university: student.university || "Federal University Wukari",
+          credits: student.credits,
+          welcome_bonus_claimed: Boolean(student.welcome_bonus_claimed),
+          last_daily_claimed_at: Number(student.last_daily_claimed_at) || 0,
+          plan_name: student.plan_name || "Starter Pass",
+          updated_at: new Date().toISOString()
+        },
+        { onConflict: "telegram_id" }
+      );
+    } catch (e) {
+      console.warn("Supabase saveStudent note:", e.message);
+    }
+  }
+}
+
+async function listRegisteredMembers(currentTgId) {
+  let pool = [...defaultMembers];
+  if (sb) {
+    try {
+      const { data } = await sb
+        .from("students")
+        .select("telegram_id, full_name, telegram_handle, department, university, gender")
+        .limit(20);
+
+      if (Array.isArray(data) && data.length) {
+        const dbIds = new Set(data.map((d) => Number(d.telegram_id)));
+        const merged = [
+          ...data,
+          ...defaultMembers.filter((m) => !dbIds.has(Number(m.telegram_id)))
+        ];
+        pool = merged;
+      }
+    } catch (e) {
+      console.warn("listRegisteredMembers fallback:", e.message);
+    }
+  }
+  return pool.filter((m) => Number(m.telegram_id) !== Number(currentTgId));
+}
+
+function miniAppLinkForUser(tgId) {
+  const sep = MINI_APP_URL.includes("?") ? "&" : "?";
+  return `${MINI_APP_URL}${sep}tg_id=${encodeURIComponent(String(tgId))}`;
+}
+
+async function sendBonusesMenu(chatId, tgUser) {
+  const student = await getOrCreateStudent(tgUser);
+  const now = Date.now();
+  const elapsed = now - (Number(student.last_daily_claimed_at) || 0);
+  const dailyReady = !student.last_daily_claimed_at || elapsed >= TWENTY_FOUR_HOURS_MS;
+
+  const welcomeLabel = student.welcome_bonus_claimed
+    ? "Welcome Bonus (+50) — Claimed ✓"
+    : "Claim Welcome Bonus (+50 Cr)";
+  const dailyLabel = dailyReady
+    ? "Claim Daily Bonus (+10 Cr)"
+    : `Daily Bonus in ${formatDuration(TWENTY_FOUR_HOURS_MS - elapsed)}`;
+
+  await bot.sendMessage(
+    chatId,
+    `💎 *Balance:* *${student.credits} Credits*\n\n` +
+      `• *Welcome Bonus:* +50 Credits (once on first visit)\n` +
+      `• *Daily Bonus:* +10 Credits (refreshes every 24 hours)\n` +
+      `• *Find Friend:* -${FIND_COST} Credits per Find click`,
+    {
+      parse_mode: "Markdown",
+      reply_markup: {
+        inline_keyboard: [
+          [{ text: welcomeLabel, callback_data: "claim_welcome" }],
+          [{ text: dailyLabel, callback_data: "claim_daily" }],
+          [{ text: "🔍 Find Friend", callback_data: "open_find_friend" }]
+        ]
+      }
+    }
+  );
+}
+
+async function sendFindFriendList(chatId, tgUser) {
+  const student = await getOrCreateStudent(tgUser);
+  const members = await listRegisteredMembers(tgUser.id);
+
+  const inlineRows = members.slice(0, 12).map((m) => {
+    const labelName = m.full_name || m.telegram_handle || `Student ${m.telegram_id}`;
+    return [
+      {
+        text: `Find ${labelName} (-${FIND_COST} Cr)`,
+        callback_data: `find_member_${m.telegram_id}`
+      }
+    ];
+  });
+
+  inlineRows.push([{ text: "🎁 Claim Bonuses", callback_data: "open_bonuses" }]);
+
+  await bot.sendMessage(
+    chatId,
+    `🔍 *Registered Members on UniPlus*\n` +
+      `Your Current Balance: *${student.credits} Credits*\n` +
+      `Tap *Find* on any member below to deduct *${FIND_COST} Credits* and view their contact:`,
+    {
+      parse_mode: "Markdown",
+      reply_markup: { inline_keyboard: inlineRows }
+    }
+  );
+}
+
+bot.onText(/\/start/, async (msg) => {
+  const student = await getOrCreateStudent(msg.from);
+  await bot.sendMessage(
+    msg.chat.id,
+    `Welcome to *UniPlus* (@UniPlus_CGPA_Bot)!\n\n` +
+      `Your Current Credit Balance: *${student.credits} Credits*\n` +
+      `• Tap *🎁 Welcome & Daily Bonus* to claim *+50* welcome credits (once) and *+10* daily credits (every 24h).\n` +
+      `• Tap *🔍 Find Friend* to view registered members and tap *Find* (-2 credits each).`,
+    {
+      parse_mode: "Markdown",
+      ...mainReplyKeyboard
+    }
+  );
+});
+
+bot.onText(/\/findfriend/, async (msg) => {
+  await sendFindFriendList(msg.chat.id, msg.from);
+});
+
+bot.on("message", async (msg) => {
+  if (!msg.text || msg.text.startsWith("/")) return;
+  const text = msg.text.trim();
+
+  if (text.includes("Find Friend")) {
+    await sendFindFriendList(msg.chat.id, msg.from);
+  } else if (text.includes("Welcome & Daily Bonus")) {
+    await sendBonusesMenu(msg.chat.id, msg.from);
+  } else if (text.includes("My Credits")) {
+    const student = await getOrCreateStudent(msg.from);
+    await bot.sendMessage(
+      msg.chat.id,
+      `💳 *Your Credit Balance:* *${student.credits} Credits*\n` +
+        `Synced with Mini App: ${miniAppLinkForUser(msg.from.id)}`,
+      { parse_mode: "Markdown", ...mainReplyKeyboard }
+    );
+  } else if (text.includes("Free Perk")) {
+    const student = await getOrCreateStudent(msg.from);
+    student.credits = Number(student.credits || 0) + AD_REWARD;
+    await saveStudent(student);
+    await bot.sendMessage(
+      msg.chat.id,
+      `🎬 *Free Perk Claimed:* +${AD_REWARD} Credits!\nNew Balance: *${student.credits} Credits*`,
+      { parse_mode: "Markdown", ...mainReplyKeyboard }
+    );
+  } else if (text.includes("Open Mini App")) {
+    await bot.sendMessage(
+      msg.chat.id,
+      `📱 Launch your synced UniPlus Mini App:\n${miniAppLinkForUser(msg.from.id)}`,
+      mainReplyKeyboard
+    );
+  }
+});
+
+bot.on("callback_query", async (query) => {
+  const data = query.data || "";
+  const chatId = query.message.chat.id;
+  const student = await getOrCreateStudent(query.from);
+
+  if (data === "open_find_friend") {
+    await bot.answerCallbackQuery(query.id);
+    await sendFindFriendList(chatId, query.from);
+    return;
+  }
+
+  if (data === "open_bonuses") {
+    await bot.answerCallbackQuery(query.id);
+    await sendBonusesMenu(chatId, query.from);
+    return;
+  }
+
+  if (data === "claim_welcome") {
+    if (student.welcome_bonus_claimed) {
+      await bot.answerCallbackQuery(query.id, { text: "Welcome bonus (+50) already claimed once!", show_alert: true });
+      return;
+    }
+    student.credits = Number(student.credits || 0) + WELCOME_CREDITS;
+    student.welcome_bonus_claimed = true;
+    await saveStudent(student);
+    await bot.answerCallbackQuery(query.id, { text: `+${WELCOME_CREDITS} Welcome Bonus claimed!` });
+    await bot.sendMessage(
+      chatId,
+      `🎉 *+${WELCOME_CREDITS} Welcome Bonus* added!\nNew Balance: *${student.credits} Credits*`,
+      { parse_mode: "Markdown", ...mainReplyKeyboard }
+    );
+    return;
+  }
+
+  if (data === "claim_daily") {
+    const now = Date.now();
+    const elapsed = now - (Number(student.last_daily_claimed_at) || 0);
+    if (student.last_daily_claimed_at && elapsed < TWENTY_FOUR_HOURS_MS) {
+      await bot.answerCallbackQuery(query.id, {
+        text: `Daily bonus refreshes in ${formatDuration(TWENTY_FOUR_HOURS_MS - elapsed)}`,
+        show_alert: true
+      });
+      return;
+    }
+    student.credits = Number(student.credits || 0) + DAILY_CREDITS;
+    student.last_daily_claimed_at = now;
+    await saveStudent(student);
+    await bot.answerCallbackQuery(query.id, { text: `+${DAILY_CREDITS} Daily Bonus claimed!` });
+    await bot.sendMessage(
+      chatId,
+      `☀️ *+${DAILY_CREDITS} Daily Bonus* added!\nNew Balance: *${student.credits} Credits*`,
+      { parse_mode: "Markdown", ...mainReplyKeyboard }
+    );
+    return;
+  }
+
+  if (data.startsWith("find_member_")) {
+    const targetId = Number(data.replace("find_member_", ""));
+    if (student.credits < FIND_COST) {
+      await bot.answerCallbackQuery(query.id, {
+        text: `Need ${FIND_COST} credits! Claim bonuses or tap Free Perk (+2 Cr).`,
+        show_alert: true
+      });
+      return;
+    }
+
+    const members = await listRegisteredMembers(query.from.id);
+    const member = members.find((m) => Number(m.telegram_id) === targetId) || {
+      full_name: `Student ${targetId}`,
+      telegram_handle: null,
+      department: "Registered Member",
+      university: "UniPlus Campus"
+    };
+
+    student.credits = Math.max(0, Number(student.credits) - FIND_COST);
+    await saveStudent(student);
+
+    const handleClean = (member.telegram_handle || "").replace(/^@/, "").trim();
+    const contactLine = handleClean
+      ? `Telegram: @${handleClean} (https://t.me/${handleClean})`
+      : `Telegram ID: ${member.telegram_id}`;
+
+    await bot.answerCallbackQuery(query.id, { text: `-${FIND_COST} Credits • Found ${member.full_name}!` });
+    await bot.sendMessage(
+      chatId,
+      `✅ *Found Friend:* *${member.full_name}*\n` +
+        `• Program: ${member.department || "Student"}\n` +
+        `• Campus: ${member.university || "University"}\n` +
+        `• ${contactLine}\n` +
+        `• Deducted: *-${FIND_COST} Credits* | Remaining Balance: *${student.credits} Credits*`,
+      { parse_mode: "Markdown", ...mainReplyKeyboard }
+    );
+  }
+});
+
+console.log("UniPlus CGPA Bot is running...");
