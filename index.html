@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>UniPlus App — Multi-Scale CGPA, Habits, Materials &amp; Pass Verification | Onlineflows</title>
-  <meta name="description" content="UniPlus responsive student workspace: multi-scale CGPA calculator, daily study habits, searchable courses, AI study prompts, cross-campus peer link-up, and pass verification." />
+  <title>UniPlus — Smart Student Workspace, CGPA Engine &amp; Peer Hub | Onlineflows</title>
+  <meta name="description" content="UniPlus by Onlineflows: calculate your CGPA across 5.00, 4.00, and 10.0 scales, build study streaks, search 40+ courses with AI study prompts, connect with peers, and launch @UniPlus_CGPA_Bot." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,11 +18,11 @@
     :root {
       --bg-canvas: #070B14;
       --bg-surface: #0D1322;
-      --bg-card: rgba(17, 25, 44, 0.82);
+      --bg-card: rgba(17, 25, 44, 0.84);
       --bg-card-elevated: rgba(24, 35, 60, 0.96);
-      --bg-glass: rgba(7, 11, 20, 0.88);
+      --bg-glass: rgba(7, 11, 20, 0.86);
       --border-subtle: rgba(148, 163, 184, 0.14);
-      --border-active: rgba(59, 130, 246, 0.48);
+      --border-active: rgba(59, 130, 246, 0.5);
       --text-primary: #F8FAFC;
       --text-secondary: #94A3B8;
       --text-muted: #64748B;
@@ -31,13 +31,11 @@
       --accent-emerald: #10B981;
       --accent-amber: #F59E0B;
       --accent-purple: #8B5CF6;
-      --accent-rose: #F43F5E;
-      --shadow-soft: 0 16px 34px -14px rgba(0, 0, 0, 0.55);
-      --shadow-glow: 0 0 28px rgba(59, 130, 246, 0.24);
-      --sidebar-width: 264px;
-      --bottom-nav-height: 68px;
-      --radius-lg: 20px;
-      --radius-md: 14px;
+      --shadow-soft: 0 18px 38px -16px rgba(0, 0, 0, 0.6);
+      --shadow-glow: 0 0 32px rgba(59, 130, 246, 0.28);
+      --bottom-nav-height: 66px;
+      --radius-lg: 22px;
+      --radius-md: 15px;
       --radius-sm: 10px;
       --transition: all 0.24s cubic-bezier(0.16, 1, 0.3, 1);
     }
@@ -45,9 +43,9 @@
     [data-theme="light"] {
       --bg-canvas: #F3F6FB;
       --bg-surface: #FFFFFF;
-      --bg-card: rgba(255, 255, 255, 0.94);
+      --bg-card: rgba(255, 255, 255, 0.95);
       --bg-card-elevated: #FFFFFF;
-      --bg-glass: rgba(255, 255, 255, 0.9);
+      --bg-glass: rgba(255, 255, 255, 0.92);
       --border-subtle: rgba(15, 23, 42, 0.09);
       --border-active: rgba(37, 99, 235, 0.42);
       --text-primary: #0F172A;
@@ -58,7 +56,6 @@
       --accent-emerald: #059669;
       --accent-amber: #D97706;
       --accent-purple: #7C3AED;
-      --accent-rose: #E11D48;
       --shadow-soft: 0 14px 30px -12px rgba(15, 23, 42, 0.09);
       --shadow-glow: 0 10px 24px rgba(37, 99, 235, 0.16);
     }
@@ -69,6 +66,10 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     html, body {
       width: 100%;
       max-width: 100%;
@@ -76,481 +77,492 @@
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg-canvas);
       color: var(--text-primary);
+      line-height: 1.6;
     }
 
     body {
-      line-height: 1.55;
       min-height: 100vh;
       padding-bottom: calc(var(--bottom-nav-height) + 18px);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(59, 130, 246, 0.14), transparent 36%),
+        radial-gradient(circle at 85% 18%, rgba(16, 185, 129, 0.10), transparent 34%);
     }
 
     @media (min-width: 768px) {
       body {
-        padding-bottom: 32px;
-        padding-left: var(--sidebar-width);
+        padding-bottom: 40px;
       }
     }
 
     h1, h2, h3, h4, .display-font {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
+      letter-spacing: -0.025em;
+      line-height: 1.18;
     }
 
-    button, input, select, textarea { font-family: inherit; }
+    button, input, select { font-family: inherit; }
     button { cursor: pointer; border: none; background: none; color: inherit; }
     a { color: inherit; text-decoration: none; }
 
-    /* SIDEBAR (TABLET & DESKTOP) */
-    .sidebar { display: none; }
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
 
     @media (min-width: 768px) {
-      .sidebar {
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        position: fixed;
-        top: 0;
-        left: 0;
-        bottom: 0;
-        width: var(--sidebar-width);
-        background: var(--bg-surface);
-        border-right: 1px solid var(--border-subtle);
-        padding: 20px 16px;
-        z-index: 60;
-      }
+      .container { padding: 0 28px; }
     }
 
-    .brand-box {
+    /* TOP NAVBAR */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: var(--bg-glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-inner {
       display: flex;
       align-items: center;
-      gap: 11px;
-      padding: 4px 8px 18px;
-      border-bottom: 1px solid var(--border-subtle);
-      margin-bottom: 14px;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 66px;
     }
 
-    .brand-logo {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: transparent;
-      display: grid;
-      place-items: center;
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
       flex-shrink: 0;
     }
 
-    .brand-name { font-weight: 800; font-size: 1.18rem; display: block; }
-    .brand-sub { font-size: 0.72rem; color: var(--text-muted); display: block; }
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.18rem;
+      display: block;
+      line-height: 1.1;
+    }
 
-    .side-nav { display: flex; flex-direction: column; gap: 6px; }
+    .brand-tag {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      display: block;
+    }
 
-    .nav-btn {
-      display: flex;
+    .nav-links {
+      display: none;
       align-items: center;
-      gap: 11px;
-      width: 100%;
-      padding: 11px 13px;
-      border-radius: var(--radius-sm);
-      font-size: 0.9rem;
+      gap: 22px;
+      font-size: 0.88rem;
       font-weight: 600;
       color: var(--text-secondary);
+    }
+
+    @media (min-width: 900px) {
+      .nav-links { display: flex; }
+    }
+
+    .nav-links a:hover { color: var(--text-primary); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      display: grid;
+      place-items: center;
       transition: var(--transition);
-      text-align: left;
     }
 
-    .nav-btn:hover { background: rgba(59, 130, 246, 0.08); color: var(--text-primary); }
-    .nav-btn.active {
-      background: rgba(59, 130, 246, 0.15);
+    .icon-btn:hover { border-color: var(--border-active); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-blue-dark));
+      color: #FFFFFF;
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: var(--shadow-glow);
+      transition: var(--transition);
+    }
+
+    .btn-primary:hover { transform: translateY(-1px); }
+
+    .btn-outline {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: var(--transition);
+    }
+
+    .btn-outline:hover { border-color: var(--border-active); }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, var(--accent-emerald), #059669);
+      color: #FFFFFF;
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: var(--transition);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: rgba(59, 130, 246, 0.14);
       color: var(--accent-blue);
-      border: 1px solid rgba(59, 130, 246, 0.25);
+      border: 1px solid rgba(59, 130, 246, 0.28);
     }
 
-    .side-footer-card {
+    .pill-emerald {
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--accent-emerald);
+      border-color: rgba(16, 185, 129, 0.3);
+    }
+
+    /* HERO SECTION */
+    .hero {
+      padding: 36px 0 28px;
+    }
+
+    @media (min-width: 768px) {
+      .hero { padding: 56px 0 38px; }
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+      align-items: center;
+    }
+
+    @media (min-width: 1024px) {
+      .hero-grid {
+        grid-template-columns: 1.2fr 0.95fr;
+        gap: 34px;
+      }
+    }
+
+    .hero h1 {
+      font-size: 2.05rem;
+      font-weight: 800;
+      margin: 14px 0;
+    }
+
+    @media (min-width: 768px) {
+      .hero h1 { font-size: 3.05rem; }
+    }
+
+    .hero-gradient-text {
+      background: linear-gradient(90deg, var(--accent-blue), #38BDF8, var(--accent-emerald));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-lead {
+      font-size: 0.98rem;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin-bottom: 22px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .hero-trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .hero-trust-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 14px;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
     }
 
-    /* MOBILE BOTTOM NAVIGATION */
-    .bottom-nav {
+    /* INTERACTIVE SANDBOX CARD */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-soft);
+      min-width: 0;
+    }
+
+    @media (min-width: 768px) {
+      .card { padding: 26px; }
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .field-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .input, .select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .input:focus, .select:focus { border-color: var(--accent-blue); }
+
+    .result-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-active);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-top: 8px;
+    }
+
+    /* SECTIONS */
+    .section {
+      padding: 34px 0;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .section-head h2 {
+      font-size: 1.55rem;
+      font-weight: 800;
+    }
+
+    @media (min-width: 768px) {
+      .section-head h2 { font-size: 2rem; }
+    }
+
+    .section-head p {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      max-width: 560px;
+      margin-top: 6px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+
+    @media (min-width: 860px) {
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+
+    @media (min-width: 860px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    }
+
+    .feature-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .tab-pill {
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      transition: var(--transition);
+    }
+
+    .tab-pill.active {
+      background: rgba(59, 130, 246, 0.16);
+      border-color: var(--border-active);
+      color: var(--accent-blue);
+    }
+
+    .feature-icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(59, 130, 246, 0.14);
+      color: var(--accent-blue);
+      display: grid;
+      place-items: center;
+      margin-bottom: 12px;
+      font-weight: 800;
+    }
+
+    .peer-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .perk-banner {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(16, 185, 129, 0.11);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      font-size: 0.84rem;
+    }
+
+    .pass-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .pass-card.featured {
+      border-color: var(--border-active);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .pass-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 26px 0;
+      margin-top: 24px;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    /* MOBILE FIXED BOTTOM BAR */
+    .mobile-bottom-bar {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      width: 100%;
       height: var(--bottom-nav-height);
       background: var(--bg-glass);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-top: 1px solid var(--border-subtle);
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       z-index: 80;
-      padding: 4px 2px;
+      padding: 4px;
     }
 
     @media (min-width: 768px) {
-      .bottom-nav { display: none; }
+      .mobile-bottom-bar { display: none; }
     }
 
-    .bottom-nav-btn {
+    .mobile-bottom-link {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
-      font-size: 0.65rem;
+      gap: 2px;
+      font-size: 0.68rem;
       font-weight: 600;
       color: var(--text-secondary);
-      border-radius: 10px;
-      min-width: 0;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
-    .bottom-nav-btn.active { color: var(--accent-blue); }
-
-    /* TOP HEADER BAR */
-    .app-topbar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: var(--bg-glass);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border-subtle);
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    @media (min-width: 1024px) {
-      .app-topbar { padding: 14px 32px; }
-    }
-
-    .topbar-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
-
-    .mobile-brand-mini {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      font-weight: 800;
-      font-size: 1rem;
-      flex-shrink: 0;
-    }
-
-    @media (min-width: 768px) {
-      .mobile-brand-mini { display: none; }
-    }
-
-    .page-heading {
-      font-size: 1.02rem;
-      font-weight: 800;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    @media (min-width: 768px) {
-      .page-heading { font-size: 1.28rem; }
-    }
-
-    .topbar-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .status-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      background: rgba(16, 185, 129, 0.14);
-      color: var(--accent-emerald);
-      border: 1px solid rgba(16, 185, 129, 0.28);
-    }
-
-    .icon-action {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-card);
-      display: grid;
-      place-items: center;
-    }
-
-    /* WORKSPACE CONTAINER */
-    .app-container {
-      width: 100%;
-      max-width: 1440px;
-      margin: 0 auto;
-      padding: 16px 14px 24px;
-    }
-
-    @media (min-width: 768px) {
-      .app-container { padding: 24px 24px 32px; }
-    }
-
-    .tab-panel { display: none; animation: fadeSlide 0.22s ease; }
-    .tab-panel.active { display: block; }
-
-    @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(5px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    @media (min-width: 1024px) {
-      .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 22px; }
-    }
-
-    .kpi-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 14px;
-      box-shadow: var(--shadow-soft);
-      min-width: 0;
-    }
-
-    .kpi-label { font-size: 0.74rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 4px; display: block; }
-    .kpi-value { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.45rem; font-weight: 800; line-height: 1.1; }
-    .kpi-sub { font-size: 0.72rem; color: var(--text-muted); margin-top: 4px; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-
-    .workspace-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
-
-    @media (min-width: 1080px) {
-      .workspace-grid-2 { grid-template-columns: 1.3fr 0.9fr; gap: 22px; }
-      .workspace-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-    }
-
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 18px;
-      box-shadow: var(--shadow-soft);
-      min-width: 0;
-    }
-
-    @media (min-width: 1024px) {
-      .card { padding: 24px; }
-    }
-
-    .card-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .card-title { font-size: 1.02rem; font-weight: 700; }
-
-    .field-group { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
-    .field-label { font-size: 0.78rem; font-weight: 600; color: var(--text-secondary); }
-
-    .input, .select, .textarea {
-      width: 100%;
-      min-width: 0;
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-surface);
-      color: var(--text-primary);
-      font-size: 0.88rem;
-      outline: none;
-    }
-
-    .input:focus, .select:focus, .textarea:focus { border-color: var(--accent-blue); }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent-blue), var(--accent-blue-dark));
-      color: #FFFFFF;
-      font-weight: 600;
-      font-size: 0.86rem;
-      padding: 10px 15px;
-      border-radius: var(--radius-sm);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      box-shadow: var(--shadow-glow);
-    }
-
-    .btn-outline {
-      background: var(--bg-surface);
-      color: var(--text-primary);
-      border: 1px solid var(--border-subtle);
-      font-weight: 600;
-      font-size: 0.84rem;
-      padding: 9px 13px;
-      border-radius: var(--radius-sm);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-    }
-
-    .btn-emerald {
-      background: linear-gradient(135deg, var(--accent-emerald), #059669);
-      color: #FFFFFF;
-      font-weight: 600;
-      font-size: 0.86rem;
-      padding: 10px 15px;
-      border-radius: var(--radius-sm);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-    }
-
-    .course-grid-row {
-      display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.7fr) minmax(0, 0.9fr) 30px;
-      gap: 6px;
-      align-items: center;
-      margin-bottom: 8px;
-    }
-
-    .del-btn { width: 30px; height: 30px; border-radius: 8px; color: var(--text-muted); display: grid; place-items: center; }
-
-    .habit-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 11px 13px;
-      border-radius: var(--radius-md);
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      margin-bottom: 9px;
-    }
-
-    .habit-check {
-      width: 24px;
-      height: 24px;
-      border-radius: 8px;
-      border: 2px solid var(--accent-emerald);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      color: #FFFFFF;
-    }
-
-    .habit-check.done { background: var(--accent-emerald); }
-
-    .pill-badge {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(59, 130, 246, 0.14);
+    .mobile-bottom-link.primary-item {
       color: var(--accent-blue);
-    }
-
-    .verify-banner {
-      padding: 14px 16px;
-      border-radius: var(--radius-md);
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      margin-bottom: 16px;
-      font-size: 0.86rem;
-    }
-
-    /* PEERS, FIND FRIEND & COMMUNITIES UI */
-    .peer-card {
-      padding: 16px;
-      border-radius: var(--radius-md);
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .find-friend-box {
-      margin-top: 18px;
-      padding: 18px;
-      border-radius: var(--radius-md);
-      background: rgba(59, 130, 246, 0.08);
-      border: 1px solid var(--border-active);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .perk-tip-note {
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      background: rgba(16, 185, 129, 0.1);
-      border: 1px solid rgba(16, 185, 129, 0.28);
-      font-size: 0.8rem;
-      color: var(--text-primary);
-    }
-
-    .community-section {
-      margin-top: 22px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border-subtle);
-    }
-
-    .community-card {
-      padding: 16px;
-      border-radius: var(--radius-md);
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .community-card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .group-item-card {
-      padding: 12px 14px;
-      border-radius: var(--radius-sm);
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
+      font-weight: 700;
     }
 
     .toast {
       position: fixed;
-      top: 72px;
+      top: 76px;
       right: 16px;
       z-index: 120;
       background: var(--bg-card-elevated);
@@ -572,503 +584,327 @@
 </head>
 <body>
 
-  <!-- SIDEBAR (TABLET & DESKTOP) -->
-  <aside class="sidebar" aria-label="Sidebar Navigation">
-    <div>
-      <div class="brand-box">
-        <div class="brand-logo" aria-hidden="true">
-          <svg width="36" height="36" viewBox="0 0 64 64" fill="none">
-            <path d="M32 7L5 19.5L32 32L52 22.8V35.5H56V19.5L32 7Z" fill="#0A2E8A"/>
-            <path d="M15 26.5V35C15 44.6 22.2 52.8 32 55.4C41.8 52.8 49 44.6 49 35V26.5L32 34.3L15 26.5Z" fill="#1D4ED8"/>
-            <path d="M32 34L22.5 43.5H28.5V53H35.5V43.5H41.5L32 34Z" fill="#38BDF8"/>
-          </svg>
-        </div>
-        <div>
-          <span class="brand-name display-font">UniPlus</span>
-          <span class="brand-sub">Powered by Onlineflows</span>
-        </div>
-      </div>
-
-      <nav class="side-nav" id="sidebarNav">
-        <button type="button" class="nav-btn active" data-tab="cgpa">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/></svg>
-          CGPA &amp; Target Engine
-        </button>
-        <button type="button" class="nav-btn" data-tab="habits">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-          Study Habits &amp; Streaks
-        </button>
-        <button type="button" class="nav-btn" data-tab="materials">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-          All Courses &amp; AI Study
-        </button>
-        <button type="button" class="nav-btn" data-tab="peers">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
-          Peer Link-Up
-        </button>
-        <button type="button" class="nav-btn" data-tab="upgrade">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          Upgrade &amp; Verify Pass
-        </button>
-      </nav>
-    </div>
-
-    <div class="side-footer-card">
-      <div style="font-size: 0.74rem; font-weight: 700; color: var(--accent-emerald); margin-bottom: 4px;">
-        ACTIVE COURSE &amp; SCALE
-      </div>
-      <div style="font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 10px;" id="sidebarProfileSummary">
-        Microbiology • 5.00 Scale
-      </div>
-      <a href="index.html" class="btn-outline" style="width: 100%; font-size: 0.8rem;">
-        ← Back to Landing Page
-      </a>
-    </div>
-  </aside>
-
-  <!-- TOP BAR -->
-  <header class="app-topbar">
-    <div class="topbar-left">
-      <div class="mobile-brand-mini display-font">
-        <svg width="24" height="24" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <!-- TOP NAVIGATION -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand-link">
+        <svg width="36" height="36" viewBox="0 0 64 64" fill="none" aria-hidden="true">
           <path d="M32 7L5 19.5L32 32L52 22.8V35.5H56V19.5L32 7Z" fill="#0A2E8A"/>
           <path d="M15 26.5V35C15 44.6 22.2 52.8 32 55.4C41.8 52.8 49 44.6 49 35V26.5L32 34.3L15 26.5Z" fill="#1D4ED8"/>
           <path d="M32 34L22.5 43.5H28.5V53H35.5V43.5H41.5L32 34Z" fill="#38BDF8"/>
         </svg>
-        UniPlus
-      </div>
-      <h1 class="page-heading" id="pageTitle">CGPA &amp; Target Engine</h1>
-    </div>
+        <div>
+          <span class="brand-title display-font">UniPlus</span>
+          <span class="brand-tag">Powered by Onlineflows</span>
+        </div>
+      </a>
 
-    <div class="topbar-right">
-      <button type="button" class="status-chip" onclick="switchTab('upgrade')" title="Manage credits or verify pass">
-        <span id="creditBadge">50 Credits</span>
-      </button>
-      <button type="button" class="icon-action" id="themeBtn" aria-label="Toggle theme">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
-      </button>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="#features">Workspace</a>
+        <a href="#peers-preview">Peers &amp; Groups</a>
+        <a href="#passes">Passes &amp; Credits</a>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="pill pill-emerald" id="navCreditsBadge">50 Credits</span>
+        <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Toggle light or dark mode">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        </button>
+        <a href="app.html" class="btn-primary">Open App →</a>
+      </div>
     </div>
   </header>
 
-  <div class="toast" id="toastBox" role="status" aria-live="polite"></div>
+  <div class="toast" id="toastNotice" role="status" aria-live="polite"></div>
 
-  <main class="app-container">
-    <!-- KPI METRICS -->
-    <section class="kpi-grid">
-      <div class="kpi-card">
-        <span class="kpi-label">Running CGPA</span>
-        <div class="kpi-value" style="color: var(--accent-emerald);" id="kpiCgpa">4.42</div>
-        <span class="kpi-sub" id="kpiScaleInfo">5.00 Scale • Second Class Upper</span>
-      </div>
-      <div class="kpi-card">
-        <span class="kpi-label">Study Habit Streak</span>
-        <div class="kpi-value" style="color: var(--accent-blue);" id="kpiStreak">7 Days</div>
-        <span class="kpi-sub" id="kpiHabitsDone">2 of 3 habits completed</span>
-      </div>
-      <div class="kpi-card">
-        <span class="kpi-label">Program / Course</span>
-        <div class="kpi-value" style="font-size: 1.12rem; padding-top: 4px;" id="kpiDept">Microbiology</div>
-        <span class="kpi-sub" id="kpiCampus">Any Campus • Searchable</span>
-      </div>
-      <div class="kpi-card" style="cursor: pointer;" onclick="switchTab('upgrade')">
-        <span class="kpi-label">Pass Status (Tap to Verify)</span>
-        <div class="kpi-value" style="font-size: 1.12rem; padding-top: 4px; color: var(--accent-amber);" id="kpiPlan">Starter Pass</div>
-        <span class="kpi-sub" id="kpiPlanExpiry">Tap to upgrade or verify receipt</span>
-      </div>
-    </section>
+  <!-- HERO + LIVE TARGET CALCULATOR -->
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <span class="pill">SMART STUDENT WORKSPACE • BY ONLINEFLOWS</span>
+        <h1 class="display-font">
+          Build Your Grades, Habits &amp; <span class="hero-gradient-text">Campus Circle</span> in One Place.
+        </h1>
+        <p class="hero-lead">
+          UniPlus helps university students calculate CGPA across <strong>5.00, 4.00 &amp; 10.0 scales</strong>, keep daily study streaks, search 40+ programs with AI study prompts, message peers directly, and connect with <strong>@UniPlus_CGPA_Bot</strong>.
+        </p>
 
-    <!-- TAB 1: CGPA & TARGET ENGINE -->
-    <section class="tab-panel active" id="tab-cgpa">
-      <div class="workspace-grid workspace-grid-2">
-        <div class="card">
-          <div class="card-header">
-            <h2 class="card-title">Multi-Scale GPA / CGPA Calculator</h2>
-            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-              <select class="select" id="scaleSelect" style="width: auto; min-width: 120px;">
-                <option value="5">5.00 Scale</option>
-                <option value="4">4.00 Scale</option>
-                <option value="10">10.0 Scale</option>
-              </select>
-              <button type="button" class="btn-outline" id="addRowBtn">+ Add Course</button>
-            </div>
-          </div>
-
-          <div id="appCourseRows"></div>
-
-          <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; align-items: center; justify-content: space-between;">
-            <div>
-              <span style="font-size: 0.82rem; color: var(--text-secondary);">Semester GPA: </span>
-              <strong style="font-size: 1.15rem; color: var(--accent-emerald);" id="semGpaOut">0.00</strong>
-              <span style="font-size: 0.8rem; color: var(--text-muted); margin-left: 6px;" id="semUnitsOut">(0 units)</span>
-            </div>
-            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-              <button type="button" class="btn-outline" id="resetCoursesBtn">Clear</button>
-              <button type="button" class="btn-primary" id="saveSemesterBtn">Save to CGPA</button>
-            </div>
-          </div>
+        <div class="hero-cta-row">
+          <a href="app.html" class="btn-primary">Launch Full Workspace</a>
+          <a href="https://t.me/UniPlus_CGPA_Bot" target="_blank" rel="noopener noreferrer" class="btn-outline">Open @UniPlus_CGPA_Bot</a>
+          <a href="#peers-preview" class="btn-emerald">Explore Peers &amp; Groups</a>
         </div>
 
-        <div style="display: flex; flex-direction: column; gap: 16px;">
-          <div class="card">
-            <h2 class="card-title" style="margin-bottom: 12px;">Cumulative Profile &amp; Target Simulator</h2>
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-              <div class="field-group">
-                <label class="field-label" for="priorCgpaInput">Prior CGPA</label>
-                <input type="number" step="0.01" min="0" max="10" class="input" id="priorCgpaInput" value="4.35" />
-              </div>
-              <div class="field-group">
-                <label class="field-label" for="priorUnitsInput">Prior Total Units</label>
-                <input type="number" min="0" max="400" class="input" id="priorUnitsInput" value="48" />
-              </div>
-            </div>
-
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-              <div class="field-group">
-                <label class="field-label" for="targetCgpaInput">Target CGPA</label>
-                <input type="number" step="0.01" min="0" max="10" class="input" id="targetCgpaInput" value="4.50" />
-              </div>
-              <div class="field-group">
-                <label class="field-label" for="nextUnitsInput">Upcoming Units</label>
-                <input type="number" min="1" max="40" class="input" id="nextUnitsInput" value="18" />
-              </div>
-            </div>
-
-            <div style="background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 13px;">
-              <div style="font-size: 0.78rem; color: var(--text-secondary);">Required GPA Next Semester to Hit Target:</div>
-              <div style="font-size: 1.4rem; font-weight: 800; color: var(--accent-blue); margin-top: 2px;" id="requiredGpaOut">4.90</div>
-              <div style="font-size: 0.76rem; color: var(--text-muted); margin-top: 4px;" id="targetAdviceOut"></div>
-            </div>
+        <div class="hero-trust-strip">
+          <div class="hero-trust-item">
+            <strong>50 Welcome Credits</strong><span>(Once)</span>
           </div>
-
-          <div class="card">
-            <h3 class="card-title" style="margin-bottom: 8px;">Saved Semesters</h3>
-            <div id="savedSemestersList" style="font-size: 0.84rem; color: var(--text-secondary);">
-              No saved semesters yet.
-            </div>
+          <div class="hero-trust-item">
+            <strong>+10 Daily Bonus</strong><span>(Once / Day)</span>
+          </div>
+          <div class="hero-trust-item">
+            <strong>Find Friend: -2 Credits</strong><span>• Ad: +2 Credits</span>
           </div>
         </div>
       </div>
-    </section>
 
-    <!-- TAB 2: STUDY HABITS & STREAKS -->
-    <section class="tab-panel" id="tab-habits">
-      <div class="workspace-grid workspace-grid-2">
-        <div class="card">
-          <div class="card-header">
-            <h2 class="card-title">Daily Study Habits Checklist</h2>
-            <span class="pill-badge" id="streakPill">7-Day Streak</span>
-          </div>
-          <div id="habitListContainer"></div>
-          <form id="addHabitForm" style="display: flex; gap: 8px; margin-top: 12px;">
-            <input type="text" class="input" id="newHabitInput" placeholder="Add a study habit..." required />
-            <button type="submit" class="btn-primary">Add</button>
-          </form>
-        </div>
-
-        <div class="card">
-          <h2 class="card-title" style="margin-bottom: 10px;">Focused Study Session Logger</h2>
-          <div class="field-group">
-            <label class="field-label" for="studyCourseInput">Course or Topic Studied</label>
-            <input type="text" class="input" id="studyCourseInput" placeholder="e.g., MCB 305 — Microbial Genetics" />
-          </div>
-          <div class="field-group">
-            <label class="field-label" for="studyMinutesInput">Duration (Minutes)</label>
-            <select class="select" id="studyMinutesInput">
-              <option value="25">25 mins (Pomodoro Sprint)</option>
-              <option value="45" selected>45 mins (Deep Focus Block)</option>
-              <option value="60">60 mins (Full Study Hour)</option>
-              <option value="90">90 mins (Extended Prep)</option>
-            </select>
-          </div>
-          <button type="button" class="btn-emerald" style="width: 100%;" id="logSessionBtn">
-            Complete &amp; Log Study Session
-          </button>
-          <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border-subtle); font-size: 0.84rem; color: var(--text-secondary);">
-            Total Logged Study Time: <strong style="color: var(--text-primary);" id="totalStudyMinsOut">180 mins</strong>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 3: ALL COURSES & AI STUDY HELPER -->
-    <section class="tab-panel" id="tab-materials">
-      <div class="workspace-grid workspace-grid-2">
-        <div class="card">
-          <div class="card-header">
-            <h2 class="card-title">Search All Courses &amp; Materials</h2>
-          </div>
-
-          <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;">
-            <input type="search" id="appCourseSearchInput" class="input" style="flex: 1 1 200px;" placeholder="Search 40+ courses or type your own..." />
-            <button type="button" id="appAddCustomDeptBtn" class="btn-primary">+ Add Custom</button>
-          </div>
-
-          <div class="field-group">
-            <label class="field-label" for="deptFilterSelect">Selected University Program / Course</label>
-            <select class="select" id="deptFilterSelect"></select>
-          </div>
-
-          <div id="materialsContainer" style="display: flex; flex-direction: column; gap: 10px; margin-top: 10px;"></div>
-        </div>
-
-        <div class="card">
-          <h2 class="card-title" style="margin-bottom: 10px;">AI Study Prompt Builder</h2>
-          <div class="field-group">
-            <label class="field-label" for="aiModeSelect">Study Mode</label>
-            <select class="select" id="aiModeSelect">
-              <option value="explain">Explain Concept Clearly With Examples</option>
-              <option value="quiz">Generate Practice Exam Questions &amp; Answers</option>
-              <option value="summary">Create Structured Revision Notes &amp; Key Terms</option>
-            </select>
-          </div>
-          <div class="field-group">
-            <label class="field-label" for="aiTopicInput">Topic or Course Note</label>
-            <textarea class="textarea" rows="3" id="aiTopicInput" placeholder="Enter any topic in your course..."></textarea>
-          </div>
-          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-            <button type="button" class="btn-primary" id="buildPromptBtn">Generate Prompt</button>
-            <button type="button" class="btn-outline" id="copyPromptBtn">Copy Prompt</button>
-          </div>
-          <div id="generatedPromptBox" style="margin-top: 12px; padding: 12px; border-radius: var(--radius-sm); background: var(--bg-surface); border: 1px solid var(--border-subtle); font-size: 0.84rem; color: var(--text-secondary); white-space: pre-wrap;">
-            Select any course and topic above to generate a custom AI study prompt.
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 4: CROSS-CAMPUS PEER LINK-UP, FIND FRIEND & COMMUNITIES -->
-    <section class="tab-panel" id="tab-peers">
+      <!-- Interactive Quick Target Simulator -->
       <div class="card">
-        <div class="card-header">
-          <div>
-            <h2 class="card-title">Cross-Campus Course-Mate Directory</h2>
-            <p style="font-size: 0.84rem; color: var(--text-secondary);">
-              Showing peers for <strong id="peerActiveDeptLabel">Microbiology</strong> — tap a profile link to message or recommend.
-            </p>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+          <h2 class="card-title" style="font-size: 1.05rem; font-weight: 700;">Instant CGPA Target Check</h2>
+          <span class="pill">Live Preview</span>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="heroProgramSelect">Your Program / Course</label>
+          <select class="select" id="heroProgramSelect">
+            <option value="Microbiology" selected>Microbiology</option>
+            <option value="Computer Science">Computer Science</option>
+            <option value="Medicine & Surgery">Medicine &amp; Surgery</option>
+            <option value="Mass Communication">Mass Communication</option>
+            <option value="Accounting">Accounting</option>
+            <option value="Law (LL.B)">Law (LL.B)</option>
+          </select>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+          <div class="field-group">
+            <label class="field-label" for="heroScaleSelect">Grading Scale</label>
+            <select class="select" id="heroScaleSelect">
+              <option value="5" selected>5.00 Scale</option>
+              <option value="4">4.00 Scale</option>
+              <option value="10">10.0 Scale</option>
+            </select>
           </div>
+          <div class="field-group">
+            <label class="field-label" for="heroCurrentCgpa">Current CGPA</label>
+            <input type="number" step="0.01" min="0" max="10" class="input" id="heroCurrentCgpa" value="4.35" />
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+          <div class="field-group">
+            <label class="field-label" for="heroCompletedUnits">Units Completed</label>
+            <input type="number" min="1" max="300" class="input" id="heroCompletedUnits" value="48" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="heroTargetCgpa">Target CGPA</label>
+            <input type="number" step="0.01" min="0" max="10" class="input" id="heroTargetCgpa" value="4.50" />
+          </div>
+        </div>
+
+        <div class="result-box">
+          <div style="font-size: 0.78rem; color: var(--text-secondary);">Required GPA Over Next 18 Units:</div>
+          <div style="font-size: 1.5rem; font-weight: 800; color: var(--accent-emerald); margin-top: 2px;" id="heroReqGpaOut">4.90</div>
+          <div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 4px;" id="heroReqNote"></div>
+        </div>
+
+        <div style="display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap;">
+          <button type="button" class="btn-primary" style="flex: 1;" id="heroSaveAndOpenBtn">
+            Save &amp; Continue in App →
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE WORKSPACE SHOWCASE -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="pill">INTERACTIVE WORKSPACE</span>
+          <h2 class="display-font" style="margin-top: 8px;">Everything You Need to Stay Consistent</h2>
+          <p>Switch between pillars below to preview how UniPlus supports your daily academic routine.</p>
+        </div>
+      </div>
+
+      <div class="feature-tabs" role="tablist">
+        <button type="button" class="tab-pill active" data-showcase="cgpa">CGPA &amp; Target Engine</button>
+        <button type="button" class="tab-pill" data-showcase="habits">Study Habits &amp; Streaks</button>
+        <button type="button" class="tab-pill" data-showcase="courses">40+ Courses &amp; AI Study</button>
+        <button type="button" class="tab-pill" data-showcase="bot">Bot Perks &amp; Credits</button>
+      </div>
+
+      <div class="grid-3" id="showcaseCardsGrid"></div>
+    </div>
+  </section>
+
+  <!-- PEERS & COMMUNITIES PREVIEW -->
+  <section class="section" id="peers-preview">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="pill pill-emerald">PEER LINK-UP &amp; COMMUNITIES</span>
+          <h2 class="display-font" style="margin-top: 8px;">Connect With Students Across Campuses</h2>
+          <p>Message peers directly on Telegram, use Find Friend on <strong>@UniPlus_CGPA_Bot</strong>, or join our WhatsApp and Telegram communities.</p>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button type="button" class="btn-outline" id="landingWatchAdBtn">Watch Ad (+2 Credits)</button>
+          <a href="app.html" class="btn-primary">Full Peer Directory →</a>
+        </div>
+      </div>
+
+      <div class="grid-3" id="landingPeerCards"></div>
+
+      <div class="perk-banner">
+        <strong>Credit &amp; Ad Reminder:</strong> Find Friend on <strong>@UniPlus_CGPA_Bot</strong> costs <strong>2 Credits</strong> per search. Watching an ad grants <strong>+2 Credits</strong> (up to 10/day)—when you open <strong>@UniPlus_CGPA_Bot</strong> on Telegram, tap <strong>🎁 Free Perk</strong> in the bot menu to watch available video ads.
+      </div>
+
+      <div class="grid-2" style="margin-top: 18px;">
+        <div class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px;">
+            <h3 style="font-size: 1.05rem; font-weight: 700;">UniPlus WhatsApp Community</h3>
+            <span class="pill">2 Groups</span>
+          </div>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 14px;">
+            Join CGPA &amp; Course Help and Peers &amp; Campus Hub for study support and student networking.
+          </p>
           <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-            <select class="select" id="peerDeptSelect" style="width: auto; max-width: 220px;"></select>
-            <button type="button" class="btn-outline" id="peerAddCustomBtn">+ Custom Course</button>
-          </div>
-        </div>
-
-        <div class="workspace-grid workspace-grid-3" id="appPeerCards"></div>
-
-        <!-- Find Friend on Telegram Bot + Ad Credit Top-Up -->
-        <div class="find-friend-box">
-          <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap;">
-            <div>
-              <h3 class="card-title">Find Friend on @UniPlus_CGPA_Bot</h3>
-              <p style="font-size: 0.84rem; color: var(--text-secondary); margin-top: 4px;">
-                Opens <strong>Find Friend</strong> on Telegram bot to browse all registered members. Each find consumes <strong>2 Credits</strong>.
-              </p>
-              <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 4px;" id="adEconomyInfo">
-                Ad reward rate (₦1/ad): <strong>+2 Credits</strong> per ad watch (max 10/day) so credit growth stays balanced and safe.
-              </p>
-            </div>
-            <span class="pill-badge" id="findCostBadge">Cost: 2 Credits / Find</span>
-          </div>
-
-          <div class="perk-tip-note" id="botPerkInstructionBox">
-            <strong>Tip for watching ads:</strong> When you open <strong>@UniPlus_CGPA_Bot</strong> on Telegram, tap <strong>🎁 Free Perk</strong> in the bot menu to see and watch the available video ad.
-          </div>
-
-          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-            <button type="button" class="btn-primary" id="findFriendBotBtn">
-              Find Friend on Telegram Bot (-2 Credits)
-            </button>
-            <button type="button" class="btn-emerald" id="watchAdForCreditsBtn">
-              Watch Ad (+2 Credits)
-            </button>
-          </div>
-        </div>
-
-        <!-- WhatsApp & Telegram Communities + Groups UI -->
-        <div class="community-section">
-          <div class="card-header">
-            <div>
-              <h3 class="card-title">UniPlus Communities &amp; Groups</h3>
-              <p style="font-size: 0.84rem; color: var(--text-secondary);">
-                Join the WhatsApp community groups or explore Telegram community groups and bot features.
-              </p>
-            </div>
-            <a href="https://t.me/UniPlus_CGPA_Bot" target="_blank" rel="noopener noreferrer" class="btn-outline">
-              Open @UniPlus_CGPA_Bot
+            <a href="https://chat.whatsapp.com/Io2gR8XccSS5mP7TQiJHCE" target="_blank" rel="noopener noreferrer" class="btn-primary">
+              Join CGPA &amp; Course Help
+            </a>
+            <a href="https://chat.whatsapp.com/Kup1k87F6dJ6LScUlj87Yo?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer" class="btn-outline">
+              Join Peers &amp; Campus Hub
             </a>
           </div>
-
-          <div class="workspace-grid workspace-grid-2" id="uniplusCommunitiesContainer"></div>
         </div>
-      </div>
-    </section>
 
-    <!-- TAB 5: UPGRADE & PAYMENT VERIFICATION PAGE -->
-    <section class="tab-panel" id="tab-upgrade">
-      <div id="selectedPlanBanner" class="verify-banner" style="display: none;"></div>
-
-      <div class="workspace-grid workspace-grid-2">
-        <!-- Step 1: Choose Plan & Initiate Payment -->
         <div class="card">
-          <h2 class="card-title" style="margin-bottom: 8px;">1. Select Pass &amp; Payment Method</h2>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px;">
+            <h3 style="font-size: 1.05rem; font-weight: 700;">UniPlus Telegram Community</h3>
+            <span class="pill pill-emerald">3 Groups + Bot</span>
+          </div>
           <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 14px;">
-            Choose your pass tier and start checkout via Flutterwave or Telegram Stars, then verify your transaction reference on the right.
+            Explore academic lounge, direct peer contacts, bot/VIP perk updates, and <strong>@UniPlus_CGPA_Bot</strong>.
           </p>
-
-          <div style="display: flex; flex-direction: column; gap: 12px;">
-            <div style="padding: 14px; border-radius: var(--radius-md); background: var(--bg-surface); border: 1px solid var(--border-active);">
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-                <strong>Scholar Monthly Pass (30 Days)</strong>
-                <span class="pill-badge">Popular</span>
-              </div>
-              <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 10px;">
-                Unlimited CGPA simulations, full course notes, AI quiz generator &amp; peer matching.
-              </p>
-              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                <button type="button" class="btn-primary" onclick="startCheckout('Scholar Monthly Pass (30 Days)', 'Flutterwave')">
-                  Pay With Flutterwave
-                </button>
-                <button type="button" class="btn-emerald" onclick="startCheckout('Scholar Monthly Pass (30 Days)', 'Telegram Stars')">
-                  Pay With ★ Telegram Stars
-                </button>
-              </div>
-            </div>
-
-            <div style="padding: 14px; border-radius: var(--radius-md); background: var(--bg-surface); border: 1px solid var(--border-subtle);">
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-                <strong>Semester Pro Pass (120 Days)</strong>
-                <span class="pill-badge">Full Semester</span>
-              </div>
-              <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 10px;">
-                120 days of uninterrupted access + multi-semester cumulative transcript history.
-              </p>
-              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                <button type="button" class="btn-primary" onclick="startCheckout('Semester Pro Pass (120 Days)', 'Flutterwave')">
-                  Pay With Flutterwave
-                </button>
-                <button type="button" class="btn-emerald" onclick="startCheckout('Semester Pro Pass (120 Days)', 'Telegram Stars')">
-                  Pay With ★ Telegram Stars
-                </button>
-              </div>
-            </div>
-
-            <div style="padding: 12px 14px; border-radius: var(--radius-md); background: var(--bg-surface); border: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
-              <div>
-                <strong style="font-size: 0.88rem;">Daily Login Bonus (+10 Credits / Day)</strong>
-                <div style="font-size: 0.78rem; color: var(--text-secondary);" id="bonusStatusText">
-                  50-credit welcome bonus locked • +10 daily login bonus checked once per day
-                </div>
-              </div>
-              <button type="button" class="btn-outline" id="claimFreeCreditsBtn">Check Daily Bonus</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Step 2: Payment Verification & Profile Sync -->
-        <div style="display: flex; flex-direction: column; gap: 16px;">
-          <div class="card">
-            <h2 class="card-title" style="margin-bottom: 8px;">2. Verify Payment &amp; Activate Pass</h2>
-            <p style="font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 12px;">
-              Paste your Flutterwave Transaction Reference (e.g., <code>FLW-UNI-84920</code>) or Telegram Stars Receipt ID to verify and unlock your pass.
-            </p>
-
-            <div class="field-group">
-              <label class="field-label" for="verifyPlanSelect">Pass Tier to Activate</label>
-              <select class="select" id="verifyPlanSelect">
-                <option value="Scholar Monthly Pass (30 Days)">Scholar Monthly Pass (30 Days)</option>
-                <option value="Semester Pro Pass (120 Days)">Semester Pro Pass (120 Days)</option>
-              </select>
-            </div>
-
-            <div class="field-group">
-              <label class="field-label" for="verifyGatewaySelect">Payment Gateway Used</label>
-              <select class="select" id="verifyGatewaySelect">
-                <option value="Flutterwave">Flutterwave (Card / Transfer / USSD)</option>
-                <option value="Telegram Stars">Telegram Stars (XTR)</option>
-              </select>
-            </div>
-
-            <div class="field-group">
-              <label class="field-label" for="verifyRefInput">Transaction Reference / Receipt Code</label>
-              <input type="text" class="input" id="verifyRefInput" placeholder="e.g., FLW-UNI-2026-9941 or TG-STAR-4410" />
-            </div>
-
-            <button type="button" class="btn-emerald" style="width: 100%;" id="verifyPaymentBtn">
-              Verify Reference &amp; Unlock Pass
-            </button>
-
-            <div id="verificationStatusBox" style="margin-top: 12px; font-size: 0.82rem; color: var(--text-secondary);"></div>
-          </div>
-
-          <div class="card">
-            <h3 class="card-title" style="margin-bottom: 10px;">Student Profile &amp; Telegram Sync</h3>
-            <div class="field-group">
-              <label class="field-label" for="profileDeptInput">Program / Department</label>
-              <input type="text" class="input" id="profileDeptInput" value="Microbiology" />
-            </div>
-            <div class="field-group">
-              <label class="field-label" for="profileSchoolInput">University &amp; Campus</label>
-              <input type="text" class="input" id="profileSchoolInput" value="Federal University Wukari • Taraba" />
-            </div>
-            <div class="field-group">
-              <label class="field-label" for="profileTgInput">Telegram Username</label>
-              <input type="text" class="input" id="profileTgInput" placeholder="@your_telegram_handle" />
-            </div>
-            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-              <button type="button" class="btn-primary" id="saveProfileBtn">Save Profile</button>
-              <a href="https://t.me/UniPlus_CGPA_Bot" target="_blank" rel="noopener noreferrer" class="btn-outline">Open @UniPlus_CGPA_Bot →</a>
-            </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <a href="https://t.me/UniPlusTelegramCommunity" target="_blank" rel="noopener noreferrer" class="btn-emerald">
+              Open Telegram Community
+            </a>
+            <a href="https://t.me/UniPlus_CGPA_Bot" target="_blank" rel="noopener noreferrer" class="btn-outline">
+              Launch @UniPlus_CGPA_Bot
+            </a>
           </div>
         </div>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
+
+  <!-- PASSES & CREDITS SECTION -->
+  <section class="section" id="passes">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="pill">FLEXIBLE ACCESS</span>
+          <h2 class="display-font" style="margin-top: 8px;">Start Free or Unlock Extended Passes</h2>
+          <p>Begin with your welcome and daily login credits, or verify a Flutterwave or Telegram Stars reference inside the app.</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="pass-card">
+          <div>
+            <span class="pill">Starter</span>
+            <h3 style="font-size: 1.2rem; font-weight: 800; margin-top: 10px;">Free Credit Starter</h3>
+            <p style="font-size: 0.84rem; color: var(--text-secondary); margin: 6px 0 14px;">
+              Ideal for testing your GPA targets, tracking study habits, and connecting with peers.
+            </p>
+            <ul class="pass-list">
+              <li>• 50 Welcome Credits (claimed once)</li>
+              <li>• +10 Daily Login Bonus (once per day)</li>
+              <li>• 5.00, 4.00 &amp; 10.0 CGPA calculator</li>
+              <li>• AI study prompt builder &amp; peer links</li>
+            </ul>
+          </div>
+          <a href="app.html" class="btn-outline" style="width: 100%;">Start in Workspace</a>
+        </div>
+
+        <div class="pass-card featured">
+          <div>
+            <span class="pill pill-emerald">Most Popular • 30 Days</span>
+            <h3 style="font-size: 1.2rem; font-weight: 800; margin-top: 10px;">Scholar Monthly Pass</h3>
+            <p style="font-size: 0.84rem; color: var(--text-secondary); margin: 6px 0 14px;">
+              Built for active semesters with bonus credits and instant receipt verification.
+            </p>
+            <ul class="pass-list">
+              <li>• 30 days of pass access + 60 bonus credits</li>
+              <li>• Full semester target planning &amp; habit tracking</li>
+              <li>• Flutterwave &amp; Telegram Stars verification</li>
+              <li>• Seamless sync with @UniPlus_CGPA_Bot</li>
+            </ul>
+          </div>
+          <a href="app.html?plan=monthly#upgrade" class="btn-primary" style="width: 100%;">Select Monthly Pass →</a>
+        </div>
+
+        <div class="pass-card">
+          <div>
+            <span class="pill">Full Semester • 120 Days</span>
+            <h3 style="font-size: 1.2rem; font-weight: 800; margin-top: 10px;">Semester Pro Pass</h3>
+            <p style="font-size: 0.84rem; color: var(--text-secondary); margin: 6px 0 14px;">
+              Long-horizon academic coverage across exams, coursework, and peer collaboration.
+            </p>
+            <ul class="pass-list">
+              <li>• 120 days of pass access + 200 bonus credits</li>
+              <li>• Multi-semester CGPA progression tracking</li>
+              <li>• Priority pass reference verification</li>
+              <li>• Full access to communities &amp; bot perks</li>
+            </ul>
+          </div>
+          <a href="app.html?plan=semester#upgrade" class="btn-emerald" style="width: 100%;">Select Semester Pass →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>
+        <strong class="display-font" style="color: var(--text-primary);">UniPlus</strong> • Built &amp; Powered by <strong>Onlineflows</strong>
+      </div>
+      <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+        <a href="app.html">Workspace App</a>
+        <a href="https://t.me/UniPlus_CGPA_Bot" target="_blank" rel="noopener noreferrer">@UniPlus_CGPA_Bot</a>
+        <a href="app.html#upgrade">Verify Pass</a>
+      </div>
+    </div>
+  </footer>
 
   <!-- MOBILE FIXED BOTTOM BAR -->
-  <nav class="bottom-nav" id="bottomNav" aria-label="Mobile Bottom Navigation">
-    <button type="button" class="bottom-nav-btn active" data-tab="cgpa">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/></svg>
-      <span>CGPA</span>
-    </button>
-    <button type="button" class="bottom-nav-btn" data-tab="habits">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-      <span>Habits</span>
-    </button>
-    <button type="button" class="bottom-nav-btn" data-tab="materials">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-      <span>Courses</span>
-    </button>
-    <button type="button" class="bottom-nav-btn" data-tab="peers">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+  <nav class="mobile-bottom-bar" aria-label="Quick Mobile Navigation">
+    <a href="#top" class="mobile-bottom-link">
+      <span>Home</span>
+    </a>
+    <a href="#features" class="mobile-bottom-link">
+      <span>Features</span>
+    </a>
+    <a href="#peers-preview" class="mobile-bottom-link">
       <span>Peers</span>
-    </button>
-    <button type="button" class="bottom-nav-btn" data-tab="upgrade">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-      <span>Upgrade</span>
-    </button>
+    </a>
+    <a href="app.html" class="mobile-bottom-link primary-item">
+      <span>Open App →</span>
+    </a>
   </nav>
 
   <script>
     const UNIPLUS_BOT_USERNAME = "UniPlus_CGPA_Bot";
     const UNIPLUS_BOT_URL = `https://t.me/${UNIPLUS_BOT_USERNAME}`;
-    const UNIPLUS_APP_BASE = "https://uniplus-ecosystem.vercel.app/app.html";
-
-    const WELCOME_BONUS_CREDITS = 50;
-    const DAILY_LOGIN_BONUS_CREDITS = 10;
-    const FIND_FRIEND_COST_CREDITS = 2;
-    const AD_REWARD_CREDITS = 2; // Calibrated for ₦1 per ad to stay safe and balanced
-    const MAX_DAILY_AD_CLAIMS = 10;
-
     const STORAGE_KEY = 'uniplus_app_state_v2';
     const BONUS_BACKUP_KEY = 'uniplus_bonus_ledger_v1';
 
-    // Specified peers (usernames stored in link target only; never shown visibly)
+    const WELCOME_BONUS_CREDITS = 50;
+    const DAILY_LOGIN_BONUS_CREDITS = 10;
+    const AD_REWARD_CREDITS = 2;
+    const MAX_DAILY_AD_CLAIMS = 10;
+
     const FEATURED_PEERS = [
       {
         name: "Sarah Raph",
         gender: "Female",
         school: "Federal University Wukari",
         username: "@callmehphina",
-        note: "Active student peer open for study collaboration and recommendations."
+        note: "Active student peer open for study collaboration and direct chat."
       },
       {
         name: "Mhiz Whitney",
@@ -1083,121 +919,99 @@
         school: "Abia State University",
         username: "@phidanswave",
         note: "Cross-campus study partner open to group review and peer connections."
-      },
-      {
-        name: "ChiNeche",
-        gender: "Male",
-        school: "Federal University Wukari",
-        username: "@NdukaFavourNeche",
-        note: "Available for academic collaboration, research ideas, and study planning."
-      },
-      {
-        name: "AJAH Celestine",
-        gender: "Male",
-        school: "Federal University Wukari",
-        username: "@princesol1",
-        note: "Focused on exam preparation, revision sessions, and peer networking."
-      },
-      {
-        name: "Kenzie Joy",
-        gender: "Female",
-        school: "Federal University Wukari",
-        username: "@lovely_creation02",
-        note: "Open to peer study support, academic notes exchange, and campus connections."
-      },
-      {
-        name: "Joy",
-        gender: "Female",
-        school: "Federal University Wukari",
-        username: "@Rika22",
-        note: "Available for study accountability, coursework tips, and peer collaboration."
       }
     ];
 
-    // Exact Telegram & WhatsApp Community + Group Links
-    const UNIPLUS_COMMUNITIES = {
-      whatsapp: {
-        title: "UniPlus WhatsApp Community",
-        badge: "WhatsApp • 2 Groups",
-        description:
-          "Official WhatsApp community by UniPlus (powered by Onlineflows) for university students to join focused study and peer groups, share academic tips, and stay connected across campuses.",
-        url: "https://chat.whatsapp.com/Io2gR8XccSS5mP7TQiJHCE",
-        groups: [
-          {
-            id: "wa_cgpa_course_help",
-            title: "UniPlus CGPA and Course Help",
-            description:
-              "A dedicated WhatsApp group for discussing course units, GPA/CGPA calculations, exam prep, and subject-specific academic support.",
-            url: "https://chat.whatsapp.com/Io2gR8XccSS5mP7TQiJHCE"
-          },
-          {
-            id: "wa_peers_campus_hub",
-            title: "UniPlus Peers & Campus Hub",
-            description:
-              "A WhatsApp group for peer networking, study accountability, campus updates, and general student collaboration.",
-            url: "https://chat.whatsapp.com/Kup1k87F6dJ6LScUlj87Yo?s=cl&p=a&iam=2"
-          }
-        ]
-      },
-      telegram: {
-        title: "UniPlus Telegram Community",
-        badge: "Telegram • 3 Groups",
-        description:
-          "Official Telegram community by UniPlus (powered by Onlineflows) housing specialized study, peer, and bot-connected groups alongside direct Telegram messaging for registered members.",
-        url: "https://t.me/UniPlusTelegramCommunity",
-        groups: [
-          {
-            id: "tg_cgpa_academic_lounge",
-            title: "UniPlus CGPA & Academic Lounge",
-            description:
-              "Telegram group for GPA/CGPA breakdowns, grading system questions, past questions/notes sharing, and study strategies.",
-            url: "https://t.me/+8iKXOmKb9rI0NzA8"
-          },
-          {
-            id: "tg_peers_direct_connect",
-            title: "UniPlus Peers & Direct Contacts",
-            description:
-              "Telegram group for students to meet peers, coordinate study partners, and connect directly with registered members on Telegram.",
-            url: "https://t.me/+Its1IVp0cbllYTRk"
-          },
-          {
-            id: "tg_bot_perks_vip_updates",
-            title: "UniPlus Bot, Perks & VIP Updates",
-            description:
-              "Telegram group for @UniPlus_CGPA_Bot announcements, credit/perk tips, VIP pass updates, and feature feedback.",
-            url: "https://t.me/+b5C5meWSvMs5YTFk"
-          }
-        ]
-      }
+    const SHOWCASE_DATA = {
+      cgpa: [
+        { code: "01", title: "Multi-Scale GPA & CGPA", desc: "Switch seamlessly between 5.00, 4.00, and 10.0 grading scales and save semester records." },
+        { code: "02", title: "Target GPA Simulator", desc: "Enter your current CGPA, completed units, and target grade to see what you need next." },
+        { code: "03", title: "Class Standing Badge", desc: "Track your standing in real time as you add courses and update your cumulative profile." }
+      ],
+      habits: [
+        { code: "01", title: "Daily Study Checklists", desc: "Check off daily reading, past-question drills, and revision goals without friction." },
+        { code: "02", title: "Streak Counter", desc: "Turn small daily wins into momentum that keeps you consistent through midterms and finals." },
+        { code: "03", title: "Focused Session Logger", desc: "Log 25, 45, 60, or 90-minute study blocks by course or topic to measure your effort." }
+      ],
+      courses: [
+        { code: "01", title: "40+ Searchable Programs", desc: "Filter across university courses or add your own custom program in one click." },
+        { code: "02", title: "Course Study Packs", desc: "Access structured note outlines, exam revision guides, and seminar/project templates." },
+        { code: "03", title: "AI Study Prompt Builder", desc: "Generate tailored prompts to explain tough concepts, build practice quizzes, or summarize notes." }
+      ],
+      bot: [
+        { code: "01", title: "50 Welcome + 10 Daily Credits", desc: "Start with 50 welcome credits once and claim a +10 daily login bonus once per day." },
+        { code: "02", title: "Find Friend (-2 Credits)", desc: "Discover registered members on @UniPlus_CGPA_Bot using credits from your balance." },
+        { code: "03", title: "Watch Ad (+2 Credits)", desc: "Earn +2 credits per ad (up to 10/day) and tap Free Perk inside @UniPlus_CGPA_Bot to watch ads." }
+      ]
     };
 
-    function getUniPlusTgId() {
-      const tgUser = window.Telegram && window.Telegram.WebApp
-        ? window.Telegram.WebApp.initDataUnsafe && window.Telegram.WebApp.initDataUnsafe.user
-        : null;
-      if (tgUser && tgUser.id) return String(tgUser.id);
+    const defaultState = {
+      theme: 'dark',
+      activeTab: 'cgpa',
+      credits: 0,
+      welcomeBonusClaimed: false,
+      lastDailyBonusDate: null,
+      planName: 'Starter Pass',
+      planExpiry: '',
+      scale: 5,
+      dept: 'Microbiology',
+      customDepts: [],
+      school: 'Federal University Wukari • Taraba',
+      tgHandle: '',
+      priorCgpa: 4.35,
+      priorUnits: 48,
+      targetCgpa: 4.50,
+      nextUnits: 18,
+      streak: 7,
+      studyMins: 180,
+      courses: [],
+      savedSemesters: [],
+      habits: []
+    };
 
-      const params = new URLSearchParams(window.location.search);
-      return (params.get("tg_id") || "").trim();
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        return { ...structuredClone(defaultState), ...JSON.parse(raw) };
+      } catch {
+        return structuredClone(defaultState);
+      }
     }
 
-    function getUserIdentityKey() {
-      const tgId = getUniPlusTgId();
-      if (tgId) return `tg_${tgId}`;
-      let localUid = localStorage.getItem('uniplus_device_uid');
-      if (!localUid) {
-        localUid = `guest_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
-        localStorage.setItem('uniplus_device_uid', localUid);
-      }
-      return localUid;
+    let state = loadState();
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateCreditsBadge();
+    }
+
+    function updateCreditsBadge() {
+      const badge = document.getElementById('navCreditsBadge');
+      if (badge) badge.textContent = `${Number(state.credits) || 0} Credits`;
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toastNotice');
+      if (!box) return;
+      box.textContent = msg;
+      box.classList.add('show');
+      clearTimeout(window._landingToast);
+      window._landingToast = setTimeout(() => box.classList.remove('show'), 3400);
     }
 
     function getTodayDateKey() {
       const now = new Date();
-      const y = now.getFullYear();
-      const m = String(now.getMonth() + 1).padStart(2, '0');
-      const d = String(now.getDate()).padStart(2, '0');
-      return `${y}-${m}-${d}`;
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    }
+
+    function getUserIdentityKey() {
+      let uid = localStorage.getItem('uniplus_device_uid');
+      if (!uid) {
+        uid = `guest_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+        localStorage.setItem('uniplus_device_uid', uid);
+      }
+      return uid;
     }
 
     function loadBonusLedger(identityKey) {
@@ -1206,19 +1020,12 @@
         const all = raw ? JSON.parse(raw) : {};
         return all[identityKey] || {
           welcomeClaimed: false,
-          welcomeClaimedAt: null,
           lastDailyBonusDate: null,
           dailyClaimedDates: [],
           adClaimsByDate: {}
         };
       } catch {
-        return {
-          welcomeClaimed: false,
-          welcomeClaimedAt: null,
-          lastDailyBonusDate: null,
-          dailyClaimedDates: [],
-          adClaimsByDate: {}
-        };
+        return { welcomeClaimed: false, lastDailyBonusDate: null, dailyClaimedDates: [], adClaimsByDate: {} };
       }
     }
 
@@ -1231,773 +1038,168 @@
       } catch {}
     }
 
-    function getBotDeepLink(startParam = "") {
-      const tgId = getUniPlusTgId();
-      const payload = startParam ? `${startParam}_${tgId || "guest"}` : "";
-      return payload
-        ? `${UNIPLUS_BOT_URL}?start=${encodeURIComponent(payload)}`
-        : UNIPLUS_BOT_URL;
-    }
-
-    function openTelegramBot(startParam = "") {
-      const targetUrl = getBotDeepLink(startParam);
-      if (window.Telegram && window.Telegram.WebApp && typeof window.Telegram.WebApp.openTelegramLink === "function") {
-        window.Telegram.WebApp.openTelegramLink(targetUrl);
-      } else {
-        window.open(targetUrl, "_blank", "noopener,noreferrer");
-      }
-    }
-
-    function syncOutgoingBotLinks() {
-      document.querySelectorAll('a[href*="t.me/"]').forEach((link) => {
-        const currentHref = link.getAttribute("href") || "";
-        const isCommunityInvite = currentHref.includes("t.me/+") || currentHref.includes("UniPlusTelegramCommunity");
-        if (!isCommunityInvite && !currentHref.includes(UNIPLUS_BOT_USERNAME)) {
-          link.setAttribute("href", getBotDeepLink());
-        }
-      });
-    }
-
-    const masterPrograms = [
-      'Microbiology', 'Computer Science', 'Medicine & Surgery', 'Nursing Science', 'Pharmacy',
-      'Medical Laboratory Science', 'Biochemistry', 'Biotechnology', 'Industrial Chemistry', 'Physics',
-      'Mathematics', 'Statistics', 'Geology', 'Software Engineering', 'Cybersecurity',
-      'Information Technology', 'Data Science', 'Civil Engineering', 'Mechanical Engineering',
-      'Electrical & Electronics Engineering', 'Chemical Engineering', 'Petroleum Engineering',
-      'Agricultural Engineering', 'Law (LL.B)', 'Accounting', 'Banking & Finance', 'Economics',
-      'Business Administration', 'Mass Communication', 'Political Science', 'International Relations',
-      'Sociology', 'Psychology', 'English & Literary Studies', 'History & Diplomatic Studies',
-      'Agriculture & Agronomy', 'Animal Science', 'Food Science & Technology', 'Architecture',
-      'Estate Management', 'Quantity Surveying', 'Science Education', 'Educational Administration'
-    ];
-
-    const defaultState = {
-      theme: 'dark',
-      activeTab: 'cgpa',
-      credits: 0,
-      welcomeBonusClaimed: false,
-      lastDailyBonusDate: null,
-      planName: 'Starter Pass',
-      planExpiry: '',
-      lastTxRef: '',
-      scale: 5,
-      dept: 'Microbiology',
-      customDepts: [],
-      school: 'Federal University Wukari • Taraba',
-      tgHandle: '',
-      priorCgpa: 4.35,
-      priorUnits: 48,
-      targetCgpa: 4.50,
-      nextUnits: 18,
-      streak: 7,
-      studyMins: 180,
-      courses: [
-        { code: 'MCB 301', units: 3, grade: 'A' },
-        { code: 'MCB 303', units: 3, grade: 'A' },
-        { code: 'BCH 305', units: 3, grade: 'B' },
-        { code: 'GST 301', units: 2, grade: 'A' }
-      ],
-      savedSemesters: [],
-      habits: [
-        { id: 1, title: 'Review core lecture notes (30 mins)', done: true },
-        { id: 2, title: 'Solve 10 practice/past questions', done: true },
-        { id: 3, title: 'Check Telegram bot study reminder', done: false }
-      ]
-    };
-
-    let state = loadState();
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return structuredClone(defaultState);
-        return { ...structuredClone(defaultState), ...JSON.parse(raw) };
-      } catch {
-        return structuredClone(defaultState);
-      }
-    }
-
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      renderTopKPIs();
-    }
-
-    // Verified & Backed-Up Bonus Engine:
-    // 1) Fixed 50-credit welcome bonus awarded ONCE upon registration/first setup
-    // 2) Fixed 10-credit daily login bonus awarded AT MOST ONCE per calendar day (YYYY-MM-DD)
-    function processVerifiedBonuses(manualCheck = false) {
+    function ensureInitialBonuses() {
       const identityKey = getUserIdentityKey();
       const todayKey = getTodayDateKey();
       const ledger = loadBonusLedger(identityKey);
+      let changed = false;
 
-      let creditsAdded = 0;
-      const messages = [];
-
-      const alreadyGotWelcome = Boolean(state.welcomeBonusClaimed || ledger.welcomeClaimed);
-      if (!alreadyGotWelcome) {
+      if (!state.welcomeBonusClaimed && !ledger.welcomeClaimed) {
         state.credits = (Number(state.credits) || 0) + WELCOME_BONUS_CREDITS;
         state.welcomeBonusClaimed = true;
         ledger.welcomeClaimed = true;
-        ledger.welcomeClaimedAt = new Date().toISOString();
-        creditsAdded += WELCOME_BONUS_CREDITS;
-        messages.push(`+${WELCOME_BONUS_CREDITS} Welcome Bonus`);
+        changed = true;
       } else {
         state.welcomeBonusClaimed = true;
         ledger.welcomeClaimed = true;
       }
 
-      if (!Array.isArray(ledger.dailyClaimedDates)) {
-        ledger.dailyClaimedDates = [];
-      }
-      const alreadyGotTodayDaily =
+      if (!Array.isArray(ledger.dailyClaimedDates)) ledger.dailyClaimedDates = [];
+      const claimedToday =
         state.lastDailyBonusDate === todayKey ||
         ledger.lastDailyBonusDate === todayKey ||
         ledger.dailyClaimedDates.includes(todayKey);
 
-      if (!alreadyGotTodayDaily) {
+      if (!claimedToday) {
         state.credits = (Number(state.credits) || 0) + DAILY_LOGIN_BONUS_CREDITS;
         state.lastDailyBonusDate = todayKey;
         ledger.lastDailyBonusDate = todayKey;
         ledger.dailyClaimedDates.push(todayKey);
-        creditsAdded += DAILY_LOGIN_BONUS_CREDITS;
-        messages.push(`+${DAILY_LOGIN_BONUS_CREDITS} Daily Login Bonus`);
+        changed = true;
+      }
+
+      if (changed) {
+        saveBonusLedger(identityKey, ledger);
+        saveState();
       } else {
-        state.lastDailyBonusDate = ledger.lastDailyBonusDate || state.lastDailyBonusDate || todayKey;
-        ledger.lastDailyBonusDate = state.lastDailyBonusDate;
-        if (!ledger.dailyClaimedDates.includes(todayKey)) {
-          ledger.dailyClaimedDates.push(todayKey);
-        }
+        updateCreditsBadge();
       }
-
-      saveBonusLedger(identityKey, ledger);
-      saveState();
-      updateBonusStatusUI(ledger, todayKey);
-
-      if (creditsAdded > 0) {
-        showToast(`Verified: ${messages.join(' & ')} credited!`);
-      } else if (manualCheck) {
-        showToast(`Already claimed today's ${DAILY_LOGIN_BONUS_CREDITS}-credit daily bonus (50 welcome bonus is fixed once).`);
-      }
-
-      syncStudentToSupabase({
-        telegramId: getUniPlusTgId(),
-        tgHandle: state.tgHandle,
-        dept: state.dept,
-        school: state.school,
-        scale: state.scale,
-        credits: state.credits,
-        planName: state.planName
-      });
-    }
-
-    function updateBonusStatusUI(ledger, todayKey) {
-      const el = document.getElementById('bonusStatusText');
-      if (!el) return;
-      const dailyDoneToday = ledger.lastDailyBonusDate === todayKey || (ledger.dailyClaimedDates || []).includes(todayKey);
-      el.textContent = `Welcome (${WELCOME_BONUS_CREDITS} cr): Claimed Once • Daily (${DAILY_LOGIN_BONUS_CREDITS} cr for ${todayKey}): ${dailyDoneToday ? 'Claimed Today ✓' : 'Available'}`;
-    }
-
-    function showToast(msg) {
-      const box = document.getElementById('toastBox');
-      box.textContent = msg;
-      box.classList.add('show');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => box.classList.remove('show'), 3400);
     }
 
     // Theme
-    document.documentElement.setAttribute('data-theme', state.theme);
-    document.getElementById('themeBtn').addEventListener('click', () => {
+    document.documentElement.setAttribute('data-theme', state.theme || 'dark');
+    document.getElementById('themeToggleBtn').addEventListener('click', () => {
       state.theme = state.theme === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', state.theme);
       saveState();
     });
 
-    // Tab Navigation (Desktop Sidebar + Mobile Bottom Nav)
-    const tabTitles = {
-      cgpa: 'CGPA & Target Engine',
-      habits: 'Study Habits & Streaks',
-      materials: 'All Courses & AI Study',
-      peers: 'Peer Link-Up & Communities',
-      upgrade: 'Upgrade & Verify Pass'
-    };
+    // Hero Live CGPA Simulator
+    function computeHeroTarget() {
+      const scale = Math.max(1, Number(document.getElementById('heroScaleSelect').value) || 5);
+      const current = Math.max(0, Number(document.getElementById('heroCurrentCgpa').value) || 0);
+      const units = Math.max(1, Number(document.getElementById('heroCompletedUnits').value) || 1);
+      const target = Math.max(0, Number(document.getElementById('heroTargetCgpa').value) || 0);
+      const nextUnits = 18;
 
-    function switchTab(tabName) {
-      const safeTab = tabTitles[tabName] ? tabName : 'cgpa';
-      state.activeTab = safeTab;
+      const req = ((target * (units + nextUnits)) - (current * units)) / nextUnits;
+      const outEl = document.getElementById('heroReqGpaOut');
+      const noteEl = document.getElementById('heroReqNote');
 
-      document.querySelectorAll('.tab-panel').forEach((panel) => {
-        panel.classList.toggle('active', panel.id === `tab-${safeTab}`);
-      });
-
-      document.querySelectorAll('.nav-btn, .bottom-nav-btn').forEach((btn) => {
-        btn.classList.toggle('active', btn.getAttribute('data-tab') === safeTab);
-      });
-
-      document.getElementById('pageTitle').textContent = tabTitles[safeTab] || 'UniPlus';
-      saveState();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function bindNavigationEvents() {
-      document.querySelectorAll('[data-tab]').forEach((el) => {
-        el.addEventListener('click', (event) => {
-          event.preventDefault();
-          const tab = el.getAttribute('data-tab');
-          if (tab) switchTab(tab);
-        });
-      });
-    }
-
-    // CGPA Engine
-    const gradeScales = {
-      5: { A: 5, B: 4, C: 3, D: 2, E: 1, F: 0 },
-      4: { A: 4, B: 3, C: 2, D: 1, F: 0 },
-      10: { O: 10, 'A+': 9, A: 8, 'B+': 7, B: 6, C: 5, F: 0 }
-    };
-
-    function classifyGpa(gpa, scale) {
-      const pct = gpa / scale;
-      if (pct >= 0.90) return 'First Class / Distinction';
-      if (pct >= 0.70) return 'Second Class Upper';
-      if (pct >= 0.48) return 'Second Class Lower';
-      if (pct >= 0.30) return 'Third Class / Pass';
-      return 'Below Pass Threshold';
-    }
-
-    function computeSemesterStats() {
-      const map = gradeScales[state.scale] || gradeScales[5];
-      let points = 0, units = 0;
-      state.courses.forEach(c => {
-        const u = Math.max(0, Number(c.units) || 0);
-        const gp = map[c.grade] !== undefined ? map[c.grade] : Object.values(map)[0];
-        points += u * gp;
-        units += u;
-      });
-      return { gpa: units > 0 ? points / units : 0, units, points };
-    }
-
-    function renderCgpaEngine() {
-      document.getElementById('scaleSelect').value = String(state.scale);
-      const validGrades = Object.keys(gradeScales[state.scale]);
-      const container = document.getElementById('appCourseRows');
-      container.innerHTML = '';
-
-      state.courses.forEach((course, idx) => {
-        if (!validGrades.includes(course.grade)) course.grade = validGrades[0];
-        const row = document.createElement('div');
-        row.className = 'course-grid-row';
-        const options = validGrades.map(g =>
-          `<option value="${g}" ${course.grade === g ? 'selected' : ''}>${g} (${gradeScales[state.scale][g]})</option>`
-        ).join('');
-        row.innerHTML = `
-          <input type="text" class="input" value="${course.code}" data-cidx="${idx}" data-cfield="code" />
-          <input type="number" min="1" max="15" class="input" value="${course.units}" data-cidx="${idx}" data-cfield="units" />
-          <select class="select" data-cidx="${idx}" data-cfield="grade">${options}</select>
-          <button type="button" class="del-btn" data-del="${idx}">✕</button>
-        `;
-        container.appendChild(row);
-      });
-
-      const sem = computeSemesterStats();
-      document.getElementById('semGpaOut').textContent = sem.gpa.toFixed(2);
-      document.getElementById('semUnitsOut').textContent = `(${sem.units} units)`;
-
-      const priorCgpa = Math.max(0, Number(state.priorCgpa) || 0);
-      const priorUnits = Math.max(0, Number(state.priorUnits) || 0);
-      const targetCgpa = Math.max(0, Number(state.targetCgpa) || 0);
-      const nextUnits = Math.max(1, Number(state.nextUnits) || 1);
-
-      const reqGpa = ((targetCgpa * (priorUnits + nextUnits)) - (priorCgpa * priorUnits)) / nextUnits;
-      document.getElementById('requiredGpaOut').textContent = reqGpa.toFixed(2);
-      document.getElementById('targetAdviceOut').textContent = reqGpa > state.scale
-        ? `Exceeds ${state.scale}.00 scale in 1 semester—spread across more semesters.`
-        : reqGpa <= 0
-          ? `Already above your target CGPA!`
-          : `Aim for at least ${reqGpa.toFixed(2)} GPA across ${nextUnits} units.`;
-
-      const savedBox = document.getElementById('savedSemestersList');
-      savedBox.innerHTML = !state.savedSemesters.length
-        ? 'No saved semesters yet.'
-        : state.savedSemesters.map((s, i) => `
-          <div style="display:flex; justify-content:space-between; padding:7px 0; border-bottom:1px solid var(--border-subtle);">
-            <span>Semester ${i + 1} (${s.units} units)</span>
-            <strong style="color:var(--accent-emerald);">GPA ${Number(s.gpa).toFixed(2)}</strong>
-          </div>
-        `).join('');
-    }
-
-    document.getElementById('scaleSelect').addEventListener('change', e => {
-      state.scale = Number(e.target.value);
-      saveState();
-      renderCgpaEngine();
-    });
-
-    document.getElementById('appCourseRows').addEventListener('input', e => {
-      const idx = e.target.getAttribute('data-cidx');
-      const field = e.target.getAttribute('data-cfield');
-      if (idx !== null && field) {
-        state.courses[Number(idx)][field] = e.target.value;
-        saveState();
-        renderCgpaEngine();
-      }
-    });
-
-    document.getElementById('appCourseRows').addEventListener('click', e => {
-      const del = e.target.getAttribute('data-del');
-      if (del !== null && state.courses.length > 1) {
-        state.courses.splice(Number(del), 1);
-        saveState();
-        renderCgpaEngine();
-      }
-    });
-
-    document.getElementById('addRowBtn').addEventListener('click', () => {
-      state.courses.push({ code: `CRS ${200 + state.courses.length}`, units: 3, grade: Object.keys(gradeScales[state.scale])[0] });
-      saveState();
-      renderCgpaEngine();
-    });
-
-    document.getElementById('resetCoursesBtn').addEventListener('click', () => {
-      state.courses = [{ code: 'CRS 101', units: 3, grade: Object.keys(gradeScales[state.scale])[0] }];
-      saveState();
-      renderCgpaEngine();
-    });
-
-    ['priorCgpaInput', 'priorUnitsInput', 'targetCgpaInput', 'nextUnitsInput'].forEach(id => {
-      document.getElementById(id).addEventListener('input', () => {
-        state.priorCgpa = Number(document.getElementById('priorCgpaInput').value) || 0;
-        state.priorUnits = Number(document.getElementById('priorUnitsInput').value) || 0;
-        state.targetCgpa = Number(document.getElementById('targetCgpaInput').value) || 0;
-        state.nextUnits = Number(document.getElementById('nextUnitsInput').value) || 1;
-        saveState();
-        renderCgpaEngine();
-      });
-    });
-
-    document.getElementById('saveSemesterBtn').addEventListener('click', () => {
-      const sem = computeSemesterStats();
-      if (sem.units <= 0) return showToast('Add at least 1 unit first.');
-      const newTotal = state.priorUnits + sem.units;
-      state.priorCgpa = Number((((state.priorCgpa * state.priorUnits) + sem.points) / newTotal).toFixed(2));
-      state.priorUnits = newTotal;
-      state.savedSemesters.push({ gpa: sem.gpa.toFixed(2), units: sem.units });
-      saveState();
-      renderCgpaEngine();
-      showToast('Semester saved to cumulative CGPA!');
-    });
-
-    // Habits
-    function renderHabits() {
-      const listEl = document.getElementById('habitListContainer');
-      listEl.innerHTML = state.habits.map(h => `
-        <div class="habit-item">
-          <div style="display:flex; align-items:center; gap:10px;">
-            <button type="button" class="habit-check ${h.done ? 'done' : ''}" data-hid="${h.id}">${h.done ? '✓' : ''}</button>
-            <span style="font-size:0.86rem; font-weight:600; ${h.done ? 'text-decoration:line-through; opacity:0.65;' : ''}">${h.title}</span>
-          </div>
-        </div>
-      `).join('');
-      document.getElementById('streakPill').textContent = `${state.streak}-Day Streak`;
-      document.getElementById('totalStudyMinsOut').textContent = `${state.studyMins} mins`;
-    }
-
-    document.getElementById('habitListContainer').addEventListener('click', e => {
-      const btn = e.target.closest('.habit-check');
-      if (!btn) return;
-      const item = state.habits.find(x => x.id === Number(btn.getAttribute('data-hid')));
-      if (item) {
-        item.done = !item.done;
-        if (item.done) state.streak += 1;
-        saveState();
-        renderHabits();
-      }
-    });
-
-    document.getElementById('addHabitForm').addEventListener('submit', e => {
-      e.preventDefault();
-      const inp = document.getElementById('newHabitInput');
-      if (!inp.value.trim()) return;
-      state.habits.push({ id: Date.now(), title: inp.value.trim(), done: false });
-      inp.value = '';
-      saveState();
-      renderHabits();
-    });
-
-    document.getElementById('logSessionBtn').addEventListener('click', () => {
-      const mins = Number(document.getElementById('studyMinutesInput').value) || 45;
-      state.studyMins += mins;
-      document.getElementById('studyCourseInput').value = '';
-      saveState();
-      renderHabits();
-      showToast(`Logged ${mins} mins study session!`);
-    });
-
-    // All Courses / Programs + Search + Custom Add
-    function getAllProgramsList() {
-      const combined = [...state.customDepts, ...masterPrograms];
-      if (state.dept && !combined.some(d => d.toLowerCase() === state.dept.toLowerCase())) {
-        combined.unshift(state.dept);
-      }
-      return combined;
-    }
-
-    function populateProgramDropdowns(filterText = '') {
-      const q = filterText.trim().toLowerCase();
-      const all = getAllProgramsList();
-      const filtered = q ? all.filter(p => p.toLowerCase().includes(q)) : all;
-      const listToUse = filtered.length ? filtered : all;
-
-      const optionsHtml = listToUse.map(p =>
-        `<option value="${p}" ${p === state.dept ? 'selected' : ''}>${p}</option>`
-      ).join('');
-
-      document.getElementById('deptFilterSelect').innerHTML = optionsHtml;
-      document.getElementById('peerDeptSelect').innerHTML = optionsHtml;
-
-      if (filtered.length && !filtered.includes(state.dept)) {
-        state.dept = filtered[0];
-        saveState();
+      outEl.textContent = req.toFixed(2);
+      if (req > scale) {
+        outEl.style.color = 'var(--accent-amber)';
+        noteEl.textContent = `Requires above ${scale}.00 in one 18-unit stretch—open the app to plan across multiple semesters.`;
+      } else if (req <= 0) {
+        outEl.style.color = 'var(--accent-emerald)';
+        noteEl.textContent = `You are already on track above your ${target.toFixed(2)} target!`;
+      } else {
+        outEl.style.color = 'var(--accent-blue)';
+        noteEl.textContent = `Target a ${req.toFixed(2)} GPA over your next ${nextUnits} units to reach ${target.toFixed(2)}.`;
       }
     }
 
-    function addCustomProgram(nameInput) {
-      const raw = (nameInput || prompt('Enter your University Course / Program name:')) || '';
-      const clean = raw.trim();
-      if (!clean) return;
-      if (!getAllProgramsList().some(d => d.toLowerCase() === clean.toLowerCase())) {
-        state.customDepts.unshift(clean);
-      }
-      state.dept = clean;
-      saveState();
-      populateProgramDropdowns();
-      renderMaterials();
-      renderPeersTab();
-      showToast(`Added & selected "${clean}"!`);
-    }
+    ['heroScaleSelect', 'heroCurrentCgpa', 'heroCompletedUnits', 'heroTargetCgpa'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', computeHeroTarget);
+      document.getElementById(id).addEventListener('change', computeHeroTarget);
+    });
 
-    function renderMaterials() {
-      populateProgramDropdowns(document.getElementById('appCourseSearchInput').value);
-      const dept = state.dept;
-      const packs = [
-        { title: `${dept} — Core Lecture & Syllabus Study Guide`, tag: 'Core Notes' },
-        { title: `${dept} — Past Questions & Exam Revision Pack`, tag: 'Exam Pack' },
-        { title: `${dept} — Seminar, Lab & Project Outline Template`, tag: 'Research' }
-      ];
-      document.getElementById('materialsContainer').innerHTML = packs.map(m => `
-        <div style="padding:12px 14px; border-radius:var(--radius-sm); background:var(--bg-surface); border:1px solid var(--border-subtle); display:flex; justify-content:space-between; align-items:center; gap:10px;">
-          <span style="font-size:0.86rem; font-weight:600;">${m.title}</span>
-          <span class="pill-badge">${m.tag}</span>
+    document.getElementById('heroSaveAndOpenBtn').addEventListener('click', () => {
+      state.dept = document.getElementById('heroProgramSelect').value;
+      state.scale = Number(document.getElementById('heroScaleSelect').value) || 5;
+      state.priorCgpa = Number(document.getElementById('heroCurrentCgpa').value) || 0;
+      state.priorUnits = Number(document.getElementById('heroCompletedUnits').value) || 0;
+      state.targetCgpa = Number(document.getElementById('heroTargetCgpa').value) || 0;
+      state.activeTab = 'cgpa';
+      saveState();
+      window.location.href = 'app.html';
+    });
+
+    // Showcase Tabs
+    function renderShowcase(key) {
+      const items = SHOWCASE_DATA[key] || SHOWCASE_DATA.cgpa;
+      document.getElementById('showcaseCardsGrid').innerHTML = items.map((item) => `
+        <div class="card">
+          <div class="feature-icon-box display-font">${item.code}</div>
+          <h3 style="font-size: 1.04rem; font-weight: 700; margin-bottom: 6px;">${item.title}</h3>
+          <p style="font-size: 0.86rem; color: var(--text-secondary);">${item.desc}</p>
         </div>
       `).join('');
     }
 
-    document.getElementById('appCourseSearchInput').addEventListener('input', e => {
-      populateProgramDropdowns(e.target.value);
-      renderMaterials();
-      renderPeersTab();
+    document.querySelectorAll('[data-showcase]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-showcase]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderShowcase(btn.getAttribute('data-showcase'));
+      });
     });
 
-    document.getElementById('appAddCustomDeptBtn').addEventListener('click', () => {
-      addCustomProgram(document.getElementById('appCourseSearchInput').value);
-      document.getElementById('appCourseSearchInput').value = '';
-    });
-
-    document.getElementById('peerAddCustomBtn').addEventListener('click', () => addCustomProgram());
-
-    document.getElementById('deptFilterSelect').addEventListener('change', e => {
-      state.dept = e.target.value;
-      saveState();
-      renderMaterials();
-      renderPeersTab();
-    });
-
-    document.getElementById('peerDeptSelect').addEventListener('change', e => {
-      state.dept = e.target.value;
-      saveState();
-      renderMaterials();
-      renderPeersTab();
-    });
-
-    // AI Study Prompt Builder
-    document.getElementById('buildPromptBtn').addEventListener('click', () => {
-      const mode = document.getElementById('aiModeSelect').value;
-      const topic = document.getElementById('aiTopicInput').value.trim() || `key concepts in ${state.dept}`;
-      const promptText = mode === 'explain'
-        ? `Act as a university tutor in ${state.dept}. Explain "${topic}" clearly step-by-step with real examples and exam tips.`
-        : mode === 'quiz'
-          ? `Generate 5 university-level practice questions (MCQs + short answers) on "${topic}" for a ${state.dept} student with solutions.`
-          : `Summarize "${topic}" for a ${state.dept} student into structured revision notes and key definitions.`;
-      document.getElementById('generatedPromptBox').textContent = promptText;
-    });
-
-    document.getElementById('copyPromptBtn').addEventListener('click', () => {
-      navigator.clipboard?.writeText(document.getElementById('generatedPromptBox').textContent);
-      showToast('AI study prompt copied!');
-    });
-
-    // Peer Link Target (Username embedded in URL only; never shown in visible UI text)
-    function getPeerProfileLink(peer) {
-      const cleanHandle = String(peer.username || '').replace(/^@/, '').trim();
-      return cleanHandle ? `https://t.me/${encodeURIComponent(cleanHandle)}` : UNIPLUS_BOT_URL;
+    // Peer Cards (Username in link only; visible CTA is strictly "Message them")
+    function getPeerLink(peer) {
+      const clean = String(peer.username || '').replace(/^@/, '').trim();
+      return clean ? `https://t.me/${encodeURIComponent(clean)}` : UNIPLUS_BOT_URL;
     }
 
-    function renderCommunitiesUI() {
-      const container = document.getElementById('uniplusCommunitiesContainer');
-      if (!container) return;
-
-      const order = ['whatsapp', 'telegram'];
-      container.innerHTML = order.map((key) => {
-        const comm = UNIPLUS_COMMUNITIES[key];
-        const groupsHtml = comm.groups.map((g) => `
-          <div class="group-item-card">
-            <div style="flex: 1 1 220px;">
-              <strong style="display: block; font-size: 0.9rem;">${g.title}</strong>
-              <p style="font-size: 0.78rem; color: var(--text-secondary); margin-top: 3px;">${g.description}</p>
-            </div>
-            <a href="${g.url}" target="_blank" rel="noopener noreferrer" class="btn-outline" style="font-size: 0.78rem; padding: 7px 12px;">
-              Join Group →
-            </a>
+    function renderLandingPeers() {
+      document.getElementById('landingPeerCards').innerHTML = FEATURED_PEERS.map((peer) => `
+        <div class="peer-card">
+          <div>
+            <strong style="font-size: 0.98rem; display: block;">${peer.name}</strong>
+            <span style="font-size: 0.78rem; color: var(--text-muted); display: block; margin-top: 3px;">
+              ${peer.school} • ${peer.gender}
+            </span>
+            <p style="font-size: 0.84rem; color: var(--text-secondary); margin-top: 8px;">
+              ${peer.note}
+            </p>
           </div>
-        `).join('');
-
-        return `
-          <div class="community-card">
-            <div class="community-card-top">
-              <div>
-                <h4 style="font-size: 0.98rem; font-weight: 700;">${comm.title}</h4>
-                <p style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 4px;">${comm.description}</p>
-              </div>
-              <span class="pill-badge">${comm.badge}</span>
-            </div>
-            <div>
-              <a href="${comm.url}" target="_blank" rel="noopener noreferrer" class="btn-primary" style="width: 100%; font-size: 0.82rem;">
-                Open ${comm.title}
-              </a>
-            </div>
-            <div style="display: flex; flex-direction: column; gap: 8px;">
-              ${groupsHtml}
-            </div>
-          </div>
-        `;
-      }).join('');
+          <a href="${getPeerLink(peer)}" target="_blank" rel="noopener noreferrer" class="btn-outline" style="width: 100%;">
+            Message them
+          </a>
+        </div>
+      `).join('');
     }
 
-    function renderPeersTab() {
-      const dept = state.dept;
-      document.getElementById('peerActiveDeptLabel').textContent = dept;
-
-      document.getElementById('appPeerCards').innerHTML = FEATURED_PEERS.map((peer) => {
-        const profileUrl = getPeerProfileLink(peer);
-        return `
-          <div class="peer-card">
-            <div>
-              <strong style="font-size: 0.96rem; display: block;">${peer.name}</strong>
-              <span style="font-size: 0.78rem; color: var(--text-muted); display: block; margin-top: 3px;">
-                ${peer.school} • ${peer.gender}
-              </span>
-              <p style="font-size: 0.83rem; color: var(--text-secondary); margin-top: 8px;">
-                ${peer.note}
-              </p>
-            </div>
-            <a href="${profileUrl}" target="_blank" rel="noopener noreferrer" class="btn-outline" style="width: 100%;">
-              Message or your recommendation
-            </a>
-          </div>
-        `;
-      }).join('');
-
-      renderCommunitiesUI();
-    }
-
-    // Find Friend on Telegram Bot (Consumes 2 Credits)
-    document.getElementById('findFriendBotBtn').addEventListener('click', () => {
-      const currentCredits = Number(state.credits) || 0;
-      if (currentCredits < FIND_FRIEND_COST_CREDITS) {
-        showToast(`Need ${FIND_FRIEND_COST_CREDITS} credits to Find Friend. Tap Watch Ad (+${AD_REWARD_CREDITS} cr) and click Free Perk in @${UNIPLUS_BOT_USERNAME}.`);
-        return;
-      }
-
-      state.credits = currentCredits - FIND_FRIEND_COST_CREDITS;
-      saveState();
-      showToast(`-${FIND_FRIEND_COST_CREDITS} credits used. Opening @${UNIPLUS_BOT_USERNAME} — tap Free Perk for video ads if needed.`);
-      openTelegramBot("findfriend");
-    });
-
-    // Watch Ad -> Redirects to @UniPlus_CGPA_Bot & reminds user to tap Free Perk
-    document.getElementById('watchAdForCreditsBtn').addEventListener('click', () => {
+    document.getElementById('landingWatchAdBtn').addEventListener('click', () => {
       const identityKey = getUserIdentityKey();
       const todayKey = getTodayDateKey();
       const ledger = loadBonusLedger(identityKey);
       if (!ledger.adClaimsByDate || typeof ledger.adClaimsByDate !== 'object') {
         ledger.adClaimsByDate = {};
       }
-
-      const claimedToday = Number(ledger.adClaimsByDate[todayKey] || 0);
-      if (claimedToday >= MAX_DAILY_AD_CLAIMS) {
-        showToast(`Daily ad reward limit (${MAX_DAILY_AD_CLAIMS}/day) reached. Opening @${UNIPLUS_BOT_USERNAME} — tap Free Perk.`);
-        openTelegramBot("freeperk");
-        return;
-      }
-
-      ledger.adClaimsByDate[todayKey] = claimedToday + 1;
-      saveBonusLedger(identityKey, ledger);
-
-      state.credits = (Number(state.credits) || 0) + AD_REWARD_CREDITS;
-      saveState();
-      showToast(`+${AD_REWARD_CREDITS} credits added. Opening @${UNIPLUS_BOT_USERNAME} — click Free Perk to watch the video ad!`);
-      openTelegramBot("freeperk");
-    });
-
-    // Upgrade & Payment Verification Center
-    window.startCheckout = function (planLabel, gateway) {
-      document.getElementById('verifyPlanSelect').value = planLabel;
-      document.getElementById('verifyGatewaySelect').value = gateway;
-      const sampleRef = gateway === 'Flutterwave'
-        ? `FLW-UNI-${Math.floor(100000 + Math.random() * 900000)}`
-        : `TG-STAR-${Math.floor(100000 + Math.random() * 900000)}`;
-      document.getElementById('verifyRefInput').value = sampleRef;
-      showToast(`${gateway} checkout initiated! Verify reference ${sampleRef} in Step 2.`);
-    };
-
-    document.getElementById('verifyPaymentBtn').addEventListener('click', () => {
-      const plan = document.getElementById('verifyPlanSelect').value;
-      const gateway = document.getElementById('verifyGatewaySelect').value;
-      const ref = document.getElementById('verifyRefInput').value.trim();
-
-      if (ref.length < 5) {
-        showToast('Please enter a valid payment reference or receipt code.');
-        return;
-      }
-
-      const days = plan.includes('120') ? 120 : 30;
-      const expiryDate = new Date(Date.now() + days * 86400000).toLocaleDateString();
-
-      state.planName = plan.includes('120') ? 'Semester Pro' : 'Scholar Monthly';
-      state.planExpiry = `Active until ${expiryDate} (${gateway})`;
-      state.lastTxRef = ref;
-      state.credits += plan.includes('120') ? 200 : 60;
-      saveState();
-
-      document.getElementById('verificationStatusBox').innerHTML = `
-        <div style="padding:10px 12px; border-radius:9px; background:rgba(16,185,129,0.14); color:var(--accent-emerald); font-weight:600;">
-          ✓ Verified Reference <strong>${ref}</strong> via ${gateway}. ${state.planName} is now active until ${expiryDate}!
-        </div>
-      `;
-      showToast(`${state.planName} verified and activated!`);
-    });
-
-    document.getElementById('claimFreeCreditsBtn').addEventListener('click', () => {
-      processVerifiedBonuses(true);
-    });
-
-    document.getElementById('saveProfileBtn').addEventListener('click', () => {
-      const newDept = document.getElementById('profileDeptInput').value.trim();
-      if (newDept) addCustomProgram(newDept);
-      state.school = document.getElementById('profileSchoolInput').value.trim() || 'University';
-      state.tgHandle = document.getElementById('profileTgInput').value.trim();
-      saveState();
-      syncStudentToSupabase({
-        telegramId: getUniPlusTgId(),
-        tgHandle: state.tgHandle,
-        dept: state.dept,
-        school: state.school,
-        scale: state.scale,
-        credits: state.credits,
-        planName: state.planName
-      });
-      showToast('Profile settings saved.');
-    });
-
-    function renderTopKPIs() {
-      document.getElementById('creditBadge').textContent = `${state.credits} Credits`;
-      document.getElementById('kpiCgpa').textContent = Number(state.priorCgpa).toFixed(2);
-      document.getElementById('kpiScaleInfo').textContent = `${state.scale}.00 Scale • ${classifyGpa(state.priorCgpa, state.scale)}`;
-      document.getElementById('kpiStreak').textContent = `${state.streak} Days`;
-      const done = state.habits.filter(h => h.done).length;
-      document.getElementById('kpiHabitsDone').textContent = `${done} of ${state.habits.length} completed`;
-      document.getElementById('kpiDept').textContent = state.dept;
-      document.getElementById('kpiCampus').textContent = state.school;
-      document.getElementById('kpiPlan').textContent = state.planName;
-      document.getElementById('kpiPlanExpiry').textContent = state.planExpiry || 'Tap to upgrade or verify receipt';
-      document.getElementById('sidebarProfileSummary').textContent = `${state.dept} • ${state.scale}.00 Scale`;
-
-      document.getElementById('priorCgpaInput').value = state.priorCgpa;
-      document.getElementById('priorUnitsInput').value = state.priorUnits;
-      document.getElementById('targetCgpaInput').value = state.targetCgpa;
-      document.getElementById('nextUnitsInput').value = state.nextUnits;
-      document.getElementById('profileDeptInput').value = state.dept;
-      document.getElementById('profileSchoolInput').value = state.school;
-      document.getElementById('profileTgInput').value = state.tgHandle;
-    }
-
-    const SUPABASE_URL = 'https://bkgmaxeszvgtqpfqwqki.supabase.co';
-    const SUPABASE_ANON_KEY = 'sb_publishable_EA8LXpY61iidlkTqTYL6Uw_jU5LBsSN';
-
-    const sbClient = (window.supabase && SUPABASE_URL.startsWith('https://'))
-      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
-      : null;
-
-    async function syncStudentToSupabase(profileData) {
-      if (!sbClient) return;
-      try {
-        const payload = {
-          telegram_id: profileData.telegramId ? Number(profileData.telegramId) : null,
-          telegram_handle: profileData.tgHandle || null,
-          department: profileData.dept,
-          university: profileData.school,
-          scale: Number(profileData.scale) || 5.0,
-          credits: Number(profileData.credits) || 0,
-          plan_name: profileData.planName || 'Starter Pass'
-        };
-
-        const { error } = await sbClient
-          .from('students')
-          .upsert(payload, { onConflict: 'telegram_id' });
-
-        if (error) console.warn('Supabase sync note:', error.message);
-      } catch (err) {
-        console.warn('Supabase offline fallback:', err);
-      }
-    }
-
-    function handleUrlRouting() {
-      const params = new URLSearchParams(window.location.search);
-      const deptParam = params.get('dept');
-      const planParam = params.get('plan');
-
-      if (deptParam && deptParam.trim()) {
-        const cleanDept = deptParam.trim();
-        if (!getAllProgramsList().some(d => d.toLowerCase() === cleanDept.toLowerCase())) {
-          state.customDepts.unshift(cleanDept);
-        }
-        state.dept = cleanDept;
+      const claimed = Number(ledger.adClaimsByDate[todayKey] || 0);
+      if (claimed < MAX_DAILY_AD_CLAIMS) {
+        ledger.adClaimsByDate[todayKey] = claimed + 1;
+        saveBonusLedger(identityKey, ledger);
+        state.credits = (Number(state.credits) || 0) + AD_REWARD_CREDITS;
         saveState();
-      }
-
-      if (window.location.hash === '#upgrade' || planParam) {
-        switchTab('upgrade');
-        const banner = document.getElementById('selectedPlanBanner');
-        const chosenPlan = planParam === 'semester'
-          ? 'Semester Pro Pass (120 Days)'
-          : 'Scholar Monthly Pass (30 Days)';
-        document.getElementById('verifyPlanSelect').value = chosenPlan;
-        banner.style.display = 'block';
-        banner.innerHTML = `<strong>Upgrade &amp; Verification Ready:</strong> You selected <strong>${chosenPlan}</strong>. Complete payment with Flutterwave or Telegram Stars below, then verify your reference to unlock full access.`;
+        showToast(`+${AD_REWARD_CREDITS} credits added! Opening @UniPlus_CGPA_Bot — tap Free Perk to watch video ads.`);
       } else {
-        switchTab(state.activeTab || 'cgpa');
+        showToast(`Daily ad limit reached. Opening @UniPlus_CGPA_Bot — tap Free Perk for perks.`);
       }
-    }
+      window.open(`${UNIPLUS_BOT_URL}?start=freeperk`, '_blank', 'noopener,noreferrer');
+    });
 
-    bindNavigationEvents();
-    syncOutgoingBotLinks();
-    renderTopKPIs();
-    renderCgpaEngine();
-    renderHabits();
-    renderMaterials();
-    renderPeersTab();
-    processVerifiedBonuses(false);
-    handleUrlRouting();
+    // Hydrate hero fields from shared state
+    if (state.scale) document.getElementById('heroScaleSelect').value = String(state.scale);
+    if (state.priorCgpa !== undefined) document.getElementById('heroCurrentCgpa').value = state.priorCgpa;
+    if (state.priorUnits !== undefined) document.getElementById('heroCompletedUnits').value = state.priorUnits;
+    if (state.targetCgpa !== undefined) document.getElementById('heroTargetCgpa').value = state.targetCgpa;
+
+    ensureInitialBonuses();
+    computeHeroTarget();
+    renderShowcase('cgpa');
+    renderLandingPeers();
   </script>
 </body>
 </html>
