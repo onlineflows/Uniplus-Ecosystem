@@ -929,6 +929,54 @@
   </nav>
 
   <script>
+    const UNIPLUS_BOT_USERNAME = "UniPlus_CGPA_Bot";
+const UNIPLUS_BOT_URL = `https://t.me/${UNIPLUS_BOT_USERNAME}`;
+const UNIPLUS_APP_BASE = "https://uniplus-ecosystem.vercel.app/app.html";
+
+function getUniPlusTgId() {
+  const tgUser = window.Telegram && window.Telegram.WebApp
+    ? window.Telegram.WebApp.initDataUnsafe && window.Telegram.WebApp.initDataUnsafe.user
+    : null;
+  if (tgUser && tgUser.id) return String(tgUser.id);
+
+  const params = new URLSearchParams(window.location.search);
+  return params.get("tg_id") || "";
+}
+
+function getBotDeepLink(startParam = "") {
+  const tgId = getUniPlusTgId();
+  const payload = startParam ? `${startParam}_${tgId || "guest"}` : "";
+  return payload
+    ? `${UNIPLUS_BOT_URL}?start=${encodeURIComponent(payload)}`
+    : UNIPLUS_BOT_URL;
+}
+
+function triggerBotAction(action, extraData = {}) {
+  const tgId = getUniPlusTgId();
+  const payload = JSON.stringify({
+    source: "uniplus_mini_app",
+    bot: `@${UNIPLUS_BOT_USERNAME}`,
+    tg_id: tgId,
+    action,
+    ...extraData
+  });
+
+  if (window.Telegram && window.Telegram.WebApp && typeof window.Telegram.WebApp.sendData === "function") {
+    window.Telegram.WebApp.ready();
+    window.Telegram.WebApp.sendData(payload);
+  } else {
+    window.open(getBotDeepLink(action), "_blank", "noopener,noreferrer");
+  }
+}
+
+// Replace any stale bot links on the page with @UniPlus_CGPA_Bot
+document.querySelectorAll('a[href*="t.me/"]').forEach((link) => {
+  const currentHref = link.getAttribute("href") || "";
+  if (!currentHref.includes("UniPlus_CGPA_Bot")) {
+    link.setAttribute("href", getBotDeepLink());
+  }
+});
+
     const STORAGE_KEY = 'uniplus_app_state_v2';
 
     const masterPrograms = [
