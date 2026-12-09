@@ -1210,6 +1210,95 @@
       }
     };
 
+    let currentFindIndex = 0;
+let activeFoundMember = null;
+
+function renderSingleFindCard() {
+  const box = document.getElementById('interactiveFindDirectory');
+  if (!box) return;
+  box.style.display = 'block';
+
+  if (!activeFoundMember) {
+    box.innerHTML = `
+      <div class="find-member-row">
+        <div>
+          <strong style="font-size:0.95rem;">Ready to Find a Friend</strong>
+          <p style="font-size:0.82rem; color:var(--text-secondary); margin-top:4px;">
+            Tap <strong>Find Friend (-2 Credits)</strong> below to view one registered member at a time. Each click deducts <strong>2 Credits</strong>.
+          </p>
+        </div>
+        <div style="margin-top:10px;">
+          <button type="button" class="btn-primary" id="stepNextFriendBtn">
+            🔍 Find Friend (-2 Credits)
+          </button>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  const linkUrl = getPeerProfileLink(activeFoundMember);
+  box.innerHTML = `
+    <div class="find-member-row">
+      <div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <strong style="font-size:0.98rem;">${activeFoundMember.name}</strong>
+          <span class="pill-badge">${activeFoundMember.gender || 'Member'}</span>
+        </div>
+        <div style="font-size:0.8rem; color:var(--text-muted); margin-top:3px;">
+          ${activeFoundMember.school || 'University'} • ${activeFoundMember.dept || state.dept}
+        </div>
+        <p style="font-size:0.84rem; color:var(--text-secondary); margin-top:8px;">
+          ${activeFoundMember.note || 'Registered UniPlus member available for study & peer link-up.'}
+        </p>
+      </div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:12px;">
+        <button type="button" class="btn-primary" id="stepNextFriendBtn">
+          🔍 Find Friend (-2 Credits)
+        </button>
+        <a href="${linkUrl}" target="_blank" rel="noopener noreferrer" class="btn-emerald">
+          Connect →
+        </a>
+      </div>
+    </div>
+  `;
+}
+
+async function handleFindNextFriend() {
+  const currentCredits = Number(state.credits) || 0;
+  if (currentCredits < FIND_FRIEND_COST_CREDITS) {
+    showToast(`Need ${FIND_FRIEND_COST_CREDITS} credits per Find Friend. Claim your bonus or tap Watch Ad (+${AD_REWARD_CREDITS} cr).`);
+    renderSingleFindCard();
+    return;
+  }
+
+  await loadRegisteredMembersFromSupabase();
+  if (!registeredMembersPool.length) {
+    registeredMembersPool = [...FEATURED_PEERS];
+  }
+
+  const member = registeredMembersPool[currentFindIndex % registeredMembersPool.length];
+  currentFindIndex = (currentFindIndex + 1) % registeredMembersPool.length;
+  activeFoundMember = member;
+
+  state.credits = Math.max(0, currentCredits - FIND_FRIEND_COST_CREDITS);
+  saveState();
+  renderSingleFindCard();
+  showToast(`Matched ${member.name}! -${FIND_FRIEND_COST_CREDITS} Credits • Balance: ${state.credits} Credits.`);
+}
+
+document.getElementById('findFriendBotBtn').addEventListener('click', async () => {
+  findDirectoryVisible = true;
+  await handleFindNextFriend();
+});
+
+document.getElementById('interactiveFindDirectory').addEventListener('click', async (e) => {
+  const btn = e.target.closest('#stepNextFriendBtn');
+  if (!btn) return;
+  await handleFindNextFriend();
+});
+
     function getUniPlusTgId() {
       const tgUser = window.Telegram && window.Telegram.WebApp
         ? window.Telegram.WebApp.initDataUnsafe && window.Telegram.WebApp.initDataUnsafe.user
