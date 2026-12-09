@@ -1265,6 +1265,34 @@ function renderSingleFindCard() {
   `;
 }
 
+    const REGISTERED_MEMBERS_KEY = 'uniplus_registered_members_v1';
+
+function getLocalRegisteredMembers() {
+  try {
+    const raw = localStorage.getItem(REGISTERED_MEMBERS_KEY);
+    const list = raw ? JSON.parse(raw) : [];
+    return Array.isArray(list) ? list : [];
+  } catch {
+    return [];
+  }
+}
+
+function addCurrentUserToRegisteredPool() {
+  const list = getLocalRegisteredMembers();
+  const entry = {
+    id: `local_${getUserIdentityKey()}`,
+    name: state.tgHandle || 'New UniPlus Student',
+    gender: 'Member',
+    school: state.school || 'University',
+    dept: state.dept || 'General Studies',
+    username: state.tgHandle || '',
+    note: 'Newly registered UniPlus member open for study & peer link-up.'
+  };
+  const filtered = list.filter((item) => item.id !== entry.id);
+  filtered.unshift(entry);
+  localStorage.setItem(REGISTERED_MEMBERS_KEY, JSON.stringify(filtered));
+}
+
 async function handleFindNextFriend() {
   const currentCredits = Number(state.credits) || 0;
   if (currentCredits < FIND_FRIEND_COST_CREDITS) {
