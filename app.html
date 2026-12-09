@@ -1210,6 +1210,168 @@
       }
     };
 
+    const SUPABASE_URL = 'https://bkgmaxeszvgtqpfqwqki.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_EA8LXpY61iidlkTqTYL6Uw_jU5LBsSN';
+
+const WELCOME_BONUS_CREDITS = 50;
+const DAILY_BONUS_CREDITS = 10;
+const DAY_MS = 24 * 60 * 60 * 1000;
+const FIND_FRIEND_COST = 2;
+const AD_REWARD_CREDITS = 2;
+
+function resolveTelegramUserId() {
+  const params = new URLSearchParams(window.location.search);
+  const queryId = params.get('tg_id') || params.get('user_id');
+  if (queryId && /^\d+$/.test(queryId.trim())) {
+    return queryId.trim();
+  }
+  const tgUser = window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe
+    ? window.Telegram.WebApp.initDataUnsafe.user
+    : null;
+  if (tgUser && tgUser.id) {
+    return String(tgUser.id);
+  }
+  return state.tgId ? String(state.tgId) : '';
+}
+
+function setCreditBalance(nextCredits, reason = '') {
+  const safeCredits = Math.max(0, Math.floor(Number(nextCredits) || 0));
+  state.credits = safeCredits;
+  state.tgId = resolveTelegramUserId() || state.tgId || '';
+
+  // Update every credit element on the page immediately
+  document.querySelectorAll('[data-credits-display], #creditsBalance, #creditBalance, #headerCredits, #walletCredits').forEach((el) => {
+    el.textContent = String(safeCredits);
+  });
+
+  if (typeof saveState === 'function') {
+    saveState();
+  }
+  if (typeof renderAll === 'function') {
+    renderAll();
+  } else if (typeof updateUI === 'function') {
+    updateUI();
+  }
+
+  syncCreditsToSupabase(safeCredits);
+  if (reason && typeof showToast === 'function') {
+    showToast(reason);
+  }
+}
+
+async function syncCreditsToSupabase(creditsValue) {
+  const tgId = resolveTelegramUserId();
+  if (!tgId) return;
+
+  try {
+    await fetch(`${SUPABASE_URL}/rest/v1/students?on_conflict=telegram_id`, {
+      method: 'POST',
+      headers: {
+        'apikey': SUPABASE_ANON_KEY,
+        'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+        'Content-Type': 'application/json',
+        'Prefer': 'resolution=merge-duplicates,return=minimal'
+      },
+      body: JSON.stringify({
+        telegram_id: Number(tgId),
+        full_name: state.name || state.tgHandle || `Student ${tgId}`,
+        telegram_handle: state.tgHandle || null,
+        credits: creditsValue,
+        welcome_bonus_claimed: Boolean(state.welcomeBonusClaimed),
+        last_daily_claimed_at: Number(state.lastDailyClaimedAt || 0)
+      })
+    });
+  } catch (err) {
+    console.warn('Supabase credit sync skipped/failed:', err);
+  }
+}
+
+async function pullCreditsFromSupabase() {
+  const tgId = resolveTelegramUserId();
+  if (!tgId) return;
+
+  try {
+    const res = await fetch(
+      `${SUPABASE_URL}/rest/v1/students?telegram_id=eq.${encodeURIComponent(tgId)}&select=credits,welcome_bonus_claimed,last_daily_claimed_at`,
+      {
+        headers: {
+          'apikey': SUPABASE_ANON_KEY,
+          'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
+        }
+      }
+    );
+    if (!res.ok) return;
+    const rows = await res.json();
+    if (Array.isArray(rows) && rows.length > 0) {
+      const row = rows[0];
+      if (typeof row.welcome_bonus_claimed === 'boolean') {
+        state.welcomeBonusClaimed = row.welcome_bonus_claimed;
+      }
+      if (row.last_daily_claimed_at) {
+        state.lastDailyClaimedAt = Number(row.last_daily_claimed_at) || 0;
+      }
+      if (row.credits !== undefined && row.credits !== null) {
+        state.credits = Math.max(0, Math.floor(Number(row.credits) || 0));
+        if (typeof saveState === 'function') saveState();
+        document.querySelectorAll('[data-credits-display], #creditsBalance, #creditBalance, #headerCredits, #walletCredits').forEach((el) => {
+          el.textContent = String(state.credits);
+        });
+      }
+    }
+  } catch (err) {
+    console.warn('Supabase pull failed:', err);
+  }
+}
+
+function claimWelcomeBonus() {
+  if (state.welcomeBonusClaimed) {
+    setCreditBalance(state.credits, 'Welcome bonus (+50) was already claimed once.');
+    return;
+  }
+  state.welcomeBonusClaimed = true;
+  setCreditBalance(
+    (Number(state.credits) || 0) + WELCOME_BONUS_CREDITS,
+    `+${WELCOME_BONUS_CREDITS} Welcome Bonus claimed! Balance: ${(Number(state.credits) || 0) + WELCOME_BONUS_CREDITS} Credits.`
+  );
+}
+
+function claimDailyBonus() {
+  const now = Date.now();
+  const lastClaim = Number(state.lastDailyClaimedAt || 0);
+  if (lastClaim > 0 && (now - lastClaim) < DAY_MS) {
+    const remMs = DAY_MS - (now - lastClaim);
+    const hrs = Math.floor(remMs / 3600000);
+    const mins = Math.floor((remMs % 3600000) / 60000);
+    setCreditBalance(state.credits, `Daily bonus already claimed. Next +10 in ${hrs}h ${mins}m.`);
+    return;
+  }
+  state.lastDailyClaimedAt = now;
+  setCreditBalance(
+    (Number(state.credits) || 0) + DAILY_BONUS_CREDITS,
+    `+${DAILY_BONUS_CREDITS} Daily Bonus claimed! Refreshes in 24 hours.`
+  );
+}
+
+function rewardAdCredits() {
+  setCreditBalance(
+    (Number(state.credits) || 0) + AD_REWARD_CREDITS,
+    `+${AD_REWARD_CREDITS} Credits added!`
+  );
+}
+
+function spendCredits(amount, actionLabel = 'Action') {
+  const cost = Math.max(0, Math.floor(Number(amount) || 0));
+  const current = Math.max(0, Math.floor(Number(state.credits) || 0));
+  if (current < cost) {
+    if (typeof showToast === 'function') {
+      showToast(`Not enough credits for ${actionLabel} (needs ${cost}, you have ${current}).`);
+    }
+    return false;
+  }
+  setCreditBalance(current - cost, `${actionLabel}: -${cost} Credits (${current - cost} left).`);
+  return true;
+}
+
     let currentFindIndex = 0;
 let activeFoundMember = null;
 
