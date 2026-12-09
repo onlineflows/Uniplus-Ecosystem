@@ -562,6 +562,15 @@
       flex-wrap: wrap;
     }
 
+    .exhausted-banner {
+      display: none;
+      margin-bottom: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+    }
+
     .toast {
       position: fixed;
       top: 72px;
@@ -658,8 +667,8 @@
     </div>
 
     <div class="topbar-right">
-      <button type="button" class="status-chip" id="topbarCreditBtn" title="Claim welcome or daily credits">
-        <span id="creditBadge">0 Credits</span>
+      <button type="button" class="status-chip" id="topbarCreditBtn" title="Mini App Points (separate from Telegram Bot)">
+        <span id="creditBadge" data-app-credits>0 Credits</span>
       </button>
       <button type="button" class="icon-action" id="themeBtn" aria-label="Toggle theme">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
@@ -670,6 +679,21 @@
   <div class="toast" id="toastBox" role="status" aria-live="polite"></div>
 
   <main class="app-container">
+    <!-- EXHAUSTED MINI APP CREDITS RECOVERY BANNER (Dedicated Mini App Video Link) -->
+    <div class="exhausted-banner" id="exhaustedCreditsBox">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+        <div>
+          <strong style="color:var(--accent-amber); font-size:0.92rem;">Mini App Points Exhausted (0 Points Left)</strong>
+          <p style="font-size:0.8rem; color:var(--text-secondary); margin-top:3px;">
+            Watch a sponsor video on the Mini App video portal (separate from Telegram bot perks) to earn <strong>+5 Mini App Points</strong>.
+          </p>
+        </div>
+        <button type="button" class="btn-emerald" id="exhaustedWatchVideoBtn">
+          ▶ Watch App Video (+5 Points)
+        </button>
+      </div>
+    </div>
+
     <!-- KPI METRICS -->
     <section class="kpi-grid">
       <div class="kpi-card">
@@ -720,7 +744,7 @@
             </div>
             <div style="display: flex; gap: 8px; flex-wrap: wrap;">
               <button type="button" class="btn-outline" id="resetCoursesBtn">Clear</button>
-              <button type="button" class="btn-primary" id="saveSemesterBtn">Save to CGPA</button>
+              <button type="button" class="btn-primary" id="saveSemesterBtn">Save to CGPA (-1 Pt)</button>
             </div>
           </div>
         </div>
@@ -758,7 +782,10 @@
           </div>
 
           <div class="card">
-            <h3 class="card-title" style="margin-bottom: 8px;">Saved Semesters</h3>
+            <div class="card-header" style="margin-bottom: 8px;">
+              <h3 class="card-title">Saved Semesters</h3>
+              <span style="font-size:0.74rem; color:var(--text-muted);">Delete costs 1 pt</span>
+            </div>
             <div id="savedSemestersList" style="font-size: 0.84rem; color: var(--text-secondary);">
               No saved semesters yet.
             </div>
@@ -777,8 +804,8 @@
           </div>
           <div id="habitListContainer"></div>
           <form id="addHabitForm" style="display: flex; gap: 8px; margin-top: 12px;">
-            <input type="text" class="input" id="newHabitInput" placeholder="Add a study habit..." required />
-            <button type="submit" class="btn-primary">Add</button>
+            <input type="text" class="input" id="newHabitInput" placeholder="Add a study habit (-1 pt)..." required />
+            <button type="submit" class="btn-primary">Add (-1 Pt)</button>
           </form>
         </div>
 
@@ -798,7 +825,7 @@
             </select>
           </div>
           <button type="button" class="btn-emerald" style="width: 100%;" id="logSessionBtn">
-            Complete &amp; Log Study Session
+            Complete &amp; Log Study Session (-2 Pts)
           </button>
           <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border-subtle); font-size: 0.84rem; color: var(--text-secondary);">
             Total Logged Study Time: <strong style="color: var(--text-primary);" id="totalStudyMinsOut">180 mins</strong>
@@ -813,10 +840,12 @@
         <div class="card">
           <div class="card-header">
             <h2 class="card-title">Search All Courses &amp; Materials</h2>
+            <span class="pill-badge">Search: -1 Pt • VIP Docs: -3 Pts</span>
           </div>
 
           <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;">
-            <input type="search" id="appCourseSearchInput" class="input" style="flex: 1 1 200px;" placeholder="Search 40+ courses or type your own..." />
+            <input type="search" id="appCourseSearchInput" class="input" style="flex: 1 1 180px;" placeholder="Search 40+ courses or free PDF/Word notes..." />
+            <button type="button" id="searchMaterialsBtn" class="btn-outline">Search (-1 Pt)</button>
             <button type="button" id="appAddCustomDeptBtn" class="btn-primary">+ Add Custom</button>
           </div>
 
@@ -843,7 +872,7 @@
             <textarea class="textarea" rows="3" id="aiTopicInput" placeholder="Enter any topic in your course..."></textarea>
           </div>
           <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-            <button type="button" class="btn-primary" id="buildPromptBtn">Generate Prompt</button>
+            <button type="button" class="btn-primary" id="buildPromptBtn">Generate Prompt (-2 Pts)</button>
             <button type="button" class="btn-outline" id="copyPromptBtn">Copy Prompt</button>
           </div>
           <div id="generatedPromptBox" style="margin-top: 12px; padding: 12px; border-radius: var(--radius-sm); background: var(--bg-surface); border: 1px solid var(--border-subtle); font-size: 0.84rem; color: var(--text-secondary); white-space: pre-wrap;">
@@ -860,7 +889,7 @@
           <div>
             <h2 class="card-title">Cross-Campus Course-Mate Directory</h2>
             <p style="font-size: 0.84rem; color: var(--text-secondary);">
-              Showing peers for <strong id="peerActiveDeptLabel">Microbiology</strong> — tap a button to message directly.
+              Showing peers for <strong id="peerActiveDeptLabel">Microbiology</strong> — Message (-2 pts) or Add (-2 pts).
             </p>
           </div>
           <div style="display: flex; gap: 8px; flex-wrap: wrap;">
@@ -871,33 +900,35 @@
 
         <div class="workspace-grid workspace-grid-3" id="appPeerCards"></div>
 
-        <!-- Find Friend on Telegram Bot + Ad Credit Top-Up -->
+        <!-- Find Friend on Telegram Bot + Dedicated Mini App Video Ad Top-Up -->
         <div class="find-friend-box">
           <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap;">
             <div>
-              <h3 class="card-title">Find Friend on @UniPlus_CGPA_Bot</h3>
+              <h3 class="card-title">Find Friend &amp; Mini App Video Points</h3>
               <p style="font-size: 0.84rem; color: var(--text-secondary); margin-top: 4px;">
-                Opens <strong>Find Friend</strong> on Telegram bot to browse all registered members. Each find consumes <strong>2 Credits</strong>.
+                Mini App points are separate from Telegram bot credits. Each Find Friend consumes <strong>2 Points</strong>.
               </p>
               <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 4px;">
-                Ad reward rate: <strong>+2 Credits</strong> per ad watch (max 10/day).
+                Mini App Video Portal reward: <strong>+5 Points</strong> when exhausted (or <strong>+2 Points</strong> per ad watch, max 10/day).
               </p>
             </div>
-            <span class="pill-badge">Cost: 2 Credits / Find</span>
+            <span class="pill-badge">Cost: 2 Points / Find</span>
           </div>
 
           <div class="perk-tip-note">
-            <strong>Tip for watching ads:</strong> When you open <strong>@UniPlus_CGPA_Bot</strong> on Telegram, tap <strong>🎁 Free Perk</strong> in the bot menu to see and watch the available video ad.
+            <strong>Dedicated Mini App Video Portal:</strong> When your Mini App points run out, tap <strong>Watch App Video</strong> below to open the Mini App video ad link and earn points back on the app.
           </div>
 
           <div style="display: flex; gap: 10px; flex-wrap: wrap;">
             <button type="button" class="btn-primary" id="findFriendBotBtn">
-              Find Friend on Telegram Bot (-2 Credits)
+              Find Friend (-2 Points)
             </button>
             <button type="button" class="btn-emerald" id="watchAdForCreditsBtn">
-              Watch Ad (+2 Credits)
+              ▶ Watch App Video (+2 Points)
             </button>
           </div>
+
+          <div id="interactiveFindDirectory" style="display:none; margin-top: 8px;"></div>
         </div>
 
         <!-- WhatsApp & Telegram Communities + Groups UI -->
@@ -906,11 +937,11 @@
             <div>
               <h3 class="card-title">UniPlus Communities &amp; Groups</h3>
               <p style="font-size: 0.84rem; color: var(--text-secondary);">
-                Join the WhatsApp community groups or explore Telegram community groups and bot features.
+                Joining groups or bot links on the Mini App costs <strong>1 Point</strong> per link.
               </p>
             </div>
-            <a href="https://t.me/UniPlus_CGPA_Bot" target="_blank" rel="noopener noreferrer" class="btn-outline">
-              Open @UniPlus_CGPA_Bot
+            <a href="https://t.me/UniPlus_CGPA_Bot" target="_blank" rel="noopener noreferrer" class="btn-outline" data-paid-link="true">
+              Open @UniPlus_CGPA_Bot (-1 Pt)
             </a>
           </div>
 
@@ -935,15 +966,15 @@
             <!-- First-Time Welcome Bonus -->
             <div class="bonus-box">
               <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
-                <strong style="font-size: 0.92rem;">Welcome Bonus (+50 Credits — First Visit Only)</strong>
+                <strong style="font-size: 0.92rem;">Welcome Bonus (+50 Points — First Visit Only)</strong>
                 <span class="pill-badge" id="welcomeBadgeStatus">Available</span>
               </div>
               <p style="font-size: 0.8rem; color: var(--text-secondary);" id="welcomeStatusText">
-                One-time starter reward of 50 credits for new visitors.
+                One-time starter reward of 50 points for new visitors.
               </p>
               <div>
                 <button type="button" class="btn-emerald" id="claimWelcomeBonusBtn">
-                  Claim Welcome Bonus (+50 Credits)
+                  Claim Welcome Bonus (+50 Points)
                 </button>
               </div>
             </div>
@@ -951,7 +982,7 @@
             <!-- 24-Hour Daily Bonus -->
             <div class="bonus-box">
               <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
-                <strong style="font-size: 0.92rem;">Daily Bonus (+10 Credits — Every 24 Hours)</strong>
+                <strong style="font-size: 0.92rem;">Daily Bonus (+10 Points — Every 24 Hours)</strong>
                 <span class="pill-badge" id="dailyBadgeStatus">Ready</span>
               </div>
               <p style="font-size: 0.8rem; color: var(--text-secondary);" id="dailyCooldownText">
@@ -959,7 +990,7 @@
               </p>
               <div>
                 <button type="button" class="btn-primary" id="claimDailyBonusBtn">
-                  Claim Daily Bonus (+10 Credits)
+                  Claim Daily Bonus (+10 Points)
                 </button>
               </div>
             </div>
@@ -967,11 +998,11 @@
             <!-- Scholar Monthly Pass -->
             <div style="padding: 14px; border-radius: var(--radius-md); background: var(--bg-surface); border: 1px solid var(--border-active);">
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-                <strong>Scholar Monthly Pass (30 Days)</strong>
+                <strong>Scholar Monthly Pass (30 Days • VIP Materials)</strong>
                 <span class="pill-badge">Popular</span>
               </div>
               <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 10px;">
-                Unlimited CGPA simulations, full course notes, AI quiz generator &amp; peer matching.
+                Unlocks VIP PDF &amp; Word course materials, unlimited CGPA simulations &amp; peer matching.
               </p>
               <div style="display: flex; gap: 8px; flex-wrap: wrap;">
                 <button type="button" class="btn-primary" onclick="startCheckout('Scholar Monthly Pass (30 Days)', 'Flutterwave')">
@@ -986,11 +1017,11 @@
             <!-- Semester Pro Pass -->
             <div style="padding: 14px; border-radius: var(--radius-md); background: var(--bg-surface); border: 1px solid var(--border-subtle);">
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-                <strong>Semester Pro Pass (120 Days)</strong>
+                <strong>Semester Pro Pass (120 Days • VIP Materials)</strong>
                 <span class="pill-badge">Full Semester</span>
               </div>
               <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 10px;">
-                120 days of uninterrupted access + multi-semester cumulative transcript history.
+                120 days of VIP study materials access + multi-semester cumulative transcript history.
               </p>
               <div style="display: flex; gap: 8px; flex-wrap: wrap;">
                 <button type="button" class="btn-primary" onclick="startCheckout('Semester Pro Pass (120 Days)', 'Flutterwave')">
@@ -1007,9 +1038,9 @@
         <!-- Step 2: Payment Verification & Profile Sync -->
         <div style="display: flex; flex-direction: column; gap: 16px;">
           <div class="card">
-            <h2 class="card-title" style="margin-bottom: 8px;">2. Verify Payment &amp; Activate Pass</h2>
+            <h2 class="card-title" style="margin-bottom: 8px;">2. Verify Payment &amp; Activate VIP Pass</h2>
             <p style="font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 12px;">
-              Paste your Flutterwave Transaction Reference (e.g., <code>FLW-UNI-84920</code>) or Telegram Stars Receipt ID to verify and unlock your pass.
+              Paste your Flutterwave Transaction Reference (e.g., <code>FLW-UNI-84920</code>) or Telegram Stars Receipt ID to verify and unlock VIP access.
             </p>
 
             <div class="field-group">
@@ -1034,7 +1065,7 @@
             </div>
 
             <button type="button" class="btn-emerald" style="width: 100%;" id="verifyPaymentBtn">
-              Verify Reference &amp; Unlock Pass
+              Verify Reference &amp; Unlock VIP Pass
             </button>
 
             <div id="verificationStatusBox" style="margin-top: 12px; font-size: 0.82rem; color: var(--text-secondary);"></div>
@@ -1056,7 +1087,7 @@
             </div>
             <div style="display: flex; gap: 8px; flex-wrap: wrap;">
               <button type="button" class="btn-primary" id="saveProfileBtn">Save Profile</button>
-              <a href="https://t.me/UniPlus_CGPA_Bot" target="_blank" rel="noopener noreferrer" class="btn-outline">Open @UniPlus_CGPA_Bot →</a>
+              <a href="https://t.me/UniPlus_CGPA_Bot" target="_blank" rel="noopener noreferrer" class="btn-outline" data-paid-link="true">Open @UniPlus_CGPA_Bot (-1 Pt) →</a>
             </div>
           </div>
         </div>
@@ -1092,15 +1123,119 @@
     const UNIPLUS_BOT_USERNAME = "UniPlus_CGPA_Bot";
     const UNIPLUS_BOT_URL = `https://t.me/${UNIPLUS_BOT_USERNAME}`;
 
+    // Dedicated Mini App video portal link (different from Telegram bot video/perk link)
+    const MINIAPP_VIDEO_PORTAL_URL = "https://uniplus-ecosystem.vercel.app/watch-video.html";
+
     const WELCOME_BONUS_CREDITS = 50;
     const DAILY_BONUS_CREDITS = 10;
     const TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000;
     const FIND_FRIEND_COST_CREDITS = 2;
     const AD_REWARD_CREDITS = 2;
+    const EXHAUSTED_VIDEO_REWARD = 5;
     const MAX_DAILY_AD_CLAIMS = 10;
+
+    // Mini App point costs (independent of Telegram bot credits)
+    const APP_COSTS = {
+      saveCgpa: 1,
+      deleteCgpa: 1,
+      addHabit: 1,
+      deleteHabit: 1,
+      completeFocus: 2,
+      generatePrompt: 2,
+      searchMaterials: 1,
+      openMaterial: 3,
+      messagePeer: 2,
+      addPeer: 2,
+      joinLink: 1
+    };
 
     const STORAGE_KEY = 'uniplus_app_state_v3';
     const BONUS_BACKUP_KEY = 'uniplus_bonus_ledger_v2';
+    const REGISTERED_MEMBERS_KEY = 'uniplus_registered_members_v1';
+
+    // Free open-access university study documents (PDF / Word / Study Guides) across university courses
+    const FREE_OPEN_MATERIALS = [
+      {
+        id: 'doc-bio-mcb',
+        title: 'General Microbiology, Microbial Physiology & Lab Notes',
+        format: 'PDF',
+        category: 'Life Sciences & Microbiology',
+        sourceLabel: 'Open Academic Courseware (Free)',
+        fileUrl: './materials/general-microbiology-notes.pdf',
+        vipRequired: true,
+        cost: APP_COSTS.openMaterial
+      },
+      {
+        id: 'doc-cs-algo',
+        title: 'Algorithms, Data Structures & Computing Problem Sets',
+        format: 'PDF',
+        category: 'Computer Science & IT',
+        sourceLabel: 'MIT OpenCourseWare / Open Notes (Free)',
+        fileUrl: './materials/data-structures-algorithms.pdf',
+        vipRequired: true,
+        cost: APP_COSTS.openMaterial
+      },
+      {
+        id: 'doc-med-phys',
+        title: 'Human Physiology, Anatomy & Clinical Foundations Guide',
+        format: 'DOCX',
+        category: 'Medicine, Nursing & Health Sciences',
+        sourceLabel: 'Open University Study Pack (Free)',
+        fileUrl: './materials/human-physiology-guide.docx',
+        vipRequired: true,
+        cost: APP_COSTS.openMaterial
+      },
+      {
+        id: 'doc-eng-math',
+        title: 'Engineering Mathematics, Mechanics & Lab Workbook',
+        format: 'PDF',
+        category: 'Engineering & Applied Sciences',
+        sourceLabel: 'Open Engineering Repository (Free)',
+        fileUrl: './materials/engineering-math-workbook.pdf',
+        vipRequired: true,
+        cost: APP_COSTS.openMaterial
+      },
+      {
+        id: 'doc-law-const',
+        title: 'Constitutional Law, Legal Reasoning & Case Briefs',
+        format: 'DOCX',
+        category: 'Law, Arts & Humanities',
+        sourceLabel: 'Open Legal & Humanities Notes (Free)',
+        fileUrl: './materials/legal-reasoning-briefs.docx',
+        vipRequired: true,
+        cost: APP_COSTS.openMaterial
+      },
+      {
+        id: 'doc-econ-acct',
+        title: 'Principles of Economics, Accounting & Financial Analysis',
+        format: 'PDF',
+        category: 'Business, Accounting & Social Sciences',
+        sourceLabel: 'Open Academic Compendium (Free)',
+        fileUrl: './materials/economics-accounting-guide.pdf',
+        vipRequired: true,
+        cost: APP_COSTS.openMaterial
+      },
+      {
+        id: 'doc-agri-chem',
+        title: 'Agronomy, Soil Science & Analytical Chemistry Notes',
+        format: 'DOCX',
+        category: 'Agriculture & Natural Sciences',
+        sourceLabel: 'Open Science Study Notes (Free)',
+        fileUrl: './materials/agronomy-chemistry-notes.docx',
+        vipRequired: true,
+        cost: APP_COSTS.openMaterial
+      },
+      {
+        id: 'doc-edu-stat',
+        title: 'Educational Research Methods, Statistics & Exam Revision',
+        format: 'PDF',
+        category: 'Education & Quantitative Sciences',
+        sourceLabel: 'Open Study Archive (Free)',
+        fileUrl: './materials/research-statistics-guide.pdf',
+        vipRequired: true,
+        cost: APP_COSTS.openMaterial
+      }
+    ];
 
     const FEATURED_PEERS = [
       {
@@ -1211,283 +1346,11 @@
     };
 
     const SUPABASE_URL = 'https://bkgmaxeszvgtqpfqwqki.supabase.co';
-const SUPABASE_ANON_KEY = 'sb_publishable_EA8LXpY61iidlkTqTYL6Uw_jU5LBsSN';
+    const SUPABASE_ANON_KEY = 'sb_publishable_EA8LXpY61iidlkTqTYL6Uw_jU5LBsSN';
 
-const WELCOME_BONUS_CREDITS = 50;
-const DAILY_BONUS_CREDITS = 10;
-const DAY_MS = 24 * 60 * 60 * 1000;
-const FIND_FRIEND_COST = 2;
-const AD_REWARD_CREDITS = 2;
-
-function resolveTelegramUserId() {
-  const params = new URLSearchParams(window.location.search);
-  const queryId = params.get('tg_id') || params.get('user_id');
-  if (queryId && /^\d+$/.test(queryId.trim())) {
-    return queryId.trim();
-  }
-  const tgUser = window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe
-    ? window.Telegram.WebApp.initDataUnsafe.user
-    : null;
-  if (tgUser && tgUser.id) {
-    return String(tgUser.id);
-  }
-  return state.tgId ? String(state.tgId) : '';
-}
-
-function setCreditBalance(nextCredits, reason = '') {
-  const safeCredits = Math.max(0, Math.floor(Number(nextCredits) || 0));
-  state.credits = safeCredits;
-  state.tgId = resolveTelegramUserId() || state.tgId || '';
-
-  // Update every credit element on the page immediately
-  document.querySelectorAll('[data-credits-display], #creditsBalance, #creditBalance, #headerCredits, #walletCredits').forEach((el) => {
-    el.textContent = String(safeCredits);
-  });
-
-  if (typeof saveState === 'function') {
-    saveState();
-  }
-  if (typeof renderAll === 'function') {
-    renderAll();
-  } else if (typeof updateUI === 'function') {
-    updateUI();
-  }
-
-  syncCreditsToSupabase(safeCredits);
-  if (reason && typeof showToast === 'function') {
-    showToast(reason);
-  }
-}
-
-async function syncCreditsToSupabase(creditsValue) {
-  const tgId = resolveTelegramUserId();
-  if (!tgId) return;
-
-  try {
-    await fetch(`${SUPABASE_URL}/rest/v1/students?on_conflict=telegram_id`, {
-      method: 'POST',
-      headers: {
-        'apikey': SUPABASE_ANON_KEY,
-        'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
-        'Content-Type': 'application/json',
-        'Prefer': 'resolution=merge-duplicates,return=minimal'
-      },
-      body: JSON.stringify({
-        telegram_id: Number(tgId),
-        full_name: state.name || state.tgHandle || `Student ${tgId}`,
-        telegram_handle: state.tgHandle || null,
-        credits: creditsValue,
-        welcome_bonus_claimed: Boolean(state.welcomeBonusClaimed),
-        last_daily_claimed_at: Number(state.lastDailyClaimedAt || 0)
-      })
-    });
-  } catch (err) {
-    console.warn('Supabase credit sync skipped/failed:', err);
-  }
-}
-
-async function pullCreditsFromSupabase() {
-  const tgId = resolveTelegramUserId();
-  if (!tgId) return;
-
-  try {
-    const res = await fetch(
-      `${SUPABASE_URL}/rest/v1/students?telegram_id=eq.${encodeURIComponent(tgId)}&select=credits,welcome_bonus_claimed,last_daily_claimed_at`,
-      {
-        headers: {
-          'apikey': SUPABASE_ANON_KEY,
-          'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
-        }
-      }
-    );
-    if (!res.ok) return;
-    const rows = await res.json();
-    if (Array.isArray(rows) && rows.length > 0) {
-      const row = rows[0];
-      if (typeof row.welcome_bonus_claimed === 'boolean') {
-        state.welcomeBonusClaimed = row.welcome_bonus_claimed;
-      }
-      if (row.last_daily_claimed_at) {
-        state.lastDailyClaimedAt = Number(row.last_daily_claimed_at) || 0;
-      }
-      if (row.credits !== undefined && row.credits !== null) {
-        state.credits = Math.max(0, Math.floor(Number(row.credits) || 0));
-        if (typeof saveState === 'function') saveState();
-        document.querySelectorAll('[data-credits-display], #creditsBalance, #creditBalance, #headerCredits, #walletCredits').forEach((el) => {
-          el.textContent = String(state.credits);
-        });
-      }
-    }
-  } catch (err) {
-    console.warn('Supabase pull failed:', err);
-  }
-}
-
-function claimWelcomeBonus() {
-  if (state.welcomeBonusClaimed) {
-    setCreditBalance(state.credits, 'Welcome bonus (+50) was already claimed once.');
-    return;
-  }
-  state.welcomeBonusClaimed = true;
-  setCreditBalance(
-    (Number(state.credits) || 0) + WELCOME_BONUS_CREDITS,
-    `+${WELCOME_BONUS_CREDITS} Welcome Bonus claimed! Balance: ${(Number(state.credits) || 0) + WELCOME_BONUS_CREDITS} Credits.`
-  );
-}
-
-function claimDailyBonus() {
-  const now = Date.now();
-  const lastClaim = Number(state.lastDailyClaimedAt || 0);
-  if (lastClaim > 0 && (now - lastClaim) < DAY_MS) {
-    const remMs = DAY_MS - (now - lastClaim);
-    const hrs = Math.floor(remMs / 3600000);
-    const mins = Math.floor((remMs % 3600000) / 60000);
-    setCreditBalance(state.credits, `Daily bonus already claimed. Next +10 in ${hrs}h ${mins}m.`);
-    return;
-  }
-  state.lastDailyClaimedAt = now;
-  setCreditBalance(
-    (Number(state.credits) || 0) + DAILY_BONUS_CREDITS,
-    `+${DAILY_BONUS_CREDITS} Daily Bonus claimed! Refreshes in 24 hours.`
-  );
-}
-
-function rewardAdCredits() {
-  setCreditBalance(
-    (Number(state.credits) || 0) + AD_REWARD_CREDITS,
-    `+${AD_REWARD_CREDITS} Credits added!`
-  );
-}
-
-function spendCredits(amount, actionLabel = 'Action') {
-  const cost = Math.max(0, Math.floor(Number(amount) || 0));
-  const current = Math.max(0, Math.floor(Number(state.credits) || 0));
-  if (current < cost) {
-    if (typeof showToast === 'function') {
-      showToast(`Not enough credits for ${actionLabel} (needs ${cost}, you have ${current}).`);
-    }
-    return false;
-  }
-  setCreditBalance(current - cost, `${actionLabel}: -${cost} Credits (${current - cost} left).`);
-  return true;
-}
-
-    let currentFindIndex = 0;
-let activeFoundMember = null;
-
-function renderSingleFindCard() {
-  const box = document.getElementById('interactiveFindDirectory');
-  if (!box) return;
-  box.style.display = 'block';
-
-  if (!activeFoundMember) {
-    box.innerHTML = `
-      <div class="find-member-row">
-        <div>
-          <strong style="font-size:0.95rem;">Ready to Find a Friend</strong>
-          <p style="font-size:0.82rem; color:var(--text-secondary); margin-top:4px;">
-            Tap <strong>Find Friend (-2 Credits)</strong> below to view one registered member at a time. Each click deducts <strong>2 Credits</strong>.
-          </p>
-        </div>
-        <div style="margin-top:10px;">
-          <button type="button" class="btn-primary" id="stepNextFriendBtn">
-            🔍 Find Friend (-2 Credits)
-          </button>
-        </div>
-      </div>
-    `;
-    return;
-  }
-
-  const linkUrl = getPeerProfileLink(activeFoundMember);
-  box.innerHTML = `
-    <div class="find-member-row">
-      <div>
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-          <strong style="font-size:0.98rem;">${activeFoundMember.name}</strong>
-          <span class="pill-badge">${activeFoundMember.gender || 'Member'}</span>
-        </div>
-        <div style="font-size:0.8rem; color:var(--text-muted); margin-top:3px;">
-          ${activeFoundMember.school || 'University'} • ${activeFoundMember.dept || state.dept}
-        </div>
-        <p style="font-size:0.84rem; color:var(--text-secondary); margin-top:8px;">
-          ${activeFoundMember.note || 'Registered UniPlus member available for study & peer link-up.'}
-        </p>
-      </div>
-
-      <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:12px;">
-        <button type="button" class="btn-primary" id="stepNextFriendBtn">
-          🔍 Find Friend (-2 Credits)
-        </button>
-        <a href="${linkUrl}" target="_blank" rel="noopener noreferrer" class="btn-emerald">
-          Connect →
-        </a>
-      </div>
-    </div>
-  `;
-}
-
-    const REGISTERED_MEMBERS_KEY = 'uniplus_registered_members_v1';
-
-function getLocalRegisteredMembers() {
-  try {
-    const raw = localStorage.getItem(REGISTERED_MEMBERS_KEY);
-    const list = raw ? JSON.parse(raw) : [];
-    return Array.isArray(list) ? list : [];
-  } catch {
-    return [];
-  }
-}
-
-function addCurrentUserToRegisteredPool() {
-  const list = getLocalRegisteredMembers();
-  const entry = {
-    id: `local_${getUserIdentityKey()}`,
-    name: state.tgHandle || 'New UniPlus Student',
-    gender: 'Member',
-    school: state.school || 'University',
-    dept: state.dept || 'General Studies',
-    username: state.tgHandle || '',
-    note: 'Newly registered UniPlus member open for study & peer link-up.'
-  };
-  const filtered = list.filter((item) => item.id !== entry.id);
-  filtered.unshift(entry);
-  localStorage.setItem(REGISTERED_MEMBERS_KEY, JSON.stringify(filtered));
-}
-
-async function handleFindNextFriend() {
-  const currentCredits = Number(state.credits) || 0;
-  if (currentCredits < FIND_FRIEND_COST_CREDITS) {
-    showToast(`Need ${FIND_FRIEND_COST_CREDITS} credits per Find Friend. Claim your bonus or tap Watch Ad (+${AD_REWARD_CREDITS} cr).`);
-    renderSingleFindCard();
-    return;
-  }
-
-  await loadRegisteredMembersFromSupabase();
-  if (!registeredMembersPool.length) {
-    registeredMembersPool = [...FEATURED_PEERS];
-  }
-
-  const member = registeredMembersPool[currentFindIndex % registeredMembersPool.length];
-  currentFindIndex = (currentFindIndex + 1) % registeredMembersPool.length;
-  activeFoundMember = member;
-
-  state.credits = Math.max(0, currentCredits - FIND_FRIEND_COST_CREDITS);
-  saveState();
-  renderSingleFindCard();
-  showToast(`Matched ${member.name}! -${FIND_FRIEND_COST_CREDITS} Credits • Balance: ${state.credits} Credits.`);
-}
-
-document.getElementById('findFriendBotBtn').addEventListener('click', async () => {
-  findDirectoryVisible = true;
-  await handleFindNextFriend();
-});
-
-document.getElementById('interactiveFindDirectory').addEventListener('click', async (e) => {
-  const btn = e.target.closest('#stepNextFriendBtn');
-  if (!btn) return;
-  await handleFindNextFriend();
-});
+    const sbClient = (window.supabase && SUPABASE_URL.startsWith('https://'))
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+      : null;
 
     function getUniPlusTgId() {
       const tgUser = window.Telegram && window.Telegram.WebApp
@@ -1571,7 +1434,8 @@ document.getElementById('interactiveFindDirectory').addEventListener('click', as
     const defaultState = {
       theme: 'dark',
       activeTab: 'cgpa',
-      credits: 0,
+      credits: 10,
+      isVip: false,
       welcomeBonusClaimed: false,
       lastDailyClaimedAt: 0,
       planName: 'Starter Pass',
@@ -1588,6 +1452,7 @@ document.getElementById('interactiveFindDirectory').addEventListener('click', as
       nextUnits: 18,
       streak: 7,
       studyMins: 180,
+      addedPeers: [],
       courses: [
         { code: 'MCB 301', units: 3, grade: 'A' },
         { code: 'MCB 303', units: 3, grade: 'A' },
@@ -1603,6 +1468,9 @@ document.getElementById('interactiveFindDirectory').addEventListener('click', as
     };
 
     let state = loadState();
+    let currentFindIndex = 0;
+    let activeFoundMember = null;
+    let registeredMembersPool = [...FEATURED_PEERS];
 
     function loadState() {
       try {
@@ -1622,6 +1490,7 @@ document.getElementById('interactiveFindDirectory').addEventListener('click', as
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       renderTopKPIs();
       renderBonusControls();
+      renderExhaustedBanner();
     }
 
     function showToast(msg) {
@@ -1629,7 +1498,26 @@ document.getElementById('interactiveFindDirectory').addEventListener('click', as
       box.textContent = msg;
       box.classList.add('show');
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => box.classList.remove('show'), 3500);
+      window._toastTimer = setTimeout(() => box.classList.remove('show'), 3600);
+    }
+
+    function renderExhaustedBanner() {
+      const banner = document.getElementById('exhaustedCreditsBox');
+      if (!banner) return;
+      banner.style.display = (Number(state.credits) || 0) <= 0 ? 'block' : 'none';
+    }
+
+    function spendAppPoints(cost, actionName = 'Action') {
+      const needed = Math.max(0, Number(cost) || 0);
+      const current = Math.max(0, Number(state.credits) || 0);
+      if (current < needed) {
+        renderExhaustedBanner();
+        showToast(`Need ${needed} Mini App points for ${actionName} (you have ${current}). Watch a video on the app to earn points!`);
+        return false;
+      }
+      state.credits = current - needed;
+      saveState();
+      return true;
     }
 
     function formatRemaining24h(msRemaining) {
@@ -1652,7 +1540,7 @@ document.getElementById('interactiveFindDirectory').addEventListener('click', as
 
     function claimWelcomeBonus() {
       if (isWelcomeAlreadyClaimed()) {
-        showToast('Welcome bonus (+50 credits) can only be claimed once on your first visit.');
+        showToast('Welcome bonus (+50 points) can only be claimed once on your first visit.');
         renderBonusControls();
         return;
       }
@@ -1666,7 +1554,7 @@ document.getElementById('interactiveFindDirectory').addEventListener('click', as
 
       saveBonusLedger(identityKey, ledger);
       saveState();
-      showToast(`+${WELCOME_BONUS_CREDITS} Welcome Bonus claimed! Total: ${state.credits} Credits.`);
+      showToast(`+${WELCOME_BONUS_CREDITS} Welcome Bonus claimed! Total: ${state.credits} Points.`);
     }
 
     function claimDailyBonus() {
@@ -1690,7 +1578,7 @@ document.getElementById('interactiveFindDirectory').addEventListener('click', as
 
       saveBonusLedger(identityKey, ledger);
       saveState();
-      showToast(`+${DAILY_BONUS_CREDITS} Daily Bonus claimed! Total: ${state.credits} Credits.`);
+      showToast(`+${DAILY_BONUS_CREDITS} Daily Bonus claimed! Total: ${state.credits} Points.`);
     }
 
     function renderBonusControls() {
@@ -1705,13 +1593,13 @@ document.getElementById('interactiveFindDirectory').addEventListener('click', as
           welcomeBtn.disabled = true;
           welcomeBtn.classList.add('btn-disabled');
           welcomeBadge.textContent = 'Claimed Once';
-          welcomeText.textContent = 'First-time welcome bonus (+50 credits) has already been claimed.';
+          welcomeText.textContent = 'First-time welcome bonus (+50 points) has already been claimed.';
         } else {
-          welcomeBtn.textContent = 'Claim Welcome Bonus (+50 Credits)';
+          welcomeBtn.textContent = 'Claim Welcome Bonus (+50 Points)';
           welcomeBtn.disabled = false;
           welcomeBtn.classList.remove('btn-disabled');
           welcomeBadge.textContent = 'First-Time Available';
-          welcomeText.textContent = 'Tap below to receive your one-time +50 credits welcome bonus.';
+          welcomeText.textContent = 'Tap below to receive your one-time +50 points welcome bonus.';
         }
       }
 
@@ -1726,11 +1614,11 @@ document.getElementById('interactiveFindDirectory').addEventListener('click', as
 
       if (dailyBtn && dailyBadge && dailyText) {
         if (dailyReady) {
-          dailyBtn.textContent = 'Claim Daily Bonus (+10 Credits)';
+          dailyBtn.textContent = 'Claim Daily Bonus (+10 Points)';
           dailyBtn.disabled = false;
           dailyBtn.classList.remove('btn-disabled');
           dailyBadge.textContent = 'Ready Now';
-          dailyText.textContent = 'Your +10 credits daily bonus is available now and resets 24 hours after claiming.';
+          dailyText.textContent = 'Your +10 points daily bonus is available now and resets 24 hours after claiming.';
         } else {
           const remaining = formatRemaining24h(TWENTY_FOUR_HOURS_MS - elapsed);
           dailyBtn.textContent = `Next Daily Bonus in ${remaining}`;
@@ -1794,7 +1682,7 @@ document.getElementById('interactiveFindDirectory').addEventListener('click', as
       });
     }
 
-    // CGPA Engine
+    // CGPA Engine (Save & Delete both cost -1 point)
     const gradeScales = {
       5: { A: 5, B: 4, C: 3, D: 2, E: 1, F: 0 },
       4: { A: 4, B: 3, C: 2, D: 1, F: 0 },
@@ -1821,6 +1709,14 @@ document.getElementById('interactiveFindDirectory').addEventListener('click', as
       });
       return { gpa: units > 0 ? points / units : 0, units, points };
     }
+
+    window.deleteSavedSemester = function deleteSavedSemester(index) {
+      if (!spendAppPoints(APP_COSTS.deleteCgpa, 'Delete Saved CGPA')) return;
+      state.savedSemesters.splice(Number(index), 1);
+      saveState();
+      renderCgpaEngine();
+      showToast(`Saved CGPA deleted (-${APP_COSTS.deleteCgpa} point). Balance: ${state.credits}.`);
+    };
 
     function renderCgpaEngine() {
       document.getElementById('scaleSelect').value = String(state.scale);
@@ -1865,9 +1761,14 @@ document.getElementById('interactiveFindDirectory').addEventListener('click', as
       savedBox.innerHTML = !state.savedSemesters.length
         ? 'No saved semesters yet.'
         : state.savedSemesters.map((s, i) => `
-          <div style="display:flex; justify-content:space-between; padding:7px 0; border-bottom:1px solid var(--border-subtle);">
-            <span>Semester ${i + 1} (${s.units} units)</span>
-            <strong style="color:var(--accent-emerald);">GPA ${Number(s.gpa).toFixed(2)}</strong>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:7px 0; border-bottom:1px solid var(--border-subtle);">
+            <div>
+              <span>Semester ${i + 1} (${s.units} units)</span>
+              <strong style="color:var(--accent-emerald); margin-left:8px;">GPA ${Number(s.gpa).toFixed(2)}</strong>
+            </div>
+            <button type="button" class="btn-outline" style="padding:4px 9px; font-size:0.74rem;" onclick="deleteSavedSemester(${i})">
+              Delete (-${APP_COSTS.deleteCgpa} Pt)
+            </button>
           </div>
         `).join('');
     }
@@ -1923,26 +1824,41 @@ document.getElementById('interactiveFindDirectory').addEventListener('click', as
     document.getElementById('saveSemesterBtn').addEventListener('click', () => {
       const sem = computeSemesterStats();
       if (sem.units <= 0) return showToast('Add at least 1 unit first.');
+      if (!spendAppPoints(APP_COSTS.saveCgpa, 'Save CGPA')) return;
+
       const newTotal = state.priorUnits + sem.units;
       state.priorCgpa = Number((((state.priorCgpa * state.priorUnits) + sem.points) / newTotal).toFixed(2));
       state.priorUnits = newTotal;
       state.savedSemesters.push({ gpa: sem.gpa.toFixed(2), units: sem.units });
       saveState();
       renderCgpaEngine();
-      showToast('Semester saved to cumulative CGPA!');
+      showToast(`CGPA saved (-${APP_COSTS.saveCgpa} point). Balance: ${state.credits}.`);
     });
 
-    // Habits
+    // Habits (Add & Delete both cost -1 point; Focus session completion costs -2 points)
+    window.deleteStudyHabitItem = function deleteStudyHabitItem(habitId) {
+      if (!spendAppPoints(APP_COSTS.deleteHabit, 'Delete Daily Study Habit')) return;
+      state.habits = state.habits.filter((h) => h.id !== Number(habitId));
+      saveState();
+      renderHabits();
+      showToast(`Study habit deleted (-${APP_COSTS.deleteHabit} point). Balance: ${state.credits}.`);
+    };
+
     function renderHabits() {
       const listEl = document.getElementById('habitListContainer');
-      listEl.innerHTML = state.habits.map((h) => `
-        <div class="habit-item">
-          <div style="display:flex; align-items:center; gap:10px;">
-            <button type="button" class="habit-check ${h.done ? 'done' : ''}" data-hid="${h.id}">${h.done ? '✓' : ''}</button>
-            <span style="font-size:0.86rem; font-weight:600; ${h.done ? 'text-decoration:line-through; opacity:0.65;' : ''}">${h.title}</span>
+      listEl.innerHTML = !state.habits.length
+        ? '<p style="font-size:0.84rem; color:var(--text-secondary);">No daily study habits yet. Add one below.</p>'
+        : state.habits.map((h) => `
+          <div class="habit-item">
+            <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+              <button type="button" class="habit-check ${h.done ? 'done' : ''}" data-hid="${h.id}">${h.done ? '✓' : ''}</button>
+              <span style="font-size:0.86rem; font-weight:600; ${h.done ? 'text-decoration:line-through; opacity:0.65;' : ''}">${h.title}</span>
+            </div>
+            <button type="button" class="btn-outline" style="padding:4px 9px; font-size:0.74rem; flex-shrink:0;" onclick="deleteStudyHabitItem(${h.id})">
+              Delete (-${APP_COSTS.deleteHabit} Pt)
+            </button>
           </div>
-        </div>
-      `).join('');
+        `).join('');
       document.getElementById('streakPill').textContent = `${state.streak}-Day Streak`;
       document.getElementById('totalStudyMinsOut').textContent = `${state.studyMins} mins`;
     }
@@ -1962,23 +1878,30 @@ document.getElementById('interactiveFindDirectory').addEventListener('click', as
     document.getElementById('addHabitForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const inp = document.getElementById('newHabitInput');
-      if (!inp.value.trim()) return;
-      state.habits.push({ id: Date.now(), title: inp.value.trim(), done: false });
+      const clean = inp.value.trim();
+      if (!clean) return;
+      if (!spendAppPoints(APP_COSTS.addHabit, 'Add Daily Study Habit')) return;
+
+      state.habits.push({ id: Date.now(), title: clean, done: false });
       inp.value = '';
       saveState();
       renderHabits();
+      showToast(`Study habit added (-${APP_COSTS.addHabit} point). Balance: ${state.credits}.`);
     });
 
     document.getElementById('logSessionBtn').addEventListener('click', () => {
-      const mins = Number(document.getElementById('studyMinutesInput').value) || 45;
+      const mins = Math.max(1, Number(document.getElementById('studyMinutesInput').value) || 45);
+      const courseLabel = document.getElementById('studyCourseInput').value.trim() || state.dept;
+      if (!spendAppPoints(APP_COSTS.completeFocus, 'Complete Focus Study')) return;
+
       state.studyMins += mins;
       document.getElementById('studyCourseInput').value = '';
       saveState();
       renderHabits();
-      showToast(`Logged ${mins} mins study session!`);
+      showToast(`Completed ${mins}m focus study (${courseLabel}) — -${APP_COSTS.completeFocus} points. Balance: ${state.credits}.`);
     });
 
-    // All Courses / Programs + Search + Custom Add
+    // All Courses / Programs + Free Open Materials Search (-1 pt) & VIP Document Access (-3 pts)
     function getAllProgramsList() {
       const combined = [...state.customDepts, ...masterPrograms];
       if (state.dept && !combined.some((d) => d.toLowerCase() === state.dept.toLowerCase())) {
@@ -2021,25 +1944,68 @@ document.getElementById('interactiveFindDirectory').addEventListener('click', as
       showToast(`Added & selected "${clean}"!`);
     }
 
-    function renderMaterials() {
-      populateProgramDropdowns(document.getElementById('appCourseSearchInput').value);
+    window.unlockVipMaterial = function unlockVipMaterial(matId) {
+      const item = FREE_OPEN_MATERIALS.find((m) => m.id === matId);
+      if (!item) return;
+
+      if (!state.isVip) {
+        showToast('Most study materials are under VIP. Upgrade to VIP Pass in Bonuses & Upgrade to access PDF/Word files.');
+        window.switchTab('upgrade');
+        return;
+      }
+
+      if (!spendAppPoints(item.cost, `Open ${item.format} Material`)) return;
+      showToast(`Unlocked "${item.title}" (${item.format}) — -${item.cost} points. Balance: ${state.credits}.`);
+      window.open(item.fileUrl, '_blank', 'noopener,noreferrer');
+    };
+
+    function renderMaterials(searchFilter = '') {
+      const q = String(searchFilter || '').trim().toLowerCase();
+      populateProgramDropdowns(q);
       const dept = state.dept;
-      const packs = [
-        { title: `${dept} — Core Lecture & Syllabus Study Guide`, tag: 'Core Notes' },
-        { title: `${dept} — Past Questions & Exam Revision Pack`, tag: 'Exam Pack' },
-        { title: `${dept} — Seminar, Lab & Project Outline Template`, tag: 'Research' }
-      ];
-      document.getElementById('materialsContainer').innerHTML = packs.map((m) => `
-        <div style="padding:12px 14px; border-radius:var(--radius-sm); background:var(--bg-surface); border:1px solid var(--border-subtle); display:flex; justify-content:space-between; align-items:center; gap:10px;">
-          <span style="font-size:0.86rem; font-weight:600;">${m.title}</span>
-          <span class="pill-badge">${m.tag}</span>
+
+      const matchingDocs = FREE_OPEN_MATERIALS.filter((doc) => {
+        if (!q) return true;
+        return (
+          doc.title.toLowerCase().includes(q) ||
+          doc.category.toLowerCase().includes(q) ||
+          doc.format.toLowerCase().includes(q) ||
+          dept.toLowerCase().includes(q)
+        );
+      });
+
+      const listToRender = matchingDocs.length ? matchingDocs : FREE_OPEN_MATERIALS;
+
+      document.getElementById('materialsContainer').innerHTML = `
+        <div style="padding:10px 12px; border-radius:var(--radius-sm); background:rgba(59,130,246,0.08); border:1px solid var(--border-subtle); font-size:0.78rem; color:var(--text-secondary);">
+          Active Course: <strong style="color:var(--text-primary);">${dept}</strong> • VIP Status: <strong style="color:${state.isVip ? 'var(--accent-emerald)' : 'var(--accent-amber)'};">${state.isVip ? 'VIP Unlocked' : 'Standard (Upgrade to VIP for PDF/Word)'}</strong>
         </div>
-      `).join('');
+        ${listToRender.map((doc) => `
+          <div style="padding:12px 14px; border-radius:var(--radius-sm); background:var(--bg-surface); border:1px solid var(--border-subtle); display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+            <div style="flex:1 1 210px;">
+              <strong style="font-size:0.88rem; display:block;">${doc.title}</strong>
+              <span style="font-size:0.75rem; color:var(--text-muted); display:block; margin-top:2px;">
+                ${doc.format} • ${doc.category} • ${doc.sourceLabel}
+              </span>
+            </div>
+            <button type="button" class="${state.isVip ? 'btn-emerald' : 'btn-outline'}" style="font-size:0.78rem; padding:7px 12px;" onclick="unlockVipMaterial('${doc.id}')">
+              ${state.isVip ? `Get ${doc.format} (-${doc.cost} Pts)` : `🔒 VIP Only (-${doc.cost} Pts)`}
+            </button>
+          </div>
+        `).join('')}
+      `;
     }
+
+    document.getElementById('searchMaterialsBtn').addEventListener('click', () => {
+      const q = document.getElementById('appCourseSearchInput').value.trim();
+      if (!spendAppPoints(APP_COSTS.searchMaterials, 'Search Course Materials')) return;
+      renderMaterials(q);
+      renderPeersTab();
+      showToast(`Searched materials (-${APP_COSTS.searchMaterials} point). Balance: ${state.credits}.`);
+    });
 
     document.getElementById('appCourseSearchInput').addEventListener('input', (e) => {
       populateProgramDropdowns(e.target.value);
-      renderMaterials();
       renderPeersTab();
     });
 
@@ -2064,8 +2030,10 @@ document.getElementById('interactiveFindDirectory').addEventListener('click', as
       renderPeersTab();
     });
 
-    // AI Study Prompt Builder
+    // AI Study Prompt Builder (Costs -2 points on Generate)
     document.getElementById('buildPromptBtn').addEventListener('click', () => {
+      if (!spendAppPoints(APP_COSTS.generatePrompt, 'AI Study Prompt Builder')) return;
+
       const mode = document.getElementById('aiModeSelect').value;
       const topic = document.getElementById('aiTopicInput').value.trim() || `key concepts in ${state.dept}`;
       const promptText = mode === 'explain'
@@ -2074,6 +2042,7 @@ document.getElementById('interactiveFindDirectory').addEventListener('click', as
           ? `Generate 5 university-level practice questions (MCQs + short answers) on "${topic}" for a ${state.dept} student with solutions.`
           : `Summarize "${topic}" for a ${state.dept} student into structured revision notes and key definitions.`;
       document.getElementById('generatedPromptBox').textContent = promptText;
+      showToast(`Generated study prompt (-${APP_COSTS.generatePrompt} points). Balance: ${state.credits}.`);
     });
 
     document.getElementById('copyPromptBtn').addEventListener('click', () => {
@@ -2081,11 +2050,38 @@ document.getElementById('interactiveFindDirectory').addEventListener('click', as
       showToast('AI study prompt copied!');
     });
 
-    // Peer Link Target (Username embedded in URL only; never shown visibly)
+    // Peer Link Target + Cross-Campus Message (-2 pts) & Add (-2 pts) + Group/Bot Link (-1 pt)
     function getPeerProfileLink(peer) {
       const cleanHandle = String(peer.username || '').replace(/^@/, '').trim();
       return cleanHandle ? `https://t.me/${encodeURIComponent(cleanHandle)}` : UNIPLUS_BOT_URL;
     }
+
+    window.handlePeerMessageClick = function handlePeerMessageClick(encodedHandle) {
+      const handle = decodeURIComponent(encodedHandle || '');
+      if (!spendAppPoints(APP_COSTS.messagePeer, 'Message Peer')) return;
+      const cleanHandle = String(handle || '').replace(/^@/, '').trim();
+      const targetUrl = cleanHandle ? `https://t.me/${encodeURIComponent(cleanHandle)}` : UNIPLUS_BOT_URL;
+      showToast(`Opening chat (-${APP_COSTS.messagePeer} points). Balance: ${state.credits}.`);
+      window.open(targetUrl, '_blank', 'noopener,noreferrer');
+    };
+
+    window.handlePeerAddClick = function handlePeerAddClick(peerKey) {
+      if (!spendAppPoints(APP_COSTS.addPeer, 'Add Peer')) return;
+      if (!Array.isArray(state.addedPeers)) state.addedPeers = [];
+      if (!state.addedPeers.includes(peerKey)) {
+        state.addedPeers.push(peerKey);
+      }
+      saveState();
+      renderPeersTab();
+      showToast(`Peer added (-${APP_COSTS.addPeer} points). Balance: ${state.credits}.`);
+    };
+
+    window.handlePaidCommunityLink = function handlePaidCommunityLink(encodedUrl, label = 'Community Link') {
+      const url = decodeURIComponent(encodedUrl || '');
+      if (!spendAppPoints(APP_COSTS.joinLink, label)) return;
+      showToast(`Opening ${label} (-${APP_COSTS.joinLink} point). Balance: ${state.credits}.`);
+      window.open(url, '_blank', 'noopener,noreferrer');
+    };
 
     function renderCommunitiesUI() {
       const container = document.getElementById('uniplusCommunitiesContainer');
@@ -2100,9 +2096,9 @@ document.getElementById('interactiveFindDirectory').addEventListener('click', as
               <strong style="display: block; font-size: 0.9rem;">${g.title}</strong>
               <p style="font-size: 0.78rem; color: var(--text-secondary); margin-top: 3px;">${g.description}</p>
             </div>
-            <a href="${g.url}" target="_blank" rel="noopener noreferrer" class="btn-outline" style="font-size: 0.78rem; padding: 7px 12px;">
-              Join Group →
-            </a>
+            <button type="button" class="btn-outline" style="font-size: 0.78rem; padding: 7px 12px;" onclick="handlePaidCommunityLink('${encodeURIComponent(g.url)}', '${g.title}')">
+              Join Group (-${APP_COSTS.joinLink} Pt) →
+            </button>
           </div>
         `).join('');
 
@@ -2116,9 +2112,9 @@ document.getElementById('interactiveFindDirectory').addEventListener('click', as
               <span class="pill-badge">${comm.badge}</span>
             </div>
             <div>
-              <a href="${comm.url}" target="_blank" rel="noopener noreferrer" class="btn-primary" style="width: 100%; font-size: 0.82rem;">
-                Open ${comm.title}
-              </a>
+              <button type="button" class="btn-primary" style="width: 100%; font-size: 0.82rem;" onclick="handlePaidCommunityLink('${encodeURIComponent(comm.url)}', '${comm.title}')">
+                Open ${comm.title} (-${APP_COSTS.joinLink} Pt)
+              </button>
             </div>
             <div style="display: flex; flex-direction: column; gap: 8px;">
               ${groupsHtml}
@@ -2132,8 +2128,10 @@ document.getElementById('interactiveFindDirectory').addEventListener('click', as
       const dept = state.dept;
       document.getElementById('peerActiveDeptLabel').textContent = dept;
 
-      document.getElementById('appPeerCards').innerHTML = FEATURED_PEERS.map((peer) => {
-        const profileUrl = getPeerProfileLink(peer);
+      document.getElementById('appPeerCards').innerHTML = FEATURED_PEERS.map((peer, idx) => {
+        const peerKey = `${peer.name}_${idx}`;
+        const isAdded = Array.isArray(state.addedPeers) && state.addedPeers.includes(peerKey);
+        const encodedHandle = encodeURIComponent(peer.username || '');
         return `
           <div class="peer-card">
             <div>
@@ -2145,9 +2143,14 @@ document.getElementById('interactiveFindDirectory').addEventListener('click', as
                 ${peer.note}
               </p>
             </div>
-            <a href="${profileUrl}" target="_blank" rel="noopener noreferrer" class="btn-outline" style="width: 100%;">
-              Message them
-            </a>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;">
+              <button type="button" class="btn-outline" style="flex:1 1 110px; font-size:0.8rem;" onclick="handlePeerMessageClick('${encodedHandle}')">
+                Message (-${APP_COSTS.messagePeer} Pts)
+              </button>
+              <button type="button" class="${isAdded ? 'btn-emerald' : 'btn-primary'}" style="flex:1 1 95px; font-size:0.8rem;" onclick="handlePeerAddClick('${peerKey}')">
+                ${isAdded ? 'Added ✓' : `Add (-${APP_COSTS.addPeer} Pts)`}
+              </button>
+            </div>
           </div>
         `;
       }).join('');
@@ -2155,22 +2158,104 @@ document.getElementById('interactiveFindDirectory').addEventListener('click', as
       renderCommunitiesUI();
     }
 
-    // Find Friend on Telegram Bot (Consumes 2 Credits)
-    document.getElementById('findFriendBotBtn').addEventListener('click', () => {
-      const currentCredits = Number(state.credits) || 0;
-      if (currentCredits < FIND_FRIEND_COST_CREDITS) {
-        showToast(`Need ${FIND_FRIEND_COST_CREDITS} credits to Find Friend. Claim your bonus or tap Watch Ad (+${AD_REWARD_CREDITS} cr) and click Free Perk in @${UNIPLUS_BOT_USERNAME}.`);
+    function getLocalRegisteredMembers() {
+      try {
+        const raw = localStorage.getItem(REGISTERED_MEMBERS_KEY);
+        const list = raw ? JSON.parse(raw) : [];
+        return Array.isArray(list) ? list : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function addCurrentUserToRegisteredPool() {
+      const list = getLocalRegisteredMembers();
+      const entry = {
+        id: `local_${getUserIdentityKey()}`,
+        name: state.tgHandle || 'New UniPlus Student',
+        gender: 'Member',
+        school: state.school || 'University',
+        username: state.tgHandle || '',
+        note: 'Newly registered UniPlus member open for study & peer link-up.'
+      };
+      const filtered = list.filter((item) => item.id !== entry.id);
+      filtered.unshift(entry);
+      localStorage.setItem(REGISTERED_MEMBERS_KEY, JSON.stringify(filtered));
+    }
+
+    function renderSingleFindCard() {
+      const box = document.getElementById('interactiveFindDirectory');
+      if (!box) return;
+      box.style.display = 'block';
+
+      if (!activeFoundMember) {
+        box.innerHTML = `
+          <div class="find-member-row">
+            <strong style="font-size:0.95rem;">Ready to Find a Friend</strong>
+            <p style="font-size:0.82rem; color:var(--text-secondary); margin-top:4px;">
+              Tap <strong>Find Friend (-2 Points)</strong> above to view one registered member at a time.
+            </p>
+          </div>
+        `;
         return;
       }
 
-      state.credits = currentCredits - FIND_FRIEND_COST_CREDITS;
-      saveState();
-      showToast(`-${FIND_FRIEND_COST_CREDITS} credits used. Opening @${UNIPLUS_BOT_USERNAME} — tap Free Perk for video ads if needed.`);
-      openTelegramBot("findfriend");
+      const linkUrl = getPeerProfileLink(activeFoundMember);
+      box.innerHTML = `
+        <div class="find-member-row" style="padding:12px; border-radius:var(--radius-sm); background:var(--bg-surface); border:1px solid var(--border-subtle);">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <strong style="font-size:0.98rem;">${activeFoundMember.name}</strong>
+            <span class="pill-badge">${activeFoundMember.gender || 'Member'}</span>
+          </div>
+          <div style="font-size:0.8rem; color:var(--text-muted); margin-top:3px;">
+            ${activeFoundMember.school || 'University'}
+          </div>
+          <p style="font-size:0.84rem; color:var(--text-secondary); margin-top:8px;">
+            ${activeFoundMember.note || 'Registered UniPlus member available for study & peer link-up.'}
+          </p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:12px;">
+            <button type="button" class="btn-primary" id="stepNextFriendBtn">
+              🔍 Find Friend (-2 Points)
+            </button>
+            <a href="${linkUrl}" target="_blank" rel="noopener noreferrer" class="btn-emerald">
+              Connect →
+            </a>
+          </div>
+        </div>
+      `;
+    }
+
+    async function handleFindNextFriend() {
+      if (!spendAppPoints(FIND_FRIEND_COST_CREDITS, 'Find Friend')) return;
+
+      const localPool = getLocalRegisteredMembers();
+      const merged = [...localPool, ...FEATURED_PEERS];
+      const seen = new Set();
+      registeredMembersPool = merged.filter((m) => {
+        const key = String(m.id || m.username || m.name || '').toLowerCase();
+        if (!key || seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      });
+
+      const member = registeredMembersPool[currentFindIndex % registeredMembersPool.length];
+      currentFindIndex = (currentFindIndex + 1) % registeredMembersPool.length;
+      activeFoundMember = member;
+
+      renderSingleFindCard();
+      showToast(`Matched ${member.name}! -${FIND_FRIEND_COST_CREDITS} Points • Balance: ${state.credits} Points.`);
+    }
+
+    document.getElementById('findFriendBotBtn').addEventListener('click', handleFindNextFriend);
+
+    document.getElementById('interactiveFindDirectory').addEventListener('click', (e) => {
+      const btn = e.target.closest('#stepNextFriendBtn');
+      if (!btn) return;
+      handleFindNextFriend();
     });
 
-    // Watch Ad -> Redirects to @UniPlus_CGPA_Bot & reminds user to tap Free Perk
-    document.getElementById('watchAdForCreditsBtn').addEventListener('click', () => {
+    // Dedicated Mini App Video Ad / Exhausted Points Recovery (Different link from Telegram bot)
+    function openMiniAppVideoPortal(rewardAmount, label) {
       const identityKey = getUserIdentityKey();
       const todayKey = getTodayDateKey();
       const ledger = loadBonusLedger(identityKey);
@@ -2180,25 +2265,44 @@ document.getElementById('interactiveFindDirectory').addEventListener('click', as
 
       const claimedToday = Number(ledger.adClaimsByDate[todayKey] || 0);
       if (claimedToday >= MAX_DAILY_AD_CLAIMS) {
-        showToast(`Daily ad reward limit (${MAX_DAILY_AD_CLAIMS}/day) reached. Opening @${UNIPLUS_BOT_USERNAME} — tap Free Perk.`);
-        openTelegramBot("freeperk");
+        showToast(`Daily Mini App video reward limit (${MAX_DAILY_AD_CLAIMS}/day) reached.`);
+        window.open(MINIAPP_VIDEO_PORTAL_URL, '_blank', 'noopener,noreferrer');
         return;
       }
 
       ledger.adClaimsByDate[todayKey] = claimedToday + 1;
       saveBonusLedger(identityKey, ledger);
 
-      state.credits = (Number(state.credits) || 0) + AD_REWARD_CREDITS;
+      state.credits = (Number(state.credits) || 0) + rewardAmount;
       saveState();
-      showToast(`+${AD_REWARD_CREDITS} credits added. Opening @${UNIPLUS_BOT_USERNAME} — click Free Perk to watch the video ad!`);
-      openTelegramBot("freeperk");
+      showToast(`+${rewardAmount} Mini App ${label}! Balance: ${state.credits} Points.`);
+      window.open(MINIAPP_VIDEO_PORTAL_URL, '_blank', 'noopener,noreferrer');
+    }
+
+    document.getElementById('watchAdForCreditsBtn').addEventListener('click', () => {
+      openMiniAppVideoPortal(AD_REWARD_CREDITS, 'Points from App Video');
+    });
+
+    document.getElementById('exhaustedWatchVideoBtn').addEventListener('click', () => {
+      openMiniAppVideoPortal(EXHAUSTED_VIDEO_REWARD, 'Recovery Points from App Video');
+    });
+
+    // Global paid link handler for any link marked data-paid-link="true"
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('a[data-paid-link="true"]');
+      if (!link) return;
+      e.preventDefault();
+      const href = link.getAttribute('href');
+      if (!spendAppPoints(APP_COSTS.joinLink, 'Bot / Community Link')) return;
+      showToast(`Opening link (-${APP_COSTS.joinLink} point). Balance: ${state.credits}.`);
+      if (href) window.open(href, '_blank', 'noopener,noreferrer');
     });
 
     // Bonus Claim Listeners
     document.getElementById('claimWelcomeBonusBtn').addEventListener('click', claimWelcomeBonus);
     document.getElementById('claimDailyBonusBtn').addEventListener('click', claimDailyBonus);
 
-    // Upgrade & Payment Verification Center
+    // Upgrade & Payment Verification Center (Unlocks VIP Pass for VIP Course Materials)
     window.startCheckout = function (planLabel, gateway) {
       document.getElementById('verifyPlanSelect').value = planLabel;
       document.getElementById('verifyGatewaySelect').value = gateway;
@@ -2222,10 +2326,12 @@ document.getElementById('interactiveFindDirectory').addEventListener('click', as
       const days = plan.includes('120') ? 120 : 30;
       const expiryDate = new Date(Date.now() + days * 86400000).toLocaleDateString();
 
-      state.planName = plan.includes('120') ? 'Semester Pro' : 'Scholar Monthly';
+      state.isVip = true;
+      state.planName = plan.includes('120') ? 'Semester Pro (VIP)' : 'Scholar Monthly (VIP)';
       state.planExpiry = `Active until ${expiryDate} (${gateway})`;
       state.lastTxRef = ref;
       saveState();
+      renderMaterials(document.getElementById('appCourseSearchInput').value);
 
       document.getElementById('verificationStatusBox').innerHTML = `
         <div style="padding:10px 12px; border-radius:9px; background:rgba(16,185,129,0.14); color:var(--accent-emerald); font-weight:600;">
@@ -2240,6 +2346,7 @@ document.getElementById('interactiveFindDirectory').addEventListener('click', as
       if (newDept) addCustomProgram(newDept);
       state.school = document.getElementById('profileSchoolInput').value.trim() || 'University';
       state.tgHandle = document.getElementById('profileTgInput').value.trim();
+      addCurrentUserToRegisteredPool();
       saveState();
       syncStudentToSupabase({
         telegramId: getUniPlusTgId(),
@@ -2254,7 +2361,8 @@ document.getElementById('interactiveFindDirectory').addEventListener('click', as
     });
 
     function renderTopKPIs() {
-      document.getElementById('creditBadge').textContent = `${Math.max(0, Number(state.credits) || 0)} Credits`;
+      const pts = Math.max(0, Number(state.credits) || 0);
+      document.getElementById('creditBadge').textContent = `${pts} Points`;
       document.getElementById('kpiCgpa').textContent = Number(state.priorCgpa).toFixed(2);
       document.getElementById('kpiScaleInfo').textContent = `${state.scale}.00 Scale • ${classifyGpa(state.priorCgpa, state.scale)}`;
       document.getElementById('kpiStreak').textContent = `${state.streak} Days`;
@@ -2274,13 +2382,6 @@ document.getElementById('interactiveFindDirectory').addEventListener('click', as
       document.getElementById('profileSchoolInput').value = state.school;
       document.getElementById('profileTgInput').value = state.tgHandle;
     }
-
-    const SUPABASE_URL = 'https://bkgmaxeszvgtqpfqwqki.supabase.co';
-    const SUPABASE_ANON_KEY = 'sb_publishable_EA8LXpY61iidlkTqTYL6Uw_jU5LBsSN';
-
-    const sbClient = (window.supabase && SUPABASE_URL.startsWith('https://'))
-      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
-      : null;
 
     async function syncStudentToSupabase(profileData) {
       if (!sbClient) return;
@@ -2343,6 +2444,7 @@ document.getElementById('interactiveFindDirectory').addEventListener('click', as
     renderMaterials();
     renderPeersTab();
     renderBonusControls();
+    renderExhaustedBanner();
     handleUrlRouting();
 
     // Keep the 24-hour daily bonus countdown live every second
