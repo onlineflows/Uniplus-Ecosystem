@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UniPlus — Universal CGPA, Study Habits & Student Ecosystem | Powered by Onlineflows</title>
+  <meta name="description" content="Calculate your CGPA on any university scale, build daily study habits, access department materials, use AI study tools, and connect with course mates across Africa & beyond." />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563EB'/%3E%3Cpath d='M18 18v16c0 7.7 6.3 14 14 14s14-6.3 14-14V18' stroke='white' stroke-width='6' stroke-linecap='round' fill='none'/%3E%3Cpath d='M46 14v12M40 20h12' stroke='%2310B981' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E" />
+
+  <style>
+    /* =========================================
+       1. DESIGN TOKENS & THEME VARIABLES
+    ========================================= */
+    :root {
+      --bg-primary: #070B14;
+      --bg-secondary: #0D1322;
+      --bg-card: rgba(17, 25, 44, 0.72);
+      --bg-card-hover: rgba(24, 35, 60, 0.9);
+      --bg-glass: rgba(7, 11, 20, 0.78);
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(59, 130, 246, 0.42);
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --accent-blue: #3B82F6;
+      --accent-blue-hover: #2563EB;
+      --accent-emerald: #10B981;
+      --accent-amber: #F59E0B;
+      --accent-purple: #8B5CF6;
+      --gradient-hero: radial-gradient(circle at 20% 20%, rgba(59, 130, 246, 0.18), transparent 45%),
+                       radial-gradient(circle at 80% 10%, rgba(16, 185, 129, 0.14), transparent 40%);
+      --shadow-card: 0 20px 40px -15px rgba(0, 0, 0, 0.55);
+      --shadow-glow: 0 0 32px rgba(59, 130, 246, 0.25);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #F8FAFC;
+      --bg-secondary: #EFF4FA;
+      --bg-card: rgba(255, 255, 255, 0.88);
+      --bg-card-hover: #FFFFFF;
+      --bg-glass: rgba(248, 250, 252, 0.86);
+      --border-subtle: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(37, 99, 235, 0.35);
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --accent-blue: #2563EB;
+      --accent-blue-hover: #1D4ED8;
+      --accent-emerald: #059669;
+      --accent-amber: #D97706;
+      --accent-purple: #7C3AED;
+      --gradient-hero: radial-gradient(circle at 15% 15%, rgba(37, 99, 235, 0.12), transparent 45%),
+                       radial-gradient(circle at 85% 10%, rgba(5, 150, 105, 0.1), transparent 40%);
+      --shadow-card: 0 18px 36px -14px rgba(15, 23, 42, 0.1);
+      --shadow-glow: 0 10px 28px rgba(37, 99, 235, 0.18);
+    }
+
+    /* =========================================
+       2. RESET & BASE TYPOGRAPHY
+    ========================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      background-image: var(--gradient-hero);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      padding-bottom: 74px; /* Space for mobile bottom bar */
+    }
+
+    @media (min-width: 769px) {
+      body { padding-bottom: 0; }
+    }
+
+    h1, h2, h3, h4, .brand-font {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* =========================================
+       3. TOP NAVIGATION BAR
+    ========================================= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent-blue), #1D4ED8);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-badge {
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16);
+      color: var(--accent-emerald);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .brand-powered {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 28px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    @media (min-width: 900px) {
+      .nav-links { display: flex; }
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      display: grid;
+      place-items: center;
+      transition: var(--transition);
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 11px 20px;
+      border-radius: 12px;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-blue-hover));
+      color: #FFFFFF;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-card-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, var(--accent-emerald), #059669);
+      color: #FFFFFF;
+    }
+
+    .btn-emerald:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+
+    .hide-mobile {
+      display: none;
+    }
+
+    @media (min-width: 640px) {
+      .hide-mobile { display: inline-flex; }
+    }
+
+    /* =========================================
+       4. HERO SECTION + LIVE CGPA SANDBOX
+    ========================================= */
+    .hero {
+      padding: 56px 0 72px;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    @media (min-width: 980px) {
+      .hero { padding: 80px 0 96px; }
+      .hero-grid {
+        grid-template-columns: 1.08fr 0.92fr;
+        gap: 48px;
+      }
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(59, 130, 246, 0.12);
+      color: var(--accent-blue);
+      border: 1px solid rgba(59, 130, 246, 0.28);
+      margin-bottom: 20px;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-emerald);
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.22);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.25rem, 4.8vw, 3.65rem);
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #60A5FA 0%, #34D399 55%, #A78BFA 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      font-size: 1.08rem;
+      color: var(--text-secondary);
+      max-width: 580px;
+      margin-bottom: 30px;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .hero-cta-group .btn {
+      padding: 14px 24px;
+      font-size: 0.98rem;
+    }
+
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 500;
+    }
+
+    /* Interactive Sandbox Card */
+    .sandbox-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(18px);
+      position: relative;
+    }
+
+    .sandbox-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .sandbox-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .scale-switcher {
+      display: flex;
+      background: var(--bg-secondary);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .scale-btn {
+      padding: 5px 11px;
+      border-radius: 7px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      transition: var(--transition);
+    }
+
+    .scale-btn.active {
+      background: var(--accent-blue);
+      color: #FFFFFF;
+    }
+
+    .gpa-readout {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+
+    .gpa-number {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 2.15rem;
+      font-weight: 800;
+      color: var(--accent-emerald);
+      line-height: 1;
+    }
+
+    .gpa-meta {
+      text-align: right;
+    }
+
+    .standing-pill {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--accent-emerald);
+      margin-bottom: 4px;
+    }
+
+    .units-label {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      display: block;
+    }
+
+    .course-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .course-row {
+      display: grid;
+      grid-template-columns: 1.4fr 0.7fr 0.8fr 32px;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .sandbox-input, .sandbox-select {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      font-size: 0.85rem;
+      font-weight: 500;
+      outline: none;
+    }
+
+    .sandbox-input:focus, .sandbox-select:focus {
+      border-color: var(--accent-blue);
+    }
+
+    .remove-row {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
+      transition: var(--transition);
+    }
+
+    .remove-row:hover {
+      background: rgba(239, 68, 68, 0.14);
+      color: #EF4444;
+    }
+
+    .sandbox-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .add-course-btn {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent-blue);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: rgba(59, 130, 246, 0.1);
+    }
+
+    .add-course-btn:hover {
+      background: rgba(59, 130, 246, 0.18);
+    }
+
+    /* =========================================
+       5. SECTION HEADINGS & BENTO PILLARS
+    ========================================= */
+    section {
+      padding: 72px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 48px;
+    }
+
+    .section-eyebrow {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-emerald);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .section-head p {
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .bento-grid {
+        grid-template-columns: repeat(6, 1fr);
+      }
+      .span-3 { grid-column: span 3; }
+      .span-2 { grid-column: span 2; }
+    }
+
+    .bento-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .bento-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
+      background: var(--bg-card-hover);
+      box-shadow: var(--shadow-card);
+    }
+
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 16px;
+    }
+
+    .fi-blue { background: rgba(59, 130, 246, 0.14); color: var(--accent-blue); }
+    .fi-emerald { background: rgba(16, 185, 129, 0.14); color: var(--accent-emerald); }
+    .fi-purple { background: rgba(139, 92, 246, 0.14); color: var(--accent-purple); }
+    .fi-amber { background: rgba(245, 158, 11, 0.14); color: var(--accent-amber); }
+
+    .bento-card h3 {
+      font-size: 1.24rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .bento-card p {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .mini-chip {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    /* =========================================
+       6. CROSS-CAMPUS DISCIPLINE MATCHER DEMO
+    ========================================= */
+    .network-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .filter-tab {
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+      transition: var(--transition);
+    }
+
+    .filter-tab.active, .filter-tab:hover {
+      background: var(--accent-blue);
+      color: #FFFFFF;
+      border-color: var(--accent-blue);
+    }
+
+    .peer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .peer-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .peer-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .peer-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    .peer-name {
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+
+    .peer-loc {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .peer-topic {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      background: var(--bg-card);
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    /* =========================================
+       7. DUAL-INTERFACE & PRICING / PASSES
+    ========================================= */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    @media (min-width: 860px) {
+      .pricing-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .price-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      position: relative;
+    }
+
+    .price-card.featured {
+      border: 2px solid var(--accent-blue);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .popular-ribbon {
+      position: absolute;
+      top: -13px;
+      right: 24px;
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-emerald));
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .plan-name {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .plan-price {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .plan-price span {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .plan-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .plan-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+
+    .check-icon {
+      color: var(--accent-emerald);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .gateway-bar {
+      margin-top: 28px;
+      padding: 16px 22px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .gateway-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 700;
+      color: var(--text-primary);
+      padding: 5px 12px;
+      border-radius: 8px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    /* =========================================
+       8. FOOTER & MOBILE BOTTOM BAR
+    ========================================= */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 44px 0 36px;
+      margin-top: 40px;
+      background: var(--bg-secondary);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    @media (min-width: 768px) {
+      .footer-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .footer-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .onlineflows-credit {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .onlineflows-credit strong {
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    /* Mobile Fixed Bottom Action Bar */
+    .mobile-bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 99;
+      background: var(--bg-glass);
+      backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border-subtle);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 6px;
+    }
+
+    @media (min-width: 769px) {
+      .mobile-bottom-nav { display: none; }
+    }
+
+    .mob-nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding: 4px 0;
+    }
+
+    .mob-nav-item.active, .mob-nav-item:hover {
+      color: var(--accent-blue);
+    }
+
+    /* Scroll Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================
+       TOP NAVBAR
+  ========================================= -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M5 5v7a7 7 0 0 0 14 0V5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M18 3v6M15 6h6" stroke="#34D399" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">UniPlus <span class="brand-badge">Ecosystem</span></span>
+          <span class="brand-powered">Powered by Onlineflows</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#features">Ecosystem</a>
+        <a href="#sandbox">CGPA Simulator</a>
+        <a href="#network">Peer Link-Up</a>
+        <a href="#passes">Passes &amp; Credits</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle dark or light theme" title="Switch Theme">
+          <svg id="themeIcon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+          </svg>
+        </button>
+        <a href="https://t.me/UniPlusBot" target="_blank" rel="noopener" class="btn btn-secondary hide-mobile">
+          Open Telegram Bot
+        </a>
+        <a href="app.html" class="btn btn-primary">
+          Launch Web App
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================
+       HERO SECTION + LIVE INTERACTIVE SANDBOX
+  ========================================= -->
+  <main>
+    <section class="hero" id="sandbox">
+      <div class="container hero-grid">
+        <!-- Left Pitch -->
+        <div>
+          <div class="pill-tag">
+            <span class="pulse-dot"></span>
+            Built for Universities Across Nigeria, Africa &amp; Beyond
+          </div>
+          <h1>
+            Calculate Any CGPA. Master Study Habits. <span class="gradient-text">Connect Globally.</span>
+          </h1>
+          <p class="hero-sub">
+            UniPlus is your all-in-one academic hub—combining a multi-scale CGPA engine, daily study streaks, department-curated materials, AI study tools, and cross-campus peer matching synced seamlessly with Telegram.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="app.html" class="btn btn-primary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 12h6M12 9v6"/></svg>
+              Open UniPlus App
+            </a>
+            <a href="https://t.me/UniPlusBot" target="_blank" rel="noopener" class="btn btn-secondary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+              Start on Telegram
+            </a>
+          </div>
+
+          <div class="trust-strip">
+            <div class="trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              5.0, 4.0 &amp; 10.0 Grading Scales
+            </div>
+            <div class="trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              Mobile &amp; Desktop Sync
+            </div>
+            <div class="trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              Flutterwave &amp; Telegram Stars
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Interactive Multi-Scale CGPA Sandbox -->
+        <div class="sandbox-card" aria-label="Interactive CGPA Calculator Preview">
+          <div class="sandbox-header">
+            <span class="sandbox-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2.2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/></svg>
+              Live Multi-Scale CGPA Demo
+            </span>
+            <div class="scale-switcher" role="group" aria-label="Select Grading Scale">
+              <button type="button" class="scale-btn active" data-scale="5">5.0 Scale</button>
+              <button type="button" class="scale-btn" data-scale="4">4.0 Scale</button>
+              <button type="button" class="scale-btn" data-scale="10">10.0 Scale</button>
+            </div>
+          </div>
+
+          <div class="gpa-readout">
+            <div>
+              <span class="units-label">Calculated GPA</span>
+              <div class="gpa-number" id="liveGpaValue">4.42</div>
+            </div>
+            <div class="gpa-meta">
+              <span class="standing-pill" id="liveStanding">Second Class Upper</span>
+              <span class="units-label" id="liveTotalUnits">12 Total Credit Units</span>
+            </div>
+          </div>
+
+          <div class="course-list" id="courseList">
+            <!-- Populated by JavaScript -->
+          </div>
+
+          <div class="sandbox-footer">
+            <button type="button" class="add-course-btn" id="addCourseBtn">+ Add Course</button>
+            <a href="app.html" style="font-size: 0.82rem; font-weight: 600; color: var(--accent-emerald);">
+              Save &amp; Track Multi-Semester →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         5 CORE PILLARS BENTO GRID
+    ========================================= -->
+    <section id="features">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">One Unified Ecosystem</span>
+          <h2>Everything You Need to Excel Across Any Campus</h2>
+          <p>Designed to turn academic targets into daily habits—whether you study in Wukari, Lagos, Abuja, Lomé, or anywhere around the globe.</p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Pillar 1 -->
+          <article class="bento-card span-3 reveal">
+            <div>
+              <div class="feature-icon fi-blue">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18 9l-5 5-4-4-3 3"/></svg>
+              </div>
+              <h3>Universal CGPA &amp; Target Simulator</h3>
+              <p>Supports 5.00, 4.00, 10.0, and custom university grade tables. Combine prior cumulative units with current semesters and simulate exact target grades needed for First Class or Second Class Upper.</p>
+            </div>
+            <div class="chip-row">
+              <span class="mini-chip">5.0 &amp; 4.0 Presets</span>
+              <span class="mini-chip">What-If Simulator</span>
+              <span class="mini-chip">Semester Rollover</span>
+            </div>
+          </article>
+
+          <!-- Pillar 2 -->
+          <article class="bento-card span-3 reveal">
+            <div>
+              <div class="feature-icon fi-emerald">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <h3>Smart Study Planner &amp; Habit Streaks</h3>
+              <p>Break big semester goals into daily revision blocks. Track study streaks, prioritize high-credit core courses, and get timely Telegram reminders before tests and exams pile up.</p>
+            </div>
+            <div class="chip-row">
+              <span class="mini-chip">Daily Streaks</span>
+              <span class="mini-chip">Exam Countdowns</span>
+              <span class="mini-chip">Telegram Alerts</span>
+            </div>
+          </article>
+
+          <!-- Pillar 3 -->
+          <article class="bento-card span-2 reveal">
+            <div>
+              <div class="feature-icon fi-amber">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              </div>
+              <h3>Field-Specific Materials</h3>
+              <p>Select your discipline—like Microbiology, Computer Science, or Economics—to access curated lecture outlines, seminar guides, and past questions.</p>
+            </div>
+            <div class="chip-row">
+              <span class="mini-chip">By Department</span>
+              <span class="mini-chip">Past Questions</span>
+            </div>
+          </article>
+
+          <!-- Pillar 4 -->
+          <article class="bento-card span-2 reveal">
+            <div>
+              <div class="feature-icon fi-purple">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4z"/><path d="M6 10v2a6 6 0 0 0 12 0v-2"/><line x1="12" y1="18" x2="12" y2="22"/></svg>
+              </div>
+              <h3>AI Study &amp; Search Assistant</h3>
+              <p>Simplify dense handouts, generate practice MCQs, and research academic topics tailored directly to your course syllabus.</p>
+            </div>
+            <div class="chip-row">
+              <span class="mini-chip">Quiz Generator</span>
+              <span class="mini-chip">Concept Tutor</span>
+            </div>
+          </article>
+
+          <!-- Pillar 5 -->
+          <article class="bento-card span-2 reveal">
+            <div>
+              <div class="feature-icon fi-blue">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <h3>Cross-Border Peer Link-Up</h3>
+              <p>Meet course mates studying your exact field across different states and countries for study groups, project ideas, and peer support.</p>
+            </div>
+            <div class="chip-row">
+              <span class="mini-chip">Same Discipline</span>
+              <span class="mini-chip">Borderless</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         INTERACTIVE PEER LINK-UP PREVIEW
+    ========================================= -->
+    <section id="network">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">Cross-Campus Peer Discovery</span>
+          <h2>Link Up With Course Mates Anywhere</h2>
+          <p>Filter by discipline to see how students in Lagos, Taraba, Abuja, Togo, and beyond collaborate inside UniPlus.</p>
+        </div>
+
+        <div class="network-box reveal">
+          <div class="filter-tabs" role="tablist" aria-label="Filter peers by field of study">
+            <button type="button" class="filter-tab active" data-dept="Microbiology">Microbiology</button>
+            <button type="button" class="filter-tab" data-dept="Computer Science">Computer Science</button>
+            <button type="button" class="filter-tab" data-dept="Economics">Economics &amp; Finance</button>
+            <button type="button" class="filter-tab" data-dept="Engineering">Engineering</button>
+          </div>
+
+          <div class="peer-grid" id="peerGrid">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         PASSES, CREDITS & PAYMENT GATEWAYS
+    ========================================= -->
+    <section id="passes">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">Flexible Access</span>
+          <h2>Start Free, Upgrade Anytime With Passes</h2>
+          <p>Earn free calculation credits via quick rewarded videos or unlock uninterrupted ecosystem access using Flutterwave or Telegram Stars.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Free Tier -->
+          <div class="price-card reveal">
+            <div>
+              <div class="plan-name">Starter (Free + Credits)</div>
+              <div class="plan-price">Free <span>/ forever</span></div>
+              <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 18px;">
+                Ideal for quick semester GPA checks and starting daily study streaks.
+              </p>
+              <ul class="plan-list">
+                <li><span class="check-icon">✓</span> Multi-scale GPA/CGPA calculator (credit-based)</li>
+                <li><span class="check-icon">✓</span> Earn +5 free credits via rewarded video ads</li>
+                <li><span class="check-icon">✓</span> Basic daily study habit &amp; streak tracker</li>
+                <li><span class="check-icon">✓</span> Starter department material previews</li>
+              </ul>
+            </div>
+            <a href="https://t.me/UniPlusBot" target="_blank" rel="noopener" class="btn btn-secondary" style="width: 100%;">
+              Start Free on Telegram
+            </a>
+          </div>
+
+          <!-- Monthly Scholar Pass -->
+          <div class="price-card featured reveal">
+            <span class="popular-ribbon">Most Popular</span>
+            <div>
+              <div class="plan-name">Scholar Monthly Pass</div>
+              <div class="plan-price">30-Day <span>Full Access</span></div>
+              <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 18px;">
+                Built for active students tracking courses, AI study prompts, and peer groups every week.
+              </p>
+              <ul class="plan-list">
+                <li><span class="check-icon">✓</span> Unlimited CGPA calculations &amp; What-If simulations</li>
+                <li><span class="check-icon">✓</span> Full access to department notes &amp; past questions</li>
+                <li><span class="check-icon">✓</span> Extended AI Study Assistant &amp; MCQ quiz generator</li>
+                <li><span class="check-icon">✓</span> Direct cross-campus course-mate matching</li>
+              </ul>
+            </div>
+            <a href="app.html#upgrade" class="btn btn-primary" style="width: 100%;">
+              Get 30-Day Scholar Pass
+            </a>
+          </div>
+
+          <!-- Semester Pro Pass -->
+          <div class="price-card reveal">
+            <div>
+              <div class="plan-name">Semester Pro Pass</div>
+              <div class="plan-price">120-Day <span>All-In-One</span></div>
+              <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 18px;">
+                Cover an entire semester from week one lectures through final exams without interruption.
+              </p>
+              <ul class="plan-list">
+                <li><span class="check-icon">✓</span> Everything in Scholar Monthly Pass for a full semester</li>
+                <li><span class="check-icon">✓</span> Multi-semester cumulative transcript history</li>
+                <li><span class="check-icon">✓</span> Priority AI research summaries &amp; seminar outlines</li>
+                <li><span class="check-icon">✓</span> Verified Scholar badge in peer study rooms</li>
+              </ul>
+            </div>
+            <a href="app.html#upgrade" class="btn btn-emerald" style="width: 100%;">
+              Unlock Semester Pass
+            </a>
+          </div>
+        </div>
+
+        <div class="gateway-bar reveal">
+          <span>Supported Payment Gateways:</span>
+          <span class="gateway-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.3"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            Flutterwave (Cards, Transfer, USSD &amp; Mobile Money)
+          </span>
+          <span class="gateway-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2.3"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            Telegram Stars (Instant In-App)
+          </span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================
+       FOOTER
+  ========================================= -->
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <div class="brand-title" style="margin-bottom: 6px;">UniPlus</div>
+        <p class="onlineflows-credit">
+          Powered by <strong>Onlineflows</strong> • Universal Academic &amp; Student Habits Ecosystem
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <a href="app.html">Launch Web App</a>
+        <a href="https://t.me/UniPlusBot" target="_blank" rel="noopener">Telegram Bot</a>
+        <a href="#sandbox">CGPA Simulator</a>
+        <a href="#passes">Pricing &amp; Passes</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================
+       MOBILE APP-LIKE FIXED BOTTOM BAR
+  ========================================= -->
+  <nav class="mobile-bottom-nav" aria-label="Mobile Quick Navigation">
+    <a href="#sandbox" class="mob-nav-item active">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/></svg>
+      <span>CGPA</span>
+    </a>
+    <a href="#features" class="mob-nav-item">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <span>Habits</span>
+    </a>
+    <a href="#network" class="mob-nav-item">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+      <span>Peers</span>
+    </a>
+    <a href="app.html" class="mob-nav-item" style="color: var(--accent-emerald);">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 12h6M12 9v6"/></svg>
+      <span>Open App</span>
+    </a>
+  </nav>
+
+  <!-- =========================================
+       INTERACTIVE JAVASCRIPT
+  ========================================= -->
+  <script>
+    // 1. DARK / LIGHT THEME TOGGLE WITH LOCALSTORAGE
+    const themeToggle = document.getElementById('themeToggle');
+    const htmlEl = document.documentElement;
+    const savedTheme = localStorage.getItem('uniplus_theme') || 'dark';
+    htmlEl.setAttribute('data-theme', savedTheme);
+
+    themeToggle.addEventListener('click', () => {
+      const current = htmlEl.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      htmlEl.setAttribute('data-theme', next);
+      localStorage.setItem('uniplus_theme', next);
+    });
+
+    // 2. INTERACTIVE MULTI-SCALE CGPA SANDBOX
+    let activeScale = 5;
+    let courses = [
+      { code: 'MCB 301', units: 3, grade: 'A' },
+      { code: 'BCH 303', units: 3, grade: 'B' },
+      { code: 'MCB 305', units: 4, grade: 'A' },
+      { code: 'GST 301', units: 2, grade: 'B' }
+    ];
+
+    const scaleMaps = {
+      5: { A: 5, B: 4, C: 3, D: 2, E: 1, F: 0 },
+      4: { A: 4, B: 3, C: 2, D: 1, F: 0 },
+      10: { O: 10, 'A+': 9, A: 8, 'B+': 7, B: 6, C: 5, F: 0 }
+    };
+
+    const courseListEl = document.getElementById('courseList');
+    const liveGpaEl = document.getElementById('liveGpaValue');
+    const liveStandingEl = document.getElementById('liveStanding');
+    const liveUnitsEl = document.getElementById('liveTotalUnits');
+
+    function getStanding(gpa, scale) {
+      const ratio = gpa / scale;
+      if (ratio >= 0.90) return 'First Class / Distinction';
+      if (ratio >= 0.70) return 'Second Class Upper';
+      if (ratio >= 0.48) return 'Second Class Lower';
+      if (ratio >= 0.30) return 'Third Class / Pass';
+      return 'Academic Probation';
+    }
+
+    function calculateSandboxGPA() {
+      const map = scaleMaps[activeScale];
+      let totalPoints = 0;
+      let totalUnits = 0;
+
+      courses.forEach(c => {
+        const units = Math.max(0, Number(c.units) || 0);
+        const point = map[c.grade] !== undefined ? map[c.grade] : Object.values(map)[0];
+        totalPoints += units * point;
+        totalUnits += units;
+      });
+
+      const gpa = totalUnits > 0 ? (totalPoints / totalUnits) : 0;
+      liveGpaEl.textContent = gpa.toFixed(2);
+      liveUnitsEl.textContent = `${totalUnits} Total Credit Units`;
+      liveStandingEl.textContent = getStanding(gpa, activeScale);
+    }
+
+    function renderCourses() {
+      const grades = Object.keys(scaleMaps[activeScale]);
+      courseListEl.innerHTML = '';
+
+      courses.forEach((course, idx) => {
+        if (!grades.includes(course.grade)) {
+          course.grade = grades[0];
+        }
+
+        const row = document.createElement('div');
+        row.className = 'course-row';
+
+        const gradeOptions = grades.map(g =>
+          `<option value="${g}" ${course.grade === g ? 'selected' : ''}>${g} (${scaleMaps[activeScale][g]})</option>`
+        ).join('');
+
+        row.innerHTML = `
+          <input type="text" class="sandbox-input" value="${course.code}" aria-label="Course code" data-idx="${idx}" data-field="code" />
+          <input type="number" min="1" max="12" class="sandbox-input" value="${course.units}" aria-label="Credit units" data-idx="${idx}" data-field="units" />
+          <select class="sandbox-select" aria-label="Grade" data-idx="${idx}" data-field="grade">${gradeOptions}</select>
+          <button type="button" class="remove-row" title="Remove course" data-remove="${idx}">✕</button>
+        `;
+        courseListEl.appendChild(row);
+      });
+
+      calculateSandboxGPA();
+    }
+
+    courseListEl.addEventListener('input', (e) => {
+      const idx = e.target.getAttribute('data-idx');
+      const field = e.target.getAttribute('data-field');
+      if (idx !== null && field) {
+        courses[idx][field] = e.target.value;
+        calculateSandboxGPA();
+      }
+    });
+
+    courseListEl.addEventListener('click', (e) => {
+      const remIdx = e.target.getAttribute('data-remove');
+      if (remIdx !== null && courses.length > 1) {
+        courses.splice(Number(remIdx), 1);
+        renderCourses();
+      }
+    });
+
+    document.getElementById('addCourseBtn').addEventListener('click', () => {
+      if (courses.length >= 8) return;
+      const defaultGrade = Object.keys(scaleMaps[activeScale])[0];
+      courses.push({ code: `CRS 30${courses.length + 1}`, units: 3, grade: defaultGrade });
+      renderCourses();
+    });
+
+    document.querySelectorAll('.scale-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.scale-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeScale = Number(btn.getAttribute('data-scale'));
+        renderCourses();
+      });
+    });
+
+    renderCourses();
+
+    // 3. CROSS-CAMPUS PEER LINK-UP FILTER DEMO
+    const peerData = {
+      'Microbiology': [
+        { initials: 'FN', color: '#2563EB', name: 'Favour N.', loc: 'Wukari, Taraba • 400L', topic: 'Studying Pathogenic E. coli virulence & foodborne microbiology seminar notes.' },
+        { initials: 'AM', color: '#10B981', name: 'Amina M.', loc: 'Lagos • 300L', topic: 'Looking for study partners for Medical Bacteriology & Immunology past questions.' },
+        { initials: 'KD', color: '#8B5CF6', name: 'Koffi D.', loc: 'Lomé, Togo • 400L', topic: 'Sharing industrial fermentation lab protocols and collaborating on final year review.' }
+      ],
+      'Computer Science': [
+        { initials: 'TO', color: '#2563EB', name: 'Tunde O.', loc: 'Abuja • 300L', topic: 'Practicing Data Structures & Algorithms daily on a 21-day UniPlus study streak.' },
+        { initials: 'CS', color: '#10B981', name: 'Chidinma S.', loc: 'Nsukka • 400L', topic: 'Building a machine learning final project; open to peer code reviews.' },
+        { initials: 'IB', color: '#F59E0B', name: 'Ibrahim B.', loc: 'Kano • 200L', topic: 'Forming an Operating Systems & Discrete Math weekend revision group.' }
+      ],
+      'Economics': [
+        { initials: 'EA', color: '#10B981', name: 'Emeka A.', loc: 'Port Harcourt • 300L', topic: 'Working through Econometrics regression models and macroeconomic policy notes.' },
+        { initials: 'ZM', color: '#2563EB', name: 'Zainab M.', loc: 'Zaria • 400L', topic: 'Preparing for Development Economics seminar presentation & data analysis.' },
+        { initials: 'YA', color: '#8B5CF6', name: 'Yaw A.', loc: 'Accra, Ghana • 300L', topic: 'Comparing West African monetary policy case studies with course mates.' }
+      ],
+      'Engineering': [
+        { initials: 'DO', color: '#F59E0B', name: 'Daniel O.', loc: 'Akure • 400L', topic: 'Solving Thermodynamics & Fluid Mechanics problem sets before mid-semesters.' },
+        { initials: 'HF', color: '#2563EB', name: 'Hauwa F.', loc: 'Minna • 300L', topic: 'Electrical Circuit Theory revision group & engineering math formula sheets.' },
+        { initials: 'JM', color: '#10B981', name: 'Jean M.', loc: 'Cotonou, Benin • 400L', topic: 'Collaborating on renewable energy microgrid design coursework.' }
+      ]
+    };
+
+    const peerGridEl = document.getElementById('peerGrid');
+
+    function renderPeers(dept) {
+      const list = peerData[dept] || peerData['Microbiology'];
+      peerGridEl.innerHTML = list.map(p => `
+        <div class="peer-card">
+          <div class="peer-top">
+            <div class="avatar" style="background: ${p.color};">${p.initials}</div>
+            <div>
+              <div class="peer-name">${p.name}</div>
+              <div class="peer-loc">${p.loc}</div>
+            </div>
+          </div>
+          <div class="peer-topic">${p.topic}</div>
+          <a href="app.html" style="font-size: 0.8rem; font-weight: 700; color: var(--accent-blue);">
+            Connect in UniPlus App →
+          </a>
+        </div>
+      `).join('');
+    }
+
+    document.querySelectorAll('.filter-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        renderPeers(tab.getAttribute('data-dept'));
+      });
+    });
+
+    renderPeers('Microbiology');
+
+    // 4. SCROLL REVEAL OBSERVER
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
