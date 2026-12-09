@@ -10,19 +10,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563EB'/%3E%3Cpath d='M18 18v16c0 7.7 6.3 14 14 14s14-6.3 14-14V18' stroke='white' stroke-width='6' stroke-linecap='round' fill='none'/%3E%3Cpath d='M46 14v12M40 20h12' stroke='%2310B981' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 7L5 19.5L32 32L52 22.8V35.5H56V19.5L32 7Z' fill='%230A2E8A'/%3E%3Cpath d='M15 26.5V35C15 44.6 22.2 52.8 32 55.4C41.8 52.8 49 44.6 49 35V26.5L32 34.3L15 26.5Z' fill='%231D4ED8'/%3E%3Cpath d='M32 34L22.5 43.5H28.5V53H35.5V43.5H41.5L32 34Z' fill='%2338BDF8'/%3E%3C/svg%3E" />
 
-  <!-- Add inside <head> or right before your main <script> in app.html -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <style>
     :root {
       --bg-canvas: #070B14;
       --bg-surface: #0D1322;
-      --bg-card: rgba(17, 25, 44, 0.82);
+      --bg-card: rgba(17, 25, 44, 0.84);
       --bg-card-elevated: rgba(24, 35, 60, 0.96);
-      --bg-glass: rgba(7, 11, 20, 0.88);
+      --bg-glass: rgba(7, 11, 20, 0.90);
       --border-subtle: rgba(148, 163, 184, 0.14);
       --border-active: rgba(59, 130, 246, 0.48);
       --text-primary: #F8FAFC;
@@ -32,8 +30,6 @@
       --accent-blue-dark: #2563EB;
       --accent-emerald: #10B981;
       --accent-amber: #F59E0B;
-      --accent-purple: #8B5CF6;
-      --accent-rose: #F43F5E;
       --shadow-soft: 0 16px 34px -14px rgba(0, 0, 0, 0.55);
       --shadow-glow: 0 0 28px rgba(59, 130, 246, 0.24);
       --sidebar-width: 264px;
@@ -41,15 +37,15 @@
       --radius-lg: 20px;
       --radius-md: 14px;
       --radius-sm: 10px;
-      --transition: all 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+      --transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     [data-theme="light"] {
       --bg-canvas: #F3F6FB;
       --bg-surface: #FFFFFF;
-      --bg-card: rgba(255, 255, 255, 0.94);
+      --bg-card: rgba(255, 255, 255, 0.95);
       --bg-card-elevated: #FFFFFF;
-      --bg-glass: rgba(255, 255, 255, 0.9);
+      --bg-glass: rgba(255, 255, 255, 0.92);
       --border-subtle: rgba(15, 23, 42, 0.09);
       --border-active: rgba(37, 99, 235, 0.42);
       --text-primary: #0F172A;
@@ -59,8 +55,6 @@
       --accent-blue-dark: #1D4ED8;
       --accent-emerald: #059669;
       --accent-amber: #D97706;
-      --accent-purple: #7C3AED;
-      --accent-rose: #E11D48;
       --shadow-soft: 0 14px 30px -12px rgba(15, 23, 42, 0.09);
       --shadow-glow: 0 10px 24px rgba(37, 99, 235, 0.16);
     }
@@ -83,12 +77,12 @@
     body {
       line-height: 1.55;
       min-height: 100vh;
-      padding-bottom: calc(var(--bottom-nav-height) + 18px);
+      padding-bottom: calc(var(--bottom-nav-height) + 24px);
     }
 
     @media (min-width: 768px) {
       body {
-        padding-bottom: 32px;
+        padding-bottom: 36px;
         padding-left: var(--sidebar-width);
       }
     }
@@ -133,10 +127,9 @@
     }
 
     .brand-logo {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
-      background: linear-gradient(135deg, var(--accent-blue), var(--accent-blue-dark));
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
       display: grid;
       place-items: center;
       flex-shrink: 0;
@@ -213,7 +206,10 @@
       text-overflow: ellipsis;
     }
 
-    .bottom-nav-btn.active { color: var(--accent-blue); }
+    .bottom-nav-btn.active {
+      color: var(--accent-blue);
+      background: rgba(59, 130, 246, 0.12);
+    }
 
     /* TOP HEADER BAR */
     .app-topbar {
@@ -223,7 +219,7 @@
       background: var(--bg-glass);
       backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border-subtle);
-      padding: 12px 16px;
+      padding: 12px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -231,7 +227,7 @@
     }
 
     @media (min-width: 1024px) {
-      .app-topbar { padding: 14px 32px; }
+      .app-topbar { padding: 14px 28px; }
     }
 
     .topbar-left {
@@ -244,9 +240,9 @@
     .mobile-brand-mini {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       font-weight: 800;
-      font-size: 1rem;
+      font-size: 0.98rem;
       flex-shrink: 0;
     }
 
@@ -255,7 +251,7 @@
     }
 
     .page-heading {
-      font-size: 1.02rem;
+      font-size: 0.98rem;
       font-weight: 800;
       white-space: nowrap;
       overflow: hidden;
@@ -263,7 +259,7 @@
     }
 
     @media (min-width: 768px) {
-      .page-heading { font-size: 1.28rem; }
+      .page-heading { font-size: 1.25rem; }
     }
 
     .topbar-right {
@@ -284,6 +280,7 @@
       background: rgba(16, 185, 129, 0.14);
       color: var(--accent-emerald);
       border: 1px solid rgba(16, 185, 129, 0.28);
+      white-space: nowrap;
     }
 
     .icon-action {
@@ -294,6 +291,7 @@
       background: var(--bg-card);
       display: grid;
       place-items: center;
+      flex-shrink: 0;
     }
 
     /* WORKSPACE CONTAINER */
@@ -308,11 +306,11 @@
       .app-container { padding: 24px 24px 32px; }
     }
 
-    .tab-panel { display: none; animation: fadeSlide 0.22s ease; }
-    .tab-panel.active { display: block; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeSlide 0.2s ease; }
 
     @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(5px); }
+      from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
@@ -429,6 +427,21 @@
       gap: 7px;
     }
 
+    .btn-disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .bonus-box {
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
     .course-grid-row {
       display: grid;
       grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.7fr) minmax(0, 0.9fr) 30px;
@@ -482,10 +495,80 @@
       font-size: 0.86rem;
     }
 
+    .peer-card {
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .find-friend-box {
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: var(--radius-md);
+      background: rgba(59, 130, 246, 0.08);
+      border: 1px solid var(--border-active);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .perk-tip-note {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      font-size: 0.8rem;
+      color: var(--text-primary);
+    }
+
+    .community-section {
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .community-card {
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .community-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .group-item-card {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
     .toast {
       position: fixed;
       top: 72px;
-      right: 16px;
+      right: 14px;
+      left: 14px;
+      max-width: 420px;
+      margin-left: auto;
       z-index: 120;
       background: var(--bg-card-elevated);
       color: var(--text-primary);
@@ -511,9 +594,10 @@
     <div>
       <div class="brand-box">
         <div class="brand-logo" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-            <path d="M5 5v7a7 7 0 0 0 14 0V5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
-            <path d="M18 3v6M15 6h6" stroke="#34D399" stroke-width="2.4" stroke-linecap="round"/>
+          <svg width="36" height="36" viewBox="0 0 64 64" fill="none">
+            <path d="M32 7L5 19.5L32 32L52 22.8V35.5H56V19.5L32 7Z" fill="#0A2E8A"/>
+            <path d="M15 26.5V35C15 44.6 22.2 52.8 32 55.4C41.8 52.8 49 44.6 49 35V26.5L32 34.3L15 26.5Z" fill="#1D4ED8"/>
+            <path d="M32 34L22.5 43.5H28.5V53H35.5V43.5H41.5L32 34Z" fill="#38BDF8"/>
           </svg>
         </div>
         <div>
@@ -522,7 +606,7 @@
         </div>
       </div>
 
-      <nav class="side-nav">
+      <nav class="side-nav" id="sidebarNav" aria-label="Workspace Sections">
         <button type="button" class="nav-btn active" data-tab="cgpa">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/></svg>
           CGPA &amp; Target Engine
@@ -541,7 +625,7 @@
         </button>
         <button type="button" class="nav-btn" data-tab="upgrade">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          Upgrade &amp; Verify Pass
+          Bonuses &amp; Upgrade
         </button>
       </nav>
     </div>
@@ -563,15 +647,19 @@
   <header class="app-topbar">
     <div class="topbar-left">
       <div class="mobile-brand-mini display-font">
-        <span style="width: 9px; height: 9px; border-radius: 50%; background: var(--accent-emerald);"></span>
+        <svg width="24" height="24" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M32 7L5 19.5L32 32L52 22.8V35.5H56V19.5L32 7Z" fill="#0A2E8A"/>
+          <path d="M15 26.5V35C15 44.6 22.2 52.8 32 55.4C41.8 52.8 49 44.6 49 35V26.5L32 34.3L15 26.5Z" fill="#1D4ED8"/>
+          <path d="M32 34L22.5 43.5H28.5V53H35.5V43.5H41.5L32 34Z" fill="#38BDF8"/>
+        </svg>
         UniPlus
       </div>
       <h1 class="page-heading" id="pageTitle">CGPA &amp; Target Engine</h1>
     </div>
 
     <div class="topbar-right">
-      <button type="button" class="status-chip" onclick="switchTab('upgrade')" title="Manage credits or verify pass">
-        <span id="creditBadge">10 Credits</span>
+      <button type="button" class="status-chip" id="topbarCreditBtn" title="Claim welcome or daily credits">
+        <span id="creditBadge">0 Credits</span>
       </button>
       <button type="button" class="icon-action" id="themeBtn" aria-label="Toggle theme">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
@@ -586,7 +674,7 @@
     <section class="kpi-grid">
       <div class="kpi-card">
         <span class="kpi-label">Running CGPA</span>
-        <div class="kpi-value" style="color: var(--accent-emerald);" id="kpiCgpa">4.42</div>
+        <div class="kpi-value" style="color: var(--accent-emerald);" id="kpiCgpa">4.35</div>
         <span class="kpi-sub" id="kpiScaleInfo">5.00 Scale • Second Class Upper</span>
       </div>
       <div class="kpi-card">
@@ -599,10 +687,10 @@
         <div class="kpi-value" style="font-size: 1.12rem; padding-top: 4px;" id="kpiDept">Microbiology</div>
         <span class="kpi-sub" id="kpiCampus">Any Campus • Searchable</span>
       </div>
-      <div class="kpi-card" style="cursor: pointer;" onclick="switchTab('upgrade')">
-        <span class="kpi-label">Pass Status (Tap to Verify)</span>
+      <div class="kpi-card" style="cursor: pointer;" id="kpiPassCard">
+        <span class="kpi-label">Pass Status (Tap to Claim/Verify)</span>
         <div class="kpi-value" style="font-size: 1.12rem; padding-top: 4px; color: var(--accent-amber);" id="kpiPlan">Starter Pass</div>
-        <span class="kpi-sub" id="kpiPlanExpiry">Tap to upgrade or verify receipt</span>
+        <span class="kpi-sub" id="kpiPlanExpiry">Tap for +50 Welcome, +10 Daily &amp; Pass</span>
       </div>
     </section>
 
@@ -765,14 +853,14 @@
       </div>
     </section>
 
-    <!-- TAB 4: CROSS-CAMPUS PEER LINK-UP -->
+    <!-- TAB 4: CROSS-CAMPUS PEER LINK-UP, FIND FRIEND & COMMUNITIES -->
     <section class="tab-panel" id="tab-peers">
       <div class="card">
         <div class="card-header">
           <div>
             <h2 class="card-title">Cross-Campus Course-Mate Directory</h2>
             <p style="font-size: 0.84rem; color: var(--text-secondary);">
-              Showing peers in <strong id="peerActiveDeptLabel">Microbiology</strong> across campuses.
+              Showing peers for <strong id="peerActiveDeptLabel">Microbiology</strong> — tap a button to message directly.
             </p>
           </div>
           <div style="display: flex; gap: 8px; flex-wrap: wrap;">
@@ -782,22 +870,101 @@
         </div>
 
         <div class="workspace-grid workspace-grid-3" id="appPeerCards"></div>
+
+        <!-- Find Friend on Telegram Bot + Ad Credit Top-Up -->
+        <div class="find-friend-box">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap;">
+            <div>
+              <h3 class="card-title">Find Friend on @UniPlus_CGPA_Bot</h3>
+              <p style="font-size: 0.84rem; color: var(--text-secondary); margin-top: 4px;">
+                Opens <strong>Find Friend</strong> on Telegram bot to browse all registered members. Each find consumes <strong>2 Credits</strong>.
+              </p>
+              <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 4px;">
+                Ad reward rate: <strong>+2 Credits</strong> per ad watch (max 10/day).
+              </p>
+            </div>
+            <span class="pill-badge">Cost: 2 Credits / Find</span>
+          </div>
+
+          <div class="perk-tip-note">
+            <strong>Tip for watching ads:</strong> When you open <strong>@UniPlus_CGPA_Bot</strong> on Telegram, tap <strong>🎁 Free Perk</strong> in the bot menu to see and watch the available video ad.
+          </div>
+
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button type="button" class="btn-primary" id="findFriendBotBtn">
+              Find Friend on Telegram Bot (-2 Credits)
+            </button>
+            <button type="button" class="btn-emerald" id="watchAdForCreditsBtn">
+              Watch Ad (+2 Credits)
+            </button>
+          </div>
+        </div>
+
+        <!-- WhatsApp & Telegram Communities + Groups UI -->
+        <div class="community-section">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">UniPlus Communities &amp; Groups</h3>
+              <p style="font-size: 0.84rem; color: var(--text-secondary);">
+                Join the WhatsApp community groups or explore Telegram community groups and bot features.
+              </p>
+            </div>
+            <a href="https://t.me/UniPlus_CGPA_Bot" target="_blank" rel="noopener noreferrer" class="btn-outline">
+              Open @UniPlus_CGPA_Bot
+            </a>
+          </div>
+
+          <div class="workspace-grid workspace-grid-2" id="uniplusCommunitiesContainer"></div>
+        </div>
       </div>
     </section>
 
-    <!-- TAB 5: UPGRADE & PAYMENT VERIFICATION PAGE -->
+    <!-- TAB 5: BONUSES, UPGRADE & PAYMENT VERIFICATION PAGE -->
     <section class="tab-panel" id="tab-upgrade">
       <div id="selectedPlanBanner" class="verify-banner" style="display: none;"></div>
 
       <div class="workspace-grid workspace-grid-2">
-        <!-- Step 1: Choose Plan & Initiate Payment -->
+        <!-- Step 1: Welcome Bonus, 24-Hour Daily Bonus & Pass Tiers -->
         <div class="card">
-          <h2 class="card-title" style="margin-bottom: 8px;">1. Select Pass &amp; Payment Method</h2>
+          <h2 class="card-title" style="margin-bottom: 8px;">1. Claim Bonuses &amp; Select Pass</h2>
           <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 14px;">
-            Choose your pass tier and start checkout via Flutterwave or Telegram Stars, then verify your transaction reference on the right.
+            First-time visitors can claim the <strong>+50 Welcome Bonus</strong> once, and claim the <strong>+10 Daily Bonus</strong> every <strong>24 hours</strong>.
           </p>
 
           <div style="display: flex; flex-direction: column; gap: 12px;">
+            <!-- First-Time Welcome Bonus -->
+            <div class="bonus-box">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+                <strong style="font-size: 0.92rem;">Welcome Bonus (+50 Credits — First Visit Only)</strong>
+                <span class="pill-badge" id="welcomeBadgeStatus">Available</span>
+              </div>
+              <p style="font-size: 0.8rem; color: var(--text-secondary);" id="welcomeStatusText">
+                One-time starter reward of 50 credits for new visitors.
+              </p>
+              <div>
+                <button type="button" class="btn-emerald" id="claimWelcomeBonusBtn">
+                  Claim Welcome Bonus (+50 Credits)
+                </button>
+              </div>
+            </div>
+
+            <!-- 24-Hour Daily Bonus -->
+            <div class="bonus-box">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+                <strong style="font-size: 0.92rem;">Daily Bonus (+10 Credits — Every 24 Hours)</strong>
+                <span class="pill-badge" id="dailyBadgeStatus">Ready</span>
+              </div>
+              <p style="font-size: 0.8rem; color: var(--text-secondary);" id="dailyCooldownText">
+                Refreshes every 24 hours after each claim.
+              </p>
+              <div>
+                <button type="button" class="btn-primary" id="claimDailyBonusBtn">
+                  Claim Daily Bonus (+10 Credits)
+                </button>
+              </div>
+            </div>
+
+            <!-- Scholar Monthly Pass -->
             <div style="padding: 14px; border-radius: var(--radius-md); background: var(--bg-surface); border: 1px solid var(--border-active);">
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
                 <strong>Scholar Monthly Pass (30 Days)</strong>
@@ -816,6 +983,7 @@
               </div>
             </div>
 
+            <!-- Semester Pro Pass -->
             <div style="padding: 14px; border-radius: var(--radius-md); background: var(--bg-surface); border: 1px solid var(--border-subtle);">
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
                 <strong>Semester Pro Pass (120 Days)</strong>
@@ -832,14 +1000,6 @@
                   Pay With ★ Telegram Stars
                 </button>
               </div>
-            </div>
-
-            <div style="padding: 12px 14px; border-radius: var(--radius-md); background: var(--bg-surface); border: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
-              <div>
-                <strong style="font-size: 0.88rem;">Free Bonus Credits (+5 Credits)</strong>
-                <div style="font-size: 0.78rem; color: var(--text-secondary);">Top up free calculation credits</div>
-              </div>
-              <button type="button" class="btn-outline" id="claimFreeCreditsBtn">Claim +5 Credits</button>
             </div>
           </div>
         </div>
@@ -896,7 +1056,7 @@
             </div>
             <div style="display: flex; gap: 8px; flex-wrap: wrap;">
               <button type="button" class="btn-primary" id="saveProfileBtn">Save Profile</button>
-              <a href="https://t.me/UniPlusBot" target="_blank" rel="noopener" class="btn-outline">Open @UniPlusBot →</a>
+              <a href="https://t.me/UniPlus_CGPA_Bot" target="_blank" rel="noopener noreferrer" class="btn-outline">Open @UniPlus_CGPA_Bot →</a>
             </div>
           </div>
         </div>
@@ -905,7 +1065,7 @@
   </main>
 
   <!-- MOBILE FIXED BOTTOM BAR -->
-  <nav class="bottom-nav" aria-label="Mobile Bottom Navigation">
+  <nav class="bottom-nav" id="bottomNav" aria-label="Mobile Bottom Navigation">
     <button type="button" class="bottom-nav-btn active" data-tab="cgpa">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/></svg>
       <span>CGPA</span>
@@ -924,191 +1084,197 @@
     </button>
     <button type="button" class="bottom-nav-btn" data-tab="upgrade">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-      <span>Upgrade</span>
+      <span>Bonuses</span>
     </button>
   </nav>
 
   <script>
     const UNIPLUS_BOT_USERNAME = "UniPlus_CGPA_Bot";
-const UNIPLUS_BOT_URL = `https://t.me/${UNIPLUS_BOT_USERNAME}`;
-const UNIPLUS_APP_BASE = "https://uniplus-ecosystem.vercel.app/app.html";
+    const UNIPLUS_BOT_URL = `https://t.me/${UNIPLUS_BOT_USERNAME}`;
 
-function getUniPlusTgId() {
-  const tgUser = window.Telegram && window.Telegram.WebApp
-    ? window.Telegram.WebApp.initDataUnsafe && window.Telegram.WebApp.initDataUnsafe.user
-    : null;
-  if (tgUser && tgUser.id) return String(tgUser.id);
+    const WELCOME_BONUS_CREDITS = 50;
+    const DAILY_BONUS_CREDITS = 10;
+    const TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000;
+    const FIND_FRIEND_COST_CREDITS = 2;
+    const AD_REWARD_CREDITS = 2;
+    const MAX_DAILY_AD_CLAIMS = 10;
 
-  const params = new URLSearchParams(window.location.search);
-  return params.get("tg_id") || "";
-}
+    const STORAGE_KEY = 'uniplus_app_state_v3';
+    const BONUS_BACKUP_KEY = 'uniplus_bonus_ledger_v2';
 
-function getBotDeepLink(startParam = "") {
-  const tgId = getUniPlusTgId();
-  const payload = startParam ? `${startParam}_${tgId || "guest"}` : "";
-  return payload
-    ? `${UNIPLUS_BOT_URL}?start=${encodeURIComponent(payload)}`
-    : UNIPLUS_BOT_URL;
-}
-
-function triggerBotAction(action, extraData = {}) {
-  const tgId = getUniPlusTgId();
-  const payload = JSON.stringify({
-    source: "uniplus_mini_app",
-    bot: `@${UNIPLUS_BOT_USERNAME}`,
-    tg_id: tgId,
-    action,
-    ...extraData
-  });
-
-  if (window.Telegram && window.Telegram.WebApp && typeof window.Telegram.WebApp.sendData === "function") {
-    window.Telegram.WebApp.ready();
-    window.Telegram.WebApp.sendData(payload);
-  } else {
-    window.open(getBotDeepLink(action), "_blank", "noopener,noreferrer");
-  }
-}
-
-// Replace any stale bot links on the page with @UniPlus_CGPA_Bot
-document.querySelectorAll('a[href*="t.me/"]').forEach((link) => {
-  const currentHref = link.getAttribute("href") || "";
-  if (!currentHref.includes("UniPlus_CGPA_Bot")) {
-    link.setAttribute("href", getBotDeepLink());
-  }
-});
-
-    const UNIPLUS_BOT_USERNAME = "UniPlus_CGPA_Bot"; //[span_2](start_span)[span_2](end_span)[span_3](start_span)[span_3](end_span)
-
-const UNIPLUS_COMMUNITIES = {
-  whatsapp: {
-    title: "UniPlus WhatsApp Community",
-    subtitle: "Join groups within the WhatsApp community.",
-    // Replace with your WhatsApp Community link if you have one
-    communityUrl: "https://chat.whatsapp.com/REPLACE_WHATSAPP_COMMUNITY_LINK",
-    groups: [
+    const FEATURED_PEERS = [
       {
-        id: "wa_group_1",
-        name: "WhatsApp Group 1 — Study & CGPA",
-        description: "Academic support, course units, and CGPA discussions.",
-        url: "https://chat.whatsapp.com/REPLACE_WITH_GROUP_1_INVITE"
+        name: "Sarah Raph",
+        gender: "Female",
+        school: "Federal University Wukari",
+        username: "@callmehphina",
+        note: "Active student peer open for study collaboration and direct chat."
       },
       {
-        id: "wa_group_2",
-        name: "WhatsApp Group 2 — Peers & Campus",
-        description: "Peer networking, announcements, and group meetups.",
-        url: "https://chat.whatsapp.com/REPLACE_WITH_GROUP_2_INVITE"
-      }
-    ]
-  },
-  telegram: {
-    title: "UniPlus Telegram Community",
-    subtitle: "Explore groups inside the Telegram community or message registered users directly.",
-    // Replace with your main Telegram community/group link
-    communityUrl: "https://t.me/UniPlus_CGPA_Bot", //[span_4](start_span)[span_4](end_span)[span_5](start_span)[span_5](end_span)
-    groups: [
-      {
-        id: "tg_group_1",
-        name: "Telegram Group 1 — Study & CGPA",
-        description: "Telegram study group for courses and GPA/CGPA help.",
-        url: "https://t.me/REPLACE_WITH_TG_GROUP_1"
+        name: "Mhiz Whitney",
+        gender: "Female",
+        school: "Federal University Wukari",
+        username: "Mhizwhitney",
+        note: "Focused on coursework, shared study milestones, and peer support."
       },
       {
-        id: "tg_group_2",
-        name: "Telegram Group 2 — Peers Hub",
-        description: "Telegram peer group for student collaboration.",
-        url: "https://t.me/REPLACE_WITH_TG_GROUP_2"
+        name: "Daniel Prince",
+        gender: "Male",
+        school: "Abia State University",
+        username: "@phidanswave",
+        note: "Cross-campus study partner open to group review and peer connections."
+      },
+      {
+        name: "ChiNeche",
+        gender: "Male",
+        school: "Federal University Wukari",
+        username: "@NdukaFavourNeche",
+        note: "Available for academic collaboration, research ideas, and study planning."
+      },
+      {
+        name: "AJAH Celestine",
+        gender: "Male",
+        school: "Federal University Wukari",
+        username: "@princesol1",
+        note: "Focused on exam preparation, revision sessions, and peer networking."
+      },
+      {
+        name: "Kenzie Joy",
+        gender: "Female",
+        school: "Federal University Wukari",
+        username: "@lovely_creation02",
+        note: "Open to peer study support, academic notes exchange, and campus connections."
+      },
+      {
+        name: "Joy",
+        gender: "Female",
+        school: "Federal University Wukari",
+        username: "@Rika22",
+        note: "Available for study accountability, coursework tips, and peer collaboration."
       }
-    ]
-  }
-};
-
-function renderCommunityGroups(communityKey, containerEl) {
-  const community = UNIPLUS_COMMUNITIES[communityKey];
-  if (!community || !containerEl) return;
-
-  const groupsHtml = community.groups.map((group) => `
-    <div class="community-group-card" data-group-id="${group.id}">
-      <div class="group-meta">
-        <strong>${group.name}</strong>
-        <p>${group.description}</p>
-      </div>
-      <a class="btn-join-group" href="${group.url}" target="_blank" rel="noopener noreferrer">
-        Open Group
-      </a>
-    </div>
-  `).join("");
-
-  containerEl.innerHTML = `
-    <div class="community-block">
-      <div class="community-header">
-        <h4>${community.title}</h4>
-        <p>${community.subtitle}</p>
-        <a class="btn-community-main" href="${community.communityUrl}" target="_blank" rel="noopener noreferrer">
-          Open Community
-        </a>
-      </div>
-      <div class="community-groups-list">
-        ${groupsHtml}
-      </div>
-    </div>
-  `;
-}
+    ];
 
     const UNIPLUS_COMMUNITIES = {
-  whatsapp: {
-    title: "UniPlus WhatsApp Community",
-    description:
-      "Official WhatsApp community by UniPlus (powered by Onlineflows) for university students to join focused study and peer groups, share academic tips, and stay connected across campuses.",
-    url: "https://chat.whatsapp.com/REPLACE_WHATSAPP_COMMUNITY_LINK",
-    groups: [
-      {
-        id: "wa_cgpa_course_help",
-        title: "UniPlus CGPA & Course Help (WhatsApp)",
+      whatsapp: {
+        title: "UniPlus WhatsApp Community",
+        badge: "WhatsApp • 2 Groups",
         description:
-          "A dedicated WhatsApp group for discussing course units, GPA/CGPA calculations, exam prep, and subject-specific academic support.",
-        url: "https://chat.whatsapp.com/REPLACE_WITH_WA_GROUP_1"
+          "Official WhatsApp community by UniPlus (powered by Onlineflows) for university students to join focused study and peer groups, share academic tips, and stay connected across campuses.",
+        url: "https://chat.whatsapp.com/Io2gR8XccSS5mP7TQiJHCE",
+        groups: [
+          {
+            id: "wa_cgpa_course_help",
+            title: "UniPlus CGPA and Course Help",
+            description:
+              "A dedicated WhatsApp group for discussing course units, GPA/CGPA calculations, exam prep, and subject-specific academic support.",
+            url: "https://chat.whatsapp.com/Io2gR8XccSS5mP7TQiJHCE"
+          },
+          {
+            id: "wa_peers_campus_hub",
+            title: "UniPlus Peers & Campus Hub",
+            description:
+              "A WhatsApp group for peer networking, study accountability, campus updates, and general student collaboration.",
+            url: "https://chat.whatsapp.com/Kup1k87F6dJ6LScUlj87Yo?s=cl&p=a&iam=2"
+          }
+        ]
       },
-      {
-        id: "wa_peers_campus_hub",
-        title: "UniPlus Peers & Campus Hub (WhatsApp)",
+      telegram: {
+        title: "UniPlus Telegram Community",
+        badge: "Telegram • 3 Groups",
         description:
-          "A WhatsApp group for peer networking, study accountability, campus updates, and general student collaboration.",
-        url: "https://chat.whatsapp.com/REPLACE_WITH_WA_GROUP_2"
+          "Official Telegram community by UniPlus (powered by Onlineflows) housing specialized study, peer, and bot-connected groups alongside direct Telegram messaging for registered members.",
+        url: "https://t.me/UniPlusTelegramCommunity",
+        groups: [
+          {
+            id: "tg_cgpa_academic_lounge",
+            title: "UniPlus CGPA & Academic Lounge",
+            description:
+              "Telegram group for GPA/CGPA breakdowns, grading system questions, past questions/notes sharing, and study strategies.",
+            url: "https://t.me/+8iKXOmKb9rI0NzA8"
+          },
+          {
+            id: "tg_peers_direct_connect",
+            title: "UniPlus Peers & Direct Contacts",
+            description:
+              "Telegram group for students to meet peers, coordinate study partners, and connect directly with registered members on Telegram.",
+            url: "https://t.me/+Its1IVp0cbllYTRk"
+          },
+          {
+            id: "tg_bot_perks_vip_updates",
+            title: "UniPlus Bot, Perks & VIP Updates",
+            description:
+              "Telegram group for @UniPlus_CGPA_Bot announcements, credit/perk tips, VIP pass updates, and feature feedback.",
+            url: "https://t.me/+b5C5meWSvMs5YTFk"
+          }
+        ]
       }
-    ]
-  },
-  telegram: {
-    title: "UniPlus Telegram Community",
-    description:
-      "Official Telegram community by UniPlus (powered by Onlineflows) housing specialized study, peer, and bot-connected groups alongside direct Telegram messaging for registered members.",
-    url: "https://t.me/UniPlus_CGPA_Bot",
-    groups: [
-      {
-        id: "tg_cgpa_academic_lounge",
-        title: "UniPlus CGPA & Academic Lounge",
-        description:
-          "Telegram group for GPA/CGPA breakdowns, grading system questions, past questions/notes sharing, and study strategies.",
-        url: "https://t.me/REPLACE_WITH_TG_GROUP_1"
-      },
-      {
-        id: "tg_peers_direct_connect",
-        title: "UniPlus Peers & Direct Connect",
-        description:
-          "Telegram group for students to meet peers, coordinate study partners, and connect directly with registered members on Telegram.",
-        url: "https://t.me/REPLACE_WITH_TG_GROUP_2"
-      },
-      {
-        id: "tg_bot_perks_vip_updates",
-        title: "UniPlus Bot, Perks & VIP Updates",
-        description:
-          "Telegram group for @UniPlus_CGPA_Bot announcements, credit/perk tips, VIP pass updates, and feature feedback.",
-        url: "https://t.me/REPLACE_WITH_TG_GROUP_3"
-      }
-    ]
-  }
-};
+    };
 
-    const STORAGE_KEY = 'uniplus_app_state_v2';
+    function getUniPlusTgId() {
+      const tgUser = window.Telegram && window.Telegram.WebApp
+        ? window.Telegram.WebApp.initDataUnsafe && window.Telegram.WebApp.initDataUnsafe.user
+        : null;
+      if (tgUser && tgUser.id) return String(tgUser.id);
+      const params = new URLSearchParams(window.location.search);
+      return (params.get("tg_id") || "").trim();
+    }
+
+    function getUserIdentityKey() {
+      const tgId = getUniPlusTgId();
+      if (tgId) return `tg_${tgId}`;
+      let localUid = localStorage.getItem('uniplus_device_uid');
+      if (!localUid) {
+        localUid = `guest_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+        localStorage.setItem('uniplus_device_uid', localUid);
+      }
+      return localUid;
+    }
+
+    function getTodayDateKey() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    }
+
+    function loadBonusLedger(identityKey) {
+      try {
+        const raw = localStorage.getItem(BONUS_BACKUP_KEY);
+        const all = raw ? JSON.parse(raw) : {};
+        return all[identityKey] || {
+          welcomeClaimed: false,
+          welcomeClaimedAt: null,
+          lastDailyClaimedAt: 0,
+          adClaimsByDate: {}
+        };
+      } catch {
+        return { welcomeClaimed: false, welcomeClaimedAt: null, lastDailyClaimedAt: 0, adClaimsByDate: {} };
+      }
+    }
+
+    function saveBonusLedger(identityKey, entry) {
+      try {
+        const raw = localStorage.getItem(BONUS_BACKUP_KEY);
+        const all = raw ? JSON.parse(raw) : {};
+        all[identityKey] = entry;
+        localStorage.setItem(BONUS_BACKUP_KEY, JSON.stringify(all));
+      } catch {}
+    }
+
+    function getBotDeepLink(startParam = "") {
+      const tgId = getUniPlusTgId();
+      const payload = startParam ? `${startParam}_${tgId || "guest"}` : "";
+      return payload
+        ? `${UNIPLUS_BOT_URL}?start=${encodeURIComponent(payload)}`
+        : UNIPLUS_BOT_URL;
+    }
+
+    function openTelegramBot(startParam = "") {
+      const targetUrl = getBotDeepLink(startParam);
+      if (window.Telegram && window.Telegram.WebApp && typeof window.Telegram.WebApp.openTelegramLink === "function") {
+        window.Telegram.WebApp.openTelegramLink(targetUrl);
+      } else {
+        window.open(targetUrl, "_blank", "noopener,noreferrer");
+      }
+    }
 
     const masterPrograms = [
       'Microbiology', 'Computer Science', 'Medicine & Surgery', 'Nursing Science', 'Pharmacy',
@@ -1126,7 +1292,9 @@ function renderCommunityGroups(communityKey, containerEl) {
     const defaultState = {
       theme: 'dark',
       activeTab: 'cgpa',
-      credits: 10,
+      credits: 0,
+      welcomeBonusClaimed: false,
+      lastDailyClaimedAt: 0,
       planName: 'Starter Pass',
       planExpiry: '',
       lastTxRef: '',
@@ -1161,15 +1329,20 @@ function renderCommunityGroups(communityKey, containerEl) {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return structuredClone(defaultState);
-        return { ...structuredClone(defaultState), ...JSON.parse(raw) };
+        const parsed = { ...structuredClone(defaultState), ...JSON.parse(raw) };
+        parsed.credits = Math.max(0, Number(parsed.credits) || 0);
+        parsed.lastDailyClaimedAt = Math.max(0, Number(parsed.lastDailyClaimedAt) || 0);
+        return parsed;
       } catch {
         return structuredClone(defaultState);
       }
     }
 
     function saveState() {
+      state.credits = Math.max(0, Number(state.credits) || 0);
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       renderTopKPIs();
+      renderBonusControls();
     }
 
     function showToast(msg) {
@@ -1177,44 +1350,170 @@ function renderCommunityGroups(communityKey, containerEl) {
       box.textContent = msg;
       box.classList.add('show');
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => box.classList.remove('show'), 2800);
+      window._toastTimer = setTimeout(() => box.classList.remove('show'), 3500);
+    }
+
+    function formatRemaining24h(msRemaining) {
+      const totalSecs = Math.max(1, Math.floor(msRemaining / 1000));
+      const hrs = Math.floor(totalSecs / 3600);
+      const mins = Math.floor((totalSecs % 3600) / 60);
+      const secs = totalSecs % 60;
+      return `${hrs}h ${mins}m ${secs}s`;
+    }
+
+    function isWelcomeAlreadyClaimed() {
+      const ledger = loadBonusLedger(getUserIdentityKey());
+      return Boolean(state.welcomeBonusClaimed || ledger.welcomeClaimed);
+    }
+
+    function getLastDailyClaimTimestamp() {
+      const ledger = loadBonusLedger(getUserIdentityKey());
+      return Math.max(Number(state.lastDailyClaimedAt) || 0, Number(ledger.lastDailyClaimedAt) || 0);
+    }
+
+    function claimWelcomeBonus() {
+      if (isWelcomeAlreadyClaimed()) {
+        showToast('Welcome bonus (+50 credits) can only be claimed once on your first visit.');
+        renderBonusControls();
+        return;
+      }
+      const identityKey = getUserIdentityKey();
+      const ledger = loadBonusLedger(identityKey);
+
+      state.credits = (Number(state.credits) || 0) + WELCOME_BONUS_CREDITS;
+      state.welcomeBonusClaimed = true;
+      ledger.welcomeClaimed = true;
+      ledger.welcomeClaimedAt = new Date().toISOString();
+
+      saveBonusLedger(identityKey, ledger);
+      saveState();
+      showToast(`+${WELCOME_BONUS_CREDITS} Welcome Bonus claimed! Total: ${state.credits} Credits.`);
+    }
+
+    function claimDailyBonus() {
+      const now = Date.now();
+      const lastClaimedAt = getLastDailyClaimTimestamp();
+      const elapsed = now - lastClaimedAt;
+
+      if (lastClaimedAt > 0 && elapsed < TWENTY_FOUR_HOURS_MS) {
+        const remainingStr = formatRemaining24h(TWENTY_FOUR_HOURS_MS - elapsed);
+        showToast(`Daily bonus refreshes in ${remainingStr}.`);
+        renderBonusControls();
+        return;
+      }
+
+      const identityKey = getUserIdentityKey();
+      const ledger = loadBonusLedger(identityKey);
+
+      state.credits = (Number(state.credits) || 0) + DAILY_BONUS_CREDITS;
+      state.lastDailyClaimedAt = now;
+      ledger.lastDailyClaimedAt = now;
+
+      saveBonusLedger(identityKey, ledger);
+      saveState();
+      showToast(`+${DAILY_BONUS_CREDITS} Daily Bonus claimed! Total: ${state.credits} Credits.`);
+    }
+
+    function renderBonusControls() {
+      const welcomeDone = isWelcomeAlreadyClaimed();
+      const welcomeBtn = document.getElementById('claimWelcomeBonusBtn');
+      const welcomeBadge = document.getElementById('welcomeBadgeStatus');
+      const welcomeText = document.getElementById('welcomeStatusText');
+
+      if (welcomeBtn && welcomeBadge && welcomeText) {
+        if (welcomeDone) {
+          welcomeBtn.textContent = 'Welcome Bonus Claimed ✓';
+          welcomeBtn.disabled = true;
+          welcomeBtn.classList.add('btn-disabled');
+          welcomeBadge.textContent = 'Claimed Once';
+          welcomeText.textContent = 'First-time welcome bonus (+50 credits) has already been claimed.';
+        } else {
+          welcomeBtn.textContent = 'Claim Welcome Bonus (+50 Credits)';
+          welcomeBtn.disabled = false;
+          welcomeBtn.classList.remove('btn-disabled');
+          welcomeBadge.textContent = 'First-Time Available';
+          welcomeText.textContent = 'Tap below to receive your one-time +50 credits welcome bonus.';
+        }
+      }
+
+      const now = Date.now();
+      const lastClaimedAt = getLastDailyClaimTimestamp();
+      const elapsed = now - lastClaimedAt;
+      const dailyReady = lastClaimedAt === 0 || elapsed >= TWENTY_FOUR_HOURS_MS;
+
+      const dailyBtn = document.getElementById('claimDailyBonusBtn');
+      const dailyBadge = document.getElementById('dailyBadgeStatus');
+      const dailyText = document.getElementById('dailyCooldownText');
+
+      if (dailyBtn && dailyBadge && dailyText) {
+        if (dailyReady) {
+          dailyBtn.textContent = 'Claim Daily Bonus (+10 Credits)';
+          dailyBtn.disabled = false;
+          dailyBtn.classList.remove('btn-disabled');
+          dailyBadge.textContent = 'Ready Now';
+          dailyText.textContent = 'Your +10 credits daily bonus is available now and resets 24 hours after claiming.';
+        } else {
+          const remaining = formatRemaining24h(TWENTY_FOUR_HOURS_MS - elapsed);
+          dailyBtn.textContent = `Next Daily Bonus in ${remaining}`;
+          dailyBtn.disabled = true;
+          dailyBtn.classList.add('btn-disabled');
+          dailyBadge.textContent = '24h Cooldown';
+          dailyText.textContent = `Daily bonus refreshes every 24 hours. Available again in ${remaining}.`;
+        }
+      }
     }
 
     // Theme
-    document.documentElement.setAttribute('data-theme', state.theme);
+    document.documentElement.setAttribute('data-theme', state.theme || 'dark');
     document.getElementById('themeBtn').addEventListener('click', () => {
       state.theme = state.theme === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', state.theme);
       saveState();
     });
 
-    // Tab Navigation
+    // Tab Navigation (Sidebar + Bottom Nav + Top Bar + Pass Card)
     const tabTitles = {
       cgpa: 'CGPA & Target Engine',
       habits: 'Study Habits & Streaks',
       materials: 'All Courses & AI Study',
-      peers: 'Cross-Campus Peer Link-Up',
-      upgrade: 'Upgrade & Verify Pass'
+      peers: 'Peer Link-Up & Communities',
+      upgrade: 'Bonuses & Upgrade Pass'
     };
 
-    function switchTab(tabName) {
-      state.activeTab = tabName;
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-      const target = document.getElementById(`tab-${tabName}`);
-      if (target) target.classList.add('active');
+    window.switchTab = function switchTab(tabName) {
+      const safeTab = tabTitles[tabName] ? tabName : 'cgpa';
+      state.activeTab = safeTab;
 
-      document.querySelectorAll('.nav-btn, .bottom-nav-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.getAttribute('data-tab') === tabName);
+      document.querySelectorAll('.tab-panel').forEach((panel) => {
+        panel.classList.toggle('active', panel.id === `tab-${safeTab}`);
       });
 
-      document.getElementById('pageTitle').textContent = tabTitles[tabName] || 'UniPlus';
+      document.querySelectorAll('.nav-btn, .bottom-nav-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.getAttribute('data-tab') === safeTab);
+      });
+
+      document.getElementById('pageTitle').textContent = tabTitles[safeTab] || 'UniPlus';
       saveState();
       window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+    };
 
-    document.querySelectorAll('[data-tab]').forEach(el => {
-      el.addEventListener('click', () => switchTab(el.getAttribute('data-tab')));
-    });
+    function bindNavigationEvents() {
+      document.querySelectorAll('#sidebarNav [data-tab], #bottomNav [data-tab]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          const tab = btn.getAttribute('data-tab');
+          if (tab) window.switchTab(tab);
+        });
+      });
+
+      document.getElementById('topbarCreditBtn').addEventListener('click', () => {
+        window.switchTab('upgrade');
+      });
+
+      document.getElementById('kpiPassCard').addEventListener('click', () => {
+        window.switchTab('upgrade');
+      });
+    }
 
     // CGPA Engine
     const gradeScales = {
@@ -1235,7 +1534,7 @@ function renderCommunityGroups(communityKey, containerEl) {
     function computeSemesterStats() {
       const map = gradeScales[state.scale] || gradeScales[5];
       let points = 0, units = 0;
-      state.courses.forEach(c => {
+      state.courses.forEach((c) => {
         const u = Math.max(0, Number(c.units) || 0);
         const gp = map[c.grade] !== undefined ? map[c.grade] : Object.values(map)[0];
         points += u * gp;
@@ -1254,7 +1553,7 @@ function renderCommunityGroups(communityKey, containerEl) {
         if (!validGrades.includes(course.grade)) course.grade = validGrades[0];
         const row = document.createElement('div');
         row.className = 'course-grid-row';
-        const options = validGrades.map(g =>
+        const options = validGrades.map((g) =>
           `<option value="${g}" ${course.grade === g ? 'selected' : ''}>${g} (${gradeScales[state.scale][g]})</option>`
         ).join('');
         row.innerHTML = `
@@ -1294,13 +1593,13 @@ function renderCommunityGroups(communityKey, containerEl) {
         `).join('');
     }
 
-    document.getElementById('scaleSelect').addEventListener('change', e => {
+    document.getElementById('scaleSelect').addEventListener('change', (e) => {
       state.scale = Number(e.target.value);
       saveState();
       renderCgpaEngine();
     });
 
-    document.getElementById('appCourseRows').addEventListener('input', e => {
+    document.getElementById('appCourseRows').addEventListener('input', (e) => {
       const idx = e.target.getAttribute('data-cidx');
       const field = e.target.getAttribute('data-cfield');
       if (idx !== null && field) {
@@ -1310,7 +1609,7 @@ function renderCommunityGroups(communityKey, containerEl) {
       }
     });
 
-    document.getElementById('appCourseRows').addEventListener('click', e => {
+    document.getElementById('appCourseRows').addEventListener('click', (e) => {
       const del = e.target.getAttribute('data-del');
       if (del !== null && state.courses.length > 1) {
         state.courses.splice(Number(del), 1);
@@ -1331,7 +1630,7 @@ function renderCommunityGroups(communityKey, containerEl) {
       renderCgpaEngine();
     });
 
-    ['priorCgpaInput', 'priorUnitsInput', 'targetCgpaInput', 'nextUnitsInput'].forEach(id => {
+    ['priorCgpaInput', 'priorUnitsInput', 'targetCgpaInput', 'nextUnitsInput'].forEach((id) => {
       document.getElementById(id).addEventListener('input', () => {
         state.priorCgpa = Number(document.getElementById('priorCgpaInput').value) || 0;
         state.priorUnits = Number(document.getElementById('priorUnitsInput').value) || 0;
@@ -1357,7 +1656,7 @@ function renderCommunityGroups(communityKey, containerEl) {
     // Habits
     function renderHabits() {
       const listEl = document.getElementById('habitListContainer');
-      listEl.innerHTML = state.habits.map(h => `
+      listEl.innerHTML = state.habits.map((h) => `
         <div class="habit-item">
           <div style="display:flex; align-items:center; gap:10px;">
             <button type="button" class="habit-check ${h.done ? 'done' : ''}" data-hid="${h.id}">${h.done ? '✓' : ''}</button>
@@ -1369,10 +1668,10 @@ function renderCommunityGroups(communityKey, containerEl) {
       document.getElementById('totalStudyMinsOut').textContent = `${state.studyMins} mins`;
     }
 
-    document.getElementById('habitListContainer').addEventListener('click', e => {
+    document.getElementById('habitListContainer').addEventListener('click', (e) => {
       const btn = e.target.closest('.habit-check');
       if (!btn) return;
-      const item = state.habits.find(x => x.id === Number(btn.getAttribute('data-hid')));
+      const item = state.habits.find((x) => x.id === Number(btn.getAttribute('data-hid')));
       if (item) {
         item.done = !item.done;
         if (item.done) state.streak += 1;
@@ -1381,7 +1680,7 @@ function renderCommunityGroups(communityKey, containerEl) {
       }
     });
 
-    document.getElementById('addHabitForm').addEventListener('submit', e => {
+    document.getElementById('addHabitForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const inp = document.getElementById('newHabitInput');
       if (!inp.value.trim()) return;
@@ -1403,7 +1702,7 @@ function renderCommunityGroups(communityKey, containerEl) {
     // All Courses / Programs + Search + Custom Add
     function getAllProgramsList() {
       const combined = [...state.customDepts, ...masterPrograms];
-      if (state.dept && !combined.some(d => d.toLowerCase() === state.dept.toLowerCase())) {
+      if (state.dept && !combined.some((d) => d.toLowerCase() === state.dept.toLowerCase())) {
         combined.unshift(state.dept);
       }
       return combined;
@@ -1412,10 +1711,10 @@ function renderCommunityGroups(communityKey, containerEl) {
     function populateProgramDropdowns(filterText = '') {
       const q = filterText.trim().toLowerCase();
       const all = getAllProgramsList();
-      const filtered = q ? all.filter(p => p.toLowerCase().includes(q)) : all;
+      const filtered = q ? all.filter((p) => p.toLowerCase().includes(q)) : all;
       const listToUse = filtered.length ? filtered : all;
 
-      const optionsHtml = listToUse.map(p =>
+      const optionsHtml = listToUse.map((p) =>
         `<option value="${p}" ${p === state.dept ? 'selected' : ''}>${p}</option>`
       ).join('');
 
@@ -1432,7 +1731,7 @@ function renderCommunityGroups(communityKey, containerEl) {
       const raw = (nameInput || prompt('Enter your University Course / Program name:')) || '';
       const clean = raw.trim();
       if (!clean) return;
-      if (!getAllProgramsList().some(d => d.toLowerCase() === clean.toLowerCase())) {
+      if (!getAllProgramsList().some((d) => d.toLowerCase() === clean.toLowerCase())) {
         state.customDepts.unshift(clean);
       }
       state.dept = clean;
@@ -1451,7 +1750,7 @@ function renderCommunityGroups(communityKey, containerEl) {
         { title: `${dept} — Past Questions & Exam Revision Pack`, tag: 'Exam Pack' },
         { title: `${dept} — Seminar, Lab & Project Outline Template`, tag: 'Research' }
       ];
-      document.getElementById('materialsContainer').innerHTML = packs.map(m => `
+      document.getElementById('materialsContainer').innerHTML = packs.map((m) => `
         <div style="padding:12px 14px; border-radius:var(--radius-sm); background:var(--bg-surface); border:1px solid var(--border-subtle); display:flex; justify-content:space-between; align-items:center; gap:10px;">
           <span style="font-size:0.86rem; font-weight:600;">${m.title}</span>
           <span class="pill-badge">${m.tag}</span>
@@ -1459,7 +1758,7 @@ function renderCommunityGroups(communityKey, containerEl) {
       `).join('');
     }
 
-    document.getElementById('appCourseSearchInput').addEventListener('input', e => {
+    document.getElementById('appCourseSearchInput').addEventListener('input', (e) => {
       populateProgramDropdowns(e.target.value);
       renderMaterials();
       renderPeersTab();
@@ -1472,14 +1771,14 @@ function renderCommunityGroups(communityKey, containerEl) {
 
     document.getElementById('peerAddCustomBtn').addEventListener('click', () => addCustomProgram());
 
-    document.getElementById('deptFilterSelect').addEventListener('change', e => {
+    document.getElementById('deptFilterSelect').addEventListener('change', (e) => {
       state.dept = e.target.value;
       saveState();
       renderMaterials();
       renderPeersTab();
     });
 
-    document.getElementById('peerDeptSelect').addEventListener('change', e => {
+    document.getElementById('peerDeptSelect').addEventListener('change', (e) => {
       state.dept = e.target.value;
       saveState();
       renderMaterials();
@@ -1503,26 +1802,122 @@ function renderCommunityGroups(communityKey, containerEl) {
       showToast('AI study prompt copied!');
     });
 
-    // Peers Directory
+    // Peer Link Target (Username embedded in URL only; never shown visibly)
+    function getPeerProfileLink(peer) {
+      const cleanHandle = String(peer.username || '').replace(/^@/, '').trim();
+      return cleanHandle ? `https://t.me/${encodeURIComponent(cleanHandle)}` : UNIPLUS_BOT_URL;
+    }
+
+    function renderCommunitiesUI() {
+      const container = document.getElementById('uniplusCommunitiesContainer');
+      if (!container) return;
+
+      const order = ['whatsapp', 'telegram'];
+      container.innerHTML = order.map((key) => {
+        const comm = UNIPLUS_COMMUNITIES[key];
+        const groupsHtml = comm.groups.map((g) => `
+          <div class="group-item-card">
+            <div style="flex: 1 1 220px;">
+              <strong style="display: block; font-size: 0.9rem;">${g.title}</strong>
+              <p style="font-size: 0.78rem; color: var(--text-secondary); margin-top: 3px;">${g.description}</p>
+            </div>
+            <a href="${g.url}" target="_blank" rel="noopener noreferrer" class="btn-outline" style="font-size: 0.78rem; padding: 7px 12px;">
+              Join Group →
+            </a>
+          </div>
+        `).join('');
+
+        return `
+          <div class="community-card">
+            <div class="community-card-top">
+              <div>
+                <h4 style="font-size: 0.98rem; font-weight: 700;">${comm.title}</h4>
+                <p style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 4px;">${comm.description}</p>
+              </div>
+              <span class="pill-badge">${comm.badge}</span>
+            </div>
+            <div>
+              <a href="${comm.url}" target="_blank" rel="noopener noreferrer" class="btn-primary" style="width: 100%; font-size: 0.82rem;">
+                Open ${comm.title}
+              </a>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+              ${groupsHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
     function renderPeersTab() {
       const dept = state.dept;
       document.getElementById('peerActiveDeptLabel').textContent = dept;
-      const peers = [
-        { name: 'Favour N.', meta: 'Wukari, Taraba • 400L', note: `Active ${dept} scholar sharing seminar outlines and exam prep.` },
-        { name: 'Amina M.', meta: 'Lagos • 300L', note: `Looking for ${dept} study partners for weekly revision streaks.` },
-        { name: 'Koffi D.', meta: 'Lomé, Togo • 400L', note: `Cross-border ${dept} peer collaboration and project brainstorming.` }
-      ];
-      document.getElementById('appPeerCards').innerHTML = peers.map(p => `
-        <div style="padding:15px; border-radius:var(--radius-md); background:var(--bg-surface); border:1px solid var(--border-subtle); display:flex; flex-direction:column; gap:8px;">
-          <strong style="font-size:0.94rem;">${p.name}</strong>
-          <span style="font-size:0.76rem; color:var(--text-muted);">${p.meta}</span>
-          <p style="font-size:0.83rem; color:var(--text-secondary);">${p.note}</p>
-          <button type="button" class="btn-outline" onclick="showToast('Study link request sent to ${p.name}!')">
-            Connect With Peer
-          </button>
-        </div>
-      `).join('');
+
+      document.getElementById('appPeerCards').innerHTML = FEATURED_PEERS.map((peer) => {
+        const profileUrl = getPeerProfileLink(peer);
+        return `
+          <div class="peer-card">
+            <div>
+              <strong style="font-size: 0.96rem; display: block;">${peer.name}</strong>
+              <span style="font-size: 0.78rem; color: var(--text-muted); display: block; margin-top: 3px;">
+                ${peer.school} • ${peer.gender}
+              </span>
+              <p style="font-size: 0.83rem; color: var(--text-secondary); margin-top: 8px;">
+                ${peer.note}
+              </p>
+            </div>
+            <a href="${profileUrl}" target="_blank" rel="noopener noreferrer" class="btn-outline" style="width: 100%;">
+              Message them
+            </a>
+          </div>
+        `;
+      }).join('');
+
+      renderCommunitiesUI();
     }
+
+    // Find Friend on Telegram Bot (Consumes 2 Credits)
+    document.getElementById('findFriendBotBtn').addEventListener('click', () => {
+      const currentCredits = Number(state.credits) || 0;
+      if (currentCredits < FIND_FRIEND_COST_CREDITS) {
+        showToast(`Need ${FIND_FRIEND_COST_CREDITS} credits to Find Friend. Claim your bonus or tap Watch Ad (+${AD_REWARD_CREDITS} cr) and click Free Perk in @${UNIPLUS_BOT_USERNAME}.`);
+        return;
+      }
+
+      state.credits = currentCredits - FIND_FRIEND_COST_CREDITS;
+      saveState();
+      showToast(`-${FIND_FRIEND_COST_CREDITS} credits used. Opening @${UNIPLUS_BOT_USERNAME} — tap Free Perk for video ads if needed.`);
+      openTelegramBot("findfriend");
+    });
+
+    // Watch Ad -> Redirects to @UniPlus_CGPA_Bot & reminds user to tap Free Perk
+    document.getElementById('watchAdForCreditsBtn').addEventListener('click', () => {
+      const identityKey = getUserIdentityKey();
+      const todayKey = getTodayDateKey();
+      const ledger = loadBonusLedger(identityKey);
+      if (!ledger.adClaimsByDate || typeof ledger.adClaimsByDate !== 'object') {
+        ledger.adClaimsByDate = {};
+      }
+
+      const claimedToday = Number(ledger.adClaimsByDate[todayKey] || 0);
+      if (claimedToday >= MAX_DAILY_AD_CLAIMS) {
+        showToast(`Daily ad reward limit (${MAX_DAILY_AD_CLAIMS}/day) reached. Opening @${UNIPLUS_BOT_USERNAME} — tap Free Perk.`);
+        openTelegramBot("freeperk");
+        return;
+      }
+
+      ledger.adClaimsByDate[todayKey] = claimedToday + 1;
+      saveBonusLedger(identityKey, ledger);
+
+      state.credits = (Number(state.credits) || 0) + AD_REWARD_CREDITS;
+      saveState();
+      showToast(`+${AD_REWARD_CREDITS} credits added. Opening @${UNIPLUS_BOT_USERNAME} — click Free Perk to watch the video ad!`);
+      openTelegramBot("freeperk");
+    });
+
+    // Bonus Claim Listeners
+    document.getElementById('claimWelcomeBonusBtn').addEventListener('click', claimWelcomeBonus);
+    document.getElementById('claimDailyBonusBtn').addEventListener('click', claimDailyBonus);
 
     // Upgrade & Payment Verification Center
     window.startCheckout = function (planLabel, gateway) {
@@ -1551,7 +1946,6 @@ function renderCommunityGroups(communityKey, containerEl) {
       state.planName = plan.includes('120') ? 'Semester Pro' : 'Scholar Monthly';
       state.planExpiry = `Active until ${expiryDate} (${gateway})`;
       state.lastTxRef = ref;
-      state.credits += plan.includes('120') ? 200 : 60;
       saveState();
 
       document.getElementById('verificationStatusBox').innerHTML = `
@@ -1562,32 +1956,35 @@ function renderCommunityGroups(communityKey, containerEl) {
       showToast(`${state.planName} verified and activated!`);
     });
 
-    document.getElementById('claimFreeCreditsBtn').addEventListener('click', () => {
-      state.credits += 5;
-      saveState();
-      showToast('+5 free credits added!');
-    });
-
     document.getElementById('saveProfileBtn').addEventListener('click', () => {
       const newDept = document.getElementById('profileDeptInput').value.trim();
       if (newDept) addCustomProgram(newDept);
       state.school = document.getElementById('profileSchoolInput').value.trim() || 'University';
       state.tgHandle = document.getElementById('profileTgInput').value.trim();
       saveState();
+      syncStudentToSupabase({
+        telegramId: getUniPlusTgId(),
+        tgHandle: state.tgHandle,
+        dept: state.dept,
+        school: state.school,
+        scale: state.scale,
+        credits: state.credits,
+        planName: state.planName
+      });
       showToast('Profile settings saved.');
     });
 
     function renderTopKPIs() {
-      document.getElementById('creditBadge').textContent = `${state.credits} Credits`;
+      document.getElementById('creditBadge').textContent = `${Math.max(0, Number(state.credits) || 0)} Credits`;
       document.getElementById('kpiCgpa').textContent = Number(state.priorCgpa).toFixed(2);
       document.getElementById('kpiScaleInfo').textContent = `${state.scale}.00 Scale • ${classifyGpa(state.priorCgpa, state.scale)}`;
       document.getElementById('kpiStreak').textContent = `${state.streak} Days`;
-      const done = state.habits.filter(h => h.done).length;
+      const done = state.habits.filter((h) => h.done).length;
       document.getElementById('kpiHabitsDone').textContent = `${done} of ${state.habits.length} completed`;
       document.getElementById('kpiDept').textContent = state.dept;
       document.getElementById('kpiCampus').textContent = state.school;
       document.getElementById('kpiPlan').textContent = state.planName;
-      document.getElementById('kpiPlanExpiry').textContent = state.planExpiry || 'Tap to upgrade or verify receipt';
+      document.getElementById('kpiPlanExpiry').textContent = state.planExpiry || 'Tap for +50 Welcome, +10 Daily & Pass';
       document.getElementById('sidebarProfileSummary').textContent = `${state.dept} • ${state.scale}.00 Scale`;
 
       document.getElementById('priorCgpaInput').value = state.priorCgpa;
@@ -1599,81 +1996,78 @@ function renderCommunityGroups(communityKey, containerEl) {
       document.getElementById('profileTgInput').value = state.tgHandle;
     }
 
-    // Replace with your own Supabase Project URL and anon key
-const SUPABASE_URL = 'https://bkgmaxeszvgtqpfqwqki.supabase.co';
-const SUPABASE_ANON_KEY = 'sb_publishable_EA8LXpY61iidlkTqTYL6Uw_jU5LBsSN';
+    const SUPABASE_URL = 'https://bkgmaxeszvgtqpfqwqki.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_EA8LXpY61iidlkTqTYL6Uw_jU5LBsSN';
 
-const sbClient = (window.supabase && SUPABASE_URL.startsWith('https://'))
-  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
-  : null;
+    const sbClient = (window.supabase && SUPABASE_URL.startsWith('https://'))
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+      : null;
 
-// Example helper to upsert a student profile by telegram_id (or a local/session ID)
-async function syncStudentToSupabase(profileData) {
-  if (!sbClient) return;
-  try {
-    const payload = {
-      telegram_id: profileData.telegramId ? Number(profileData.telegramId) : null,
-      telegram_handle: profileData.tgHandle || null,
-      department: profileData.dept,
-      university: profileData.school,
-      scale: Number(profileData.scale) || 5.0,
-      credits: Number(profileData.credits) || 0,
-      plan_name: profileData.planName || 'Starter Pass'
-    };
+    async function syncStudentToSupabase(profileData) {
+      if (!sbClient) return;
+      try {
+        const payload = {
+          telegram_id: profileData.telegramId ? Number(profileData.telegramId) : null,
+          telegram_handle: profileData.tgHandle || null,
+          department: profileData.dept,
+          university: profileData.school,
+          scale: Number(profileData.scale) || 5.0,
+          credits: Number(profileData.credits) || 0,
+          plan_name: profileData.planName || 'Starter Pass'
+        };
 
-    const { error } = await sbClient
-      .from('students')
-      .upsert(payload, { onConflict: 'telegram_id' });
+        const { error } = await sbClient
+          .from('students')
+          .upsert(payload, { onConflict: 'telegram_id' });
 
-    if (error) console.warn('Supabase sync note:', error.message);
-  } catch (err) {
-    console.warn('Supabase offline fallback:', err);
-  }
-}
+        if (error) console.warn('Supabase sync note:', error.message);
+      } catch (err) {
+        console.warn('Supabase offline fallback:', err);
+      }
+    }
 
-// Example helper to save a semester GPA record
-async function saveCgpaRecordToSupabase(studentId, semesterLabel, gpa, totalUnits) {
-  if (!sbClient || !studentId) return;
-  const { error } = await sbClient.from('cgpa_records').insert({
-    student_id: studentId,
-    semester_label: semesterLabel,
-    gpa: Number(gpa),
-    total_units: Number(totalUnits)
-  });
-  if (error) console.warn('CGPA record insert note:', error.message);
-}
-
-
-    // Handle Deep-Link Params from index.html (?plan=monthly#upgrade, ?dept=Law)
     function handleUrlRouting() {
       const params = new URLSearchParams(window.location.search);
       const deptParam = params.get('dept');
       const planParam = params.get('plan');
+      const tabParam = params.get('tab');
 
       if (deptParam && deptParam.trim()) {
-        addCustomProgram(deptParam.trim());
+        const cleanDept = deptParam.trim();
+        if (!getAllProgramsList().some((d) => d.toLowerCase() === cleanDept.toLowerCase())) {
+          state.customDepts.unshift(cleanDept);
+        }
+        state.dept = cleanDept;
+        saveState();
       }
 
-      if (window.location.hash === '#upgrade' || planParam) {
-        switchTab('upgrade');
-        const banner = document.getElementById('selectedPlanBanner');
-        const chosenPlan = planParam === 'semester'
-          ? 'Semester Pro Pass (120 Days)'
-          : 'Scholar Monthly Pass (30 Days)';
-        document.getElementById('verifyPlanSelect').value = chosenPlan;
-        banner.style.display = 'block';
-        banner.innerHTML = `<strong>Upgrade &amp; Verification Ready:</strong> You selected <strong>${chosenPlan}</strong>. Complete payment with Flutterwave or Telegram Stars below, then verify your reference to unlock full access.`;
+      if (window.location.hash === '#upgrade' || planParam || tabParam === 'upgrade') {
+        window.switchTab('upgrade');
+        if (planParam) {
+          const banner = document.getElementById('selectedPlanBanner');
+          const chosenPlan = planParam === 'semester'
+            ? 'Semester Pro Pass (120 Days)'
+            : 'Scholar Monthly Pass (30 Days)';
+          document.getElementById('verifyPlanSelect').value = chosenPlan;
+          banner.style.display = 'block';
+          banner.innerHTML = `<strong>Upgrade &amp; Verification Ready:</strong> You selected <strong>${chosenPlan}</strong>. Complete payment with Flutterwave or Telegram Stars below, then verify your reference to unlock full access.`;
+        }
       } else {
-        switchTab(state.activeTab || 'cgpa');
+        window.switchTab(state.activeTab || 'cgpa');
       }
     }
 
+    bindNavigationEvents();
     renderTopKPIs();
     renderCgpaEngine();
     renderHabits();
     renderMaterials();
     renderPeersTab();
+    renderBonusControls();
     handleUrlRouting();
+
+    // Keep the 24-hour daily bonus countdown live every second
+    setInterval(renderBonusControls, 1000);
   </script>
 </body>
 </html>
